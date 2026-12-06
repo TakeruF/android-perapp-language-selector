@@ -1,7 +1,10 @@
 name: Mirror releases to Gitee
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gitee-releases.yml']
   release:
-    types: [published, edited, released, prereleased]
+    types: [published, edited, released, prereleased, deleted, unpublished]
   schedule:
     - cron: '31 5 * * *'
   workflow_dispatch:
@@ -19,9 +22,48 @@ jobs:
       - id: list
         env:
           GH_TOKEN: ${{ github.token }}
+          GITEE_TOKEN: ${{ secrets.GITEE_RELEASE_TOKEN }}
+        shell: python
         run: |
-          ids=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -cs '[.[][] | select(.draft == false) | .id]')
-          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          import json
+          import os
+          from urllib.parse import quote
+          import requests
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          gh = 'https://api.github.com/repos/' + repo
+          gt = 'https://gitee.com/api/v5/repos/' + repo.lower()
+          github = requests.Session()
+          github.headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
+          gitee = requests.Session()
+          gitee.headers['Authorization'] = 'Bearer ' + os.environ['GITEE_TOKEN']
+
+          def releases(session, base):
+              page = 1
+              while True:
+                  result = session.get(base + '/releases', params={'page': page, 'per_page': 100}, timeout=60)
+                  result.raise_for_status()
+                  rows = result.json()
+                  yield from rows
+                  if len(rows) < 100:
+                      return
+                  page += 1
+
+          published = {r['tag_name']: r['id'] for r in releases(github, gh) if not r['draft']}
+          for target in list(releases(gitee, gt)):
+              tag = target['tag_name']
+              if tag in published:
+                  continue
+              check = github.get(gh + '/releases/tags/' + quote(tag, safe=''), timeout=60)
+              if check.status_code != 404:
+                  check.raise_for_status()
+                  if not check.json()['draft']:
+                      continue
+              gitee.delete(gt + '/releases/' + str(target['id']), timeout=60).raise_for_status()
+              print('Removed release:', tag)
+
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print('ids=' + json.dumps(list(published.values())), file=output)
   mirror:
     needs: discover
     if: needs.discover.outputs.ids != '[]'
@@ -31,7 +73,7 @@ jobs:
       matrix:
         id: ${{ fromJSON(needs.discover.outputs.ids) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 210
     steps:
       - name: Mirror published releases and attachments
         env:
@@ -40,6 +82,7 @@ jobs:
           RELEASE_ID: ${{ matrix.id }}
         shell: python
         run: |
+          from datetime import datetime
           import hashlib
           import os
           import tempfile
@@ -75,7 +118,7 @@ jobs:
               return digest.hexdigest()
 
           def sync_asset(url, asset, old):
-              if old and old.get('size') == asset['size'] and old.get('created_at', '') >= asset['updated_at']:
+              if old and old.get('size') == asset['size'] and old.get('created_at') and datetime.fromisoformat(old['created_at']) > datetime.fromisoformat(asset['updated_at']):
                   return
               with tempfile.NamedTemporaryFile() as f:
                   with requests.get(asset['browser_download_url'], stream=True, timeout=120) as response:
@@ -92,7 +135,7 @@ jobs:
                   f.flush()
                   safe_name = asset['name'].replace('\\', '\\\\').replace('"', '\\"')
                   subprocess.run(['curl', '--silent', '--show-error', '--fail', '--output', '/dev/null',
-                                  '--connect-timeout', '30', '--max-time', '2400',
+                                  '--connect-timeout', '30', '--max-time', '10800',
                                   '-H', 'Authorization: ' + gitee.headers['Authorization'],
                                   '-F', f'file=@{f.name};filename="{safe_name}"', url], check=True)
 
@@ -116,6 +159,14 @@ jobs:
                   gitee.patch(release, json=data, timeout=60).raise_for_status()
               url = release + '/attach_files'
               files = {a['name']: a for a in pages(gitee, url)}
-              for asset in r['assets']:
+              source_assets = gh + '/releases/' + str(r['id']) + '/assets'
+              assets = list(pages(github, source_assets))
+              stale = files.keys() - {asset['name'] for asset in assets}
+              if stale:
+                  refreshed = {asset['name'] for asset in pages(github, source_assets)}
+                  for name in sorted(stale - refreshed):
+                      gitee.delete(url + '/' + str(files[name]['id']), timeout=60).raise_for_status()
+                      print('Removed attachment:', name)
+              for asset in sorted(assets, key=lambda a: a['size']):
                   sync_asset(url, asset, files.get(asset['name']))
-              print(tag, len(r['assets']), 'assets synchronized', flush=True)
+              print(tag, len(assets), 'assets synchronized', flush=True)
