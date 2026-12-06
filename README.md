@@ -38,6 +38,18 @@ in English, and Google Maps stays in Japanese.
 
 ---
 
+## Support development
+
+If Per-App Language is useful to you, you can support its continued development by buying me a coffee. Thank you!
+
+[![Sponsor on GitHub](https://img.shields.io/badge/GitHub-Sponsor-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/TakeruF)
+
+**WeChat** — scan the code in WeChat to send a tip. Click the image to view it at full size.
+
+[<img src="docs/donations/wechat.png" alt="WeChat tipping code for TakeruF" width="320">](docs/donations/wechat.png)
+
+---
+
 ## Screenshots
 
 <table>

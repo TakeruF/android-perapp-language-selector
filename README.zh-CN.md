@@ -35,6 +35,18 @@
 
 ---
 
+## 支持开发
+
+如果 Per-App Language 对你有帮助，欢迎请我喝杯咖啡，支持后续开发。感谢你的支持！
+
+[![通过 GitHub Sponsors 支持](https://img.shields.io/badge/GitHub-Sponsor-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/TakeruF)
+
+**微信赞赏** — 使用微信扫描下方赞赏码即可支持。点击图片可查看原图。
+
+[<img src="docs/donations/wechat.png" alt="TakeruF 的微信赞赏码" width="320">](docs/donations/wechat.png)
+
+---
+
 ## 截图
 
 <table>

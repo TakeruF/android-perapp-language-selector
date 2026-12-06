@@ -34,6 +34,18 @@ inglés y Google Maps se mantiene en español.
 
 ---
 
+## Apoya el desarrollo
+
+Si Per-App Language te resulta útil, puedes invitarme a un café para apoyar su desarrollo. ¡Gracias!
+
+[![Apoya en GitHub Sponsors](https://img.shields.io/badge/GitHub-Sponsor-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/TakeruF)
+
+**WeChat** — escanea el código con WeChat para hacer una aportación. Haz clic en la imagen para verla a tamaño completo.
+
+[<img src="docs/donations/wechat.png" alt="Código de WeChat para apoyar a TakeruF" width="320">](docs/donations/wechat.png)
+
+---
+
 ## Capturas de pantalla
 
 <table>

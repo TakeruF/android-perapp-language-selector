@@ -37,6 +37,18 @@
 
 ---
 
+## 開発を支援
+
+Per-App Language が役に立ったら、コーヒー1杯分のご支援で継続的な開発を応援していただけるとうれしいです。
+
+[![GitHub Sponsors で支援](https://img.shields.io/badge/GitHub-Sponsor-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/TakeruF)
+
+**WeChat（微信）** — WeChat でコードをスキャンすると支援できます。画像をクリックすると原寸で開きます。
+
+[<img src="docs/donations/wechat.png" alt="TakeruF の WeChat 支援コード（赞赏码）" width="320">](docs/donations/wechat.png)
+
+---
+
 ## スクリーンショット
 
 <table>

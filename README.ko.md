@@ -34,6 +34,18 @@ ChatGPT는 영어, Google 지도는 한국어로 각각 설정해 사용할 수 
 
 ---
 
+## 개발 후원
+
+Per-App Language가 도움이 되었다면 커피 한 잔으로 지속적인 개발을 응원해 주세요. 감사합니다!
+
+[![GitHub Sponsors로 후원](https://img.shields.io/badge/GitHub-Sponsor-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/TakeruF)
+
+**WeChat(위챗)** — WeChat에서 아래 코드를 스캔하여 후원할 수 있습니다. 이미지를 클릭하면 원본 크기로 볼 수 있습니다.
+
+[<img src="docs/donations/wechat.png" alt="TakeruF의 WeChat 후원 코드" width="320">](docs/donations/wechat.png)
+
+---
+
 ## 스크린샷
 
 <table>

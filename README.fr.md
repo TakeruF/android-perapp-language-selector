@@ -34,6 +34,18 @@ ChatGPT l’anglais et Google Maps le français.
 
 ---
 
+## Soutenir le développement
+
+Si Per-App Language vous est utile, vous pouvez m’offrir un café pour soutenir la poursuite du développement. Merci !
+
+[![Soutenir sur GitHub Sponsors](https://img.shields.io/badge/GitHub-Sponsor-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/TakeruF)
+
+**WeChat** — scannez le code avec WeChat pour faire un don. Cliquez sur l’image pour l’afficher en taille réelle.
+
+[<img src="docs/donations/wechat.png" alt="Code WeChat pour soutenir TakeruF" width="320">](docs/donations/wechat.png)
+
+---
+
 ## Captures d’écran
 
 <table>
