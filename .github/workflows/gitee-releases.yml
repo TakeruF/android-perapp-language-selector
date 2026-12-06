@@ -82,7 +82,6 @@ jobs:
           RELEASE_ID: ${{ matrix.id }}
         shell: python
         run: |
-          from datetime import datetime
           import hashlib
           import os
           import tempfile
@@ -117,9 +116,18 @@ jobs:
                       destination.write(chunk)
               return digest.hexdigest()
 
+          def verify_attachment(url, attachment, digest):
+              item = url + '/' + str(attachment['id']) + '/download'
+              with gitee.get(item, stream=True, timeout=(30, 240)) as response:
+                  return digest_stream(response) == digest
+
           def sync_asset(url, asset, old):
-              if old and old.get('size') == asset['size'] and old.get('created_at') and datetime.fromisoformat(old['created_at']) > datetime.fromisoformat(asset['updated_at']):
-                  return
+              name = asset['name']
+              expected = asset.get('digest') or ''
+              if old and old['size'] == asset['size'] and expected.startswith('sha256:'):
+                  if verify_attachment(url, old, expected[7:]):
+                      print('Verified SHA-256:', name, expected[7:], flush=True)
+                      return
               with tempfile.NamedTemporaryFile() as f:
                   with requests.get(asset['browser_download_url'], stream=True, timeout=120) as response:
                       digest = digest_stream(response, f)
@@ -127,9 +135,9 @@ jobs:
                       raise ValueError('Download verification failed for ' + asset['name'])
                   if old:
                       item = url + '/' + str(old['id'])
-                      with gitee.get(item + '/download', stream=True, timeout=120) as response:
-                          if digest_stream(response) == digest:
-                              return
+                      if not expected and verify_attachment(url, old, digest):
+                          print('Verified SHA-256:', name, digest, flush=True)
+                          return
                       gitee.delete(item, timeout=60).raise_for_status()
                   f.seek(0)
                   f.flush()
@@ -138,6 +146,10 @@ jobs:
                                   '--connect-timeout', '30', '--max-time', '10800',
                                   '-H', 'Authorization: ' + gitee.headers['Authorization'],
                                   '-F', f'file=@{f.name};filename="{safe_name}"', url], check=True)
+                  uploaded = next(a for a in pages(gitee, url) if a['name'] == name)
+                  if uploaded['size'] != asset['size'] or not verify_attachment(url, uploaded, digest):
+                      raise ValueError('Gitee verification failed for ' + name)
+                  print('Verified SHA-256:', name, digest, flush=True)
 
           targets = {r['tag_name']: r for r in pages(gitee, gt + '/releases')}
           source = github.get(gh + '/releases/' + os.environ['RELEASE_ID'], timeout=60)
