@@ -2,7 +2,6 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
 
@@ -16,15 +15,16 @@ val keystoreProperties = Properties().apply {
 
 android {
     namespace = "com.takeruf.perapplocale"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.takeruf.perapplocale"
         // Per-app locales (LocaleManager / ILocaleManager) only exist from Android 13.
         minSdk = 33
         targetSdk = 36
-        versionCode = 10
-        versionName = "1.0.6"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        versionCode = 11
+        versionName = "1.1.0"
     }
 
     signingConfigs {
@@ -96,6 +96,8 @@ dependencies {
     implementation(libs.shizuku.provider)
     implementation(libs.hiddenapibypass)
     testImplementation("junit:junit:4.13.2")
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.junit)
 }
 
 // This is the only APK intended for a GitHub Release. Keep the generic Gradle output private and

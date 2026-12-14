@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Yedekleme ve geri yükleme</string>
+    <string name="backup_export">Dilleri yedekle</string>
+    <string name="backup_export_body">Gizli sistem uygulamaları dahil özel dil ayarlarını kaydedin. Şifrelenmemiş JSON dosyası paket adlarını, klon durumunu ve dil etiketlerini içerir. Güvenilir bir konum seçin.</string>
+    <string name="backup_save">JSON kaydet</string>
+    <string name="backup_import">Dilleri geri yükle</string>
+    <string name="backup_import_body">Önce dosyayı inceleyin. Yalnızca listedeki uygulamalar değişir. Eksik uygulamalar yeniden deneyene kadar bekler.</string>
+    <string name="backup_open">JSON dosyası seç</string>
+    <string name="backup_pending">Bekleyenler (%1$d)</string>
+    <string name="backup_pending_body">Uygulamaları yükledikten veya klonladıktan sonra listeyi inceleyip yeniden deneyin. Başarısız değişiklikler ve ayırt edilemeyen klonlar da bekler.</string>
+    <string name="backup_retry">Bekleyenleri incele</string>
+    <string name="backup_clear">Bekleme listesini temizle</string>
+    <string name="backup_clear_body">Bekleme listesi temizlensin mi (%1$d)? Uygulanan diller ve yedek dosyaları değişmez.</string>
+    <string name="backup_waiting">Bekliyor</string>
+    <string name="backup_saving">Kaydedilecek: %1$d. Okunamadığı veya eşleştirilemediği için atlanan: %2$d.</string>
+    <string name="backup_preview">Şimdi uygulanacak: %1$d. Bekleyecek: %2$d. Listedeki uygulamaların mevcut dilleri ve bekleyen kayıtları değiştirilir.</string>
+    <string name="backup_confirm">Geri yükle</string>
+    <string name="backup_saved">Kaydedilen: %1$d. Atlanan: %2$d.</string>
+    <string name="backup_result">Doğrulanan: %1$d. Bu grupta bekleyen: %2$d. Bunlardan başarısız olan: %3$d.</string>
+    <string name="backup_empty">Kaydedilecek özel dil ayarı yok. Atlanan: %1$d.</string>
+    <string name="backup_save_error">Yedek kaydedilemedi. Konumu ve boş alanı kontrol edin.</string>
+    <string name="backup_read_error">Yedek okunamadı. Per-App Language tarafından oluşturulmuş geçerli, boş olmayan bir JSON dosyası seçin (en fazla 2 MB).</string>
+    <string name="backup_restore_error">Geri yükleme kesildi. Tekrar denemeden önce dilleri ve bekleyen kayıtları kontrol edin.</string>
+    <string name="backup_picker_error">Android dosya seçicisi kullanılamıyor.</string>
+    <string name="backup_recorded_only">Shizuku bağlı değil. Yalnızca burada kaydedilen ayarlar yedeklenir. Android ayarlarındaki değişiklikler eksik olabilir.</string>
+    <string name="backup_no_records">Kayıtlı ayar yok. Android’den güncel dilleri okumak için Shizuku’ya bağlanın.</string>
+    <string name="backup_import_offline">Dosyayı inceleyip tüm kayıtları bekleme listesine alın. Shizuku’ya bağlandıktan sonra listeyi inceleyerek hepsini birlikte uygulayın.</string>
+    <string name="backup_queue_preview">Tüm kayıtlar bekleme listesine eklensin mi (%1$d)? Eşleşen kayıtlar değiştirilecek. Diller şimdilik değişmeyecek.</string>
+    <string name="backup_queue">Beklemeye al</string>
+    <string name="backup_queued">Beklemeye alınan: %1$d. Diller değişmedi.</string>
+</resources>

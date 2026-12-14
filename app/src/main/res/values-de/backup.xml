@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Sichern und wiederherstellen</string>
+    <string name="backup_export">Sprachen sichern</string>
+    <string name="backup_export_body">Sichere die Sprachvorgaben, auch für ausgeblendete System-Apps. Die unverschlüsselte JSON-Datei enthält Paketnamen, Klonstatus und Sprach-Tags. Wähle einen sicheren Speicherort.</string>
+    <string name="backup_save">JSON speichern</string>
+    <string name="backup_import">Sprachen wiederherstellen</string>
+    <string name="backup_import_body">Prüfe die Datei zuerst. Nur aufgeführte Apps werden geändert. Fehlende Apps bleiben bis zum nächsten Versuch vorgemerkt.</string>
+    <string name="backup_open">JSON-Datei auswählen</string>
+    <string name="backup_pending">Vorgemerkt (%1$d)</string>
+    <string name="backup_pending_body">Prüfe die Liste nach dem Installieren oder Klonen der Apps erneut. Fehlgeschlagene Änderungen und nicht eindeutig zuordenbare Klone bleiben vorgemerkt.</string>
+    <string name="backup_retry">Vormerkungen prüfen</string>
+    <string name="backup_clear">Vormerkungen löschen</string>
+    <string name="backup_clear_body">Alle Vormerkungen löschen (%1$d)? Angewendete Sprachen und Sicherungsdateien bleiben unverändert.</string>
+    <string name="backup_waiting">Vorgemerkt</string>
+    <string name="backup_saving">Bereit zum Sichern: %1$d. Nicht lesbar oder nicht eindeutig: %2$d.</string>
+    <string name="backup_preview">Jetzt anwenden: %1$d. Vormerken: %2$d. Bisherige Sprachen und Vormerkungen der aufgeführten Apps werden ersetzt.</string>
+    <string name="backup_confirm">Wiederherstellen</string>
+    <string name="backup_saved">Gesichert: %1$d. Übersprungen: %2$d.</string>
+    <string name="backup_result">Bestätigt: %1$d. Noch vorgemerkt: %2$d, davon fehlgeschlagen: %3$d.</string>
+    <string name="backup_empty">Keine App-Sprachen zum Sichern. Übersprungen: %1$d.</string>
+    <string name="backup_save_error">Sicherung fehlgeschlagen. Prüfe Speicherort und freien Speicherplatz.</string>
+    <string name="backup_read_error">Sicherung nicht lesbar. Wähle eine gültige, nicht leere JSON-Datei von Per-App Language (max. 2 MB).</string>
+    <string name="backup_restore_error">Wiederherstellung unterbrochen. Prüfe vor dem nächsten Versuch die aktuellen Sprachen und Vormerkungen.</string>
+    <string name="backup_picker_error">Die Android-Dateiauswahl ist nicht verfügbar.</string>
+    <string name="backup_recorded_only">Keine Verbindung zu Shizuku. Nur hier gespeicherte Einstellungen werden gesichert. Änderungen in Android können fehlen.</string>
+    <string name="backup_no_records">Keine gespeicherten Einträge. Verbinde Shizuku, um die aktuellen Sprachen aus Android zu lesen.</string>
+    <string name="backup_import_offline">Prüfe die Datei und merke alle Einträge vor. Verbinde dann Shizuku und prüfe die Liste, um alle Einträge gemeinsam anzuwenden.</string>
+    <string name="backup_queue_preview">Alle Einträge vormerken (%1$d)? Passende Vormerkungen werden ersetzt. Die Sprachen ändern sich jetzt nicht.</string>
+    <string name="backup_queue">Vormerken</string>
+    <string name="backup_queued">Vorgemerkt: %1$d. Keine Sprache geändert.</string>
+</resources>

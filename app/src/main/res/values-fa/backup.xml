@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">پشتیبان‌گیری و بازیابی</string>
+    <string name="backup_export">پشتیبان‌گیری از زبان‌ها</string>
+    <string name="backup_export_body">زبان‌های اختصاصی را حتی برای برنامه‌های پنهان سیستم ذخیره کنید. فایل JSON رمزگذاری نمی‌شود و شامل نام بسته‌ها، وضعیت نسخهٔ دوم و برچسب زبان‌هاست. محل مطمئنی انتخاب کنید.</string>
+    <string name="backup_save">ذخیرهٔ JSON</string>
+    <string name="backup_import">بازیابی زبان‌ها</string>
+    <string name="backup_import_body">پیش از اعمال تغییرات، فایل را بررسی کنید. فقط برنامه‌های فهرست تغییر می‌کنند. برنامه‌های نصب‌نشده تا تلاش بعدی در انتظار می‌مانند.</string>
+    <string name="backup_open">انتخاب فایل JSON</string>
+    <string name="backup_pending">در انتظار (%1$d)</string>
+    <string name="backup_pending_body">پس از نصب برنامه‌ها یا ایجاد نسخهٔ دوم، فهرست را بررسی و دوباره تلاش کنید. تغییرات ناموفق و نسخه‌های تشخیص‌ناپذیر هم اینجا می‌مانند.</string>
+    <string name="backup_retry">بررسی موارد در انتظار</string>
+    <string name="backup_clear">پاک کردن فهرست انتظار</string>
+    <string name="backup_clear_body">فهرست انتظار (%1$d) پاک شود؟ زبان‌های اعمال‌شده و فایل‌های پشتیبان تغییری نمی‌کنند.</string>
+    <string name="backup_waiting">در انتظار</string>
+    <string name="backup_saving">آمادهٔ ذخیره: %1$d. به دلیل خطای خواندن یا نامشخص بودن برنامه، %2$d مورد رد شد.</string>
+    <string name="backup_preview">اعمال فوری: %1$d. در انتظار: %2$d. زبان‌ها و موارد در انتظار فعلی برنامه‌های زیر جایگزین می‌شوند.</string>
+    <string name="backup_confirm">بازیابی</string>
+    <string name="backup_saved">%1$d مورد ذخیره و %2$d مورد رد شد.</string>
+    <string name="backup_result">%1$d مورد تأیید شد. از این گروه %2$d مورد در انتظار است که %3$d مورد آن ناموفق بود.</string>
+    <string name="backup_empty">زبان اختصاصی برای ذخیره نیست. %1$d مورد رد شد.</string>
+    <string name="backup_save_error">ذخیرهٔ پشتیبان ممکن نبود. محل ذخیره و فضای آزاد را بررسی کنید.</string>
+    <string name="backup_read_error">پشتیبان خوانده نشد. یک فایل JSON معتبر و غیرخالی از Per-App Language با حجم حداکثر ۲ مگابایت انتخاب کنید.</string>
+    <string name="backup_restore_error">بازیابی متوقف شد. پیش از تلاش دوباره، زبان‌های فعلی و فهرست انتظار را بررسی کنید.</string>
+    <string name="backup_picker_error">انتخابگر فایل Android در دسترس نیست.</string>
+    <string name="backup_recorded_only">اتصال به Shizuku قطع است. فقط تنظیمات ثبت‌شده در این برنامه ذخیره می‌شوند. شاید تغییرات انجام‌شده در تنظیمات Android ثبت نشده باشند.</string>
+    <string name="backup_no_records">تنظیماتی برای ذخیره ثبت نشده است. برای خواندن زبان‌های فعلی از Android به Shizuku وصل شوید.</string>
+    <string name="backup_import_offline">فایل را بررسی و همهٔ موارد را در فهرست انتظار ذخیره کنید. پس از اتصال به Shizuku فهرست را بررسی کنید تا همه را یکجا اعمال کنید.</string>
+    <string name="backup_queue_preview">همهٔ موارد (%1$d) به فهرست انتظار افزوده شوند؟ موارد مشابه جایگزین می‌شوند. فعلاً هیچ زبانی تغییر نمی‌کند.</string>
+    <string name="backup_queue">ذخیره در فهرست انتظار</string>
+    <string name="backup_queued">%1$d مورد در فهرست انتظار ذخیره شد. هیچ زبانی تغییر نکرد.</string>
+</resources>

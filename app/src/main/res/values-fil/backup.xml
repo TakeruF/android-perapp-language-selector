@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Pag-backup at pag-restore</string>
+    <string name="backup_export">I-back up ang mga wika</string>
+    <string name="backup_export_body">I-save ang mga nakatalagang wika, kasama ang sa mga nakatagong system app. Hindi naka-encrypt ang JSON file na may mga pangalan ng package, status ng clone at tag ng wika. Pumili ng mapagkakatiwalaang lokasyon.</string>
+    <string name="backup_save">I-save ang JSON</string>
+    <string name="backup_import">I-restore ang mga wika</string>
+    <string name="backup_import_body">Suriin muna ang file. Mga nakalistang app lang ang magbabago. Mananatiling nakabinbin ang mga app na hindi pa naka-install hanggang sa subukan mo ulit.</string>
+    <string name="backup_open">Pumili ng JSON file</string>
+    <string name="backup_pending">Nakabinbin (%1$d)</string>
+    <string name="backup_pending_body">Suriin at subukan ulit pagkatapos i-install o i-clone ang mga app. Mananatili rin dito ang mga nabigong pagbabago at clone na hindi matukoy.</string>
+    <string name="backup_retry">Suriin ang mga nakabinbin</string>
+    <string name="backup_clear">I-clear ang listahan ng nakabinbin</string>
+    <string name="backup_clear_body">I-clear ang listahan ng nakabinbin (%1$d)? Hindi mababago ang mga nailapat na wika at backup file.</string>
+    <string name="backup_waiting">Nakabinbin</string>
+    <string name="backup_saving">Handa nang i-save ang %1$d. Nilaktawan ang %2$d dahil hindi mabasa o matukoy.</string>
+    <string name="backup_preview">Ilalapat ang %1$d ngayon at mananatiling nakabinbin ang %2$d. Papalitan ang mga wika at nakabinbing entry para sa mga nakalistang app.</string>
+    <string name="backup_confirm">I-restore</string>
+    <string name="backup_saved">Na-save ang %1$d. Nilaktawan ang %2$d.</string>
+    <string name="backup_result">Nakumpirma ang %1$d. Nakabinbin pa ang %2$d sa pangkat na ito, kasama ang %3$d na nabigo.</string>
+    <string name="backup_empty">Walang nakatalagang wikang mase-save. Nilaktawan ang %1$d.</string>
+    <string name="backup_save_error">Hindi ma-save ang backup. Suriin ang lokasyon at natitirang espasyo.</string>
+    <string name="backup_read_error">Hindi mabasa ang backup. Pumili ng valid na JSON file ng Per-App Language na may mga setting (hanggang 2 MB).</string>
+    <string name="backup_restore_error">Naputol ang pag-restore. Suriin ang mga kasalukuyang wika at nakabinbing entry bago subukan ulit.</string>
+    <string name="backup_picker_error">Hindi available ang tagapili ng file ng Android.</string>
+    <string name="backup_recorded_only">Hindi nakakonekta ang Shizuku. Mga setting lang na naitala ng app na ito ang mase-save. Maaaring hindi kasama ang mga pagbabago sa mga setting ng Android.</string>
+    <string name="backup_no_records">Walang naitalang setting na mase-save. Ikonekta ang Shizuku para mabasa ang mga kasalukuyang wika mula sa Android.</string>
+    <string name="backup_import_offline">Suriin ang file at i-save ang lahat bilang nakabinbin. Kapag nakakonekta na ang Shizuku, suriin ang listahan para sabay-sabay na ilapat ang mga ito.</string>
+    <string name="backup_queue_preview">Idagdag ang lahat ng entry sa listahan ng nakabinbin (%1$d)? Papalitan ang mga katugmang entry. Wala munang wikang mababago.</string>
+    <string name="backup_queue">I-save bilang nakabinbin</string>
+    <string name="backup_queued">Naidagdag sa listahan ng nakabinbin ang %1$d. Walang wikang nabago.</string>
+</resources>

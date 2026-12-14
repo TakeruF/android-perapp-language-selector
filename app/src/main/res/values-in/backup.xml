@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Pencadangan &amp; pemulihan</string>
+    <string name="backup_export">Cadangkan bahasa</string>
+    <string name="backup_export_body">Simpan bahasa khusus, termasuk untuk aplikasi sistem yang disembunyikan. File JSON tidak dienkripsi dan berisi nama paket, status kloning, serta tag bahasa. Pilih lokasi tepercaya.</string>
+    <string name="backup_save">Simpan JSON</string>
+    <string name="backup_import">Pulihkan bahasa</string>
+    <string name="backup_import_body">Tinjau file sebelum menerapkan perubahan. Hanya aplikasi dalam daftar yang berubah. Aplikasi yang belum terinstal tetap tertunda hingga Anda mencoba lagi.</string>
+    <string name="backup_open">Pilih file JSON</string>
+    <string name="backup_pending">Tertunda (%1$d)</string>
+    <string name="backup_pending_body">Coba lagi setelah menginstal aplikasi atau membuat kloningnya. Perubahan yang gagal dan kloning yang sulit dibedakan juga tetap dalam daftar.</string>
+    <string name="backup_retry">Tinjau aplikasi tertunda</string>
+    <string name="backup_clear">Kosongkan daftar tertunda</string>
+    <string name="backup_clear_body">Kosongkan daftar tertunda (%1$d)? Bahasa yang diterapkan dan file cadangan tidak berubah.</string>
+    <string name="backup_waiting">Tertunda</string>
+    <string name="backup_saving">Siap disimpan: %1$d. Dilewati karena setelan tidak terbaca atau aplikasi tidak dapat diidentifikasi: %2$d.</string>
+    <string name="backup_preview">Terapkan %1$d sekarang dan tunda %2$d. Bahasa serta entri tertunda untuk aplikasi berikut akan diganti.</string>
+    <string name="backup_confirm">Pulihkan</string>
+    <string name="backup_saved">Disimpan: %1$d. Dilewati: %2$d.</string>
+    <string name="backup_result">Terverifikasi: %1$d. Masih tertunda dari proses ini: %2$d, termasuk %3$d yang gagal.</string>
+    <string name="backup_empty">Tidak ada bahasa khusus untuk disimpan. Dilewati: %1$d.</string>
+    <string name="backup_save_error">Gagal menyimpan cadangan. Periksa lokasi dan ruang yang tersedia.</string>
+    <string name="backup_read_error">Gagal membaca cadangan. Pilih file JSON Per-App Language yang valid dan berisi setelan (maks. 2 MB).</string>
+    <string name="backup_restore_error">Pemulihan terhenti. Periksa bahasa saat ini dan daftar tertunda sebelum mencoba lagi.</string>
+    <string name="backup_picker_error">Pemilih file Android tidak tersedia.</string>
+    <string name="backup_recorded_only">Shizuku terputus. Hanya setelan yang dicatat aplikasi ini yang akan disimpan. Perubahan melalui setelan Android mungkin tidak tercakup.</string>
+    <string name="backup_no_records">Belum ada catatan untuk disimpan. Hubungkan Shizuku untuk membaca bahasa saat ini dari Android.</string>
+    <string name="backup_import_offline">Tinjau file dan simpan semua entri sebagai tertunda. Setelah Shizuku terhubung, tinjau daftar tertunda untuk menerapkan semuanya sekaligus.</string>
+    <string name="backup_queue_preview">Tambahkan semua entri ke daftar tertunda (%1$d)? Entri tertunda yang cocok akan diganti. Bahasa belum akan berubah.</string>
+    <string name="backup_queue">Simpan sebagai tertunda</string>
+    <string name="backup_queued">%1$d entri disimpan di daftar tertunda. Bahasa tidak berubah.</string>
+</resources>

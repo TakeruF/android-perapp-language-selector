@@ -2,18 +2,23 @@ package com.takeruf.perapplocale.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -66,9 +71,10 @@ fun ShizukuStatusCard(
 
     Card(
         modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.errorContainer,
-            contentColor = MaterialTheme.colorScheme.onErrorContainer,
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ),
     ) {
         Column(
@@ -79,13 +85,20 @@ fun ShizukuStatusCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Icon(icon, contentDescription = null)
+                Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primary) {
+                    Icon(icon, contentDescription = null, modifier = Modifier.padding(8.dp))
+                }
                 Text(title, style = MaterialTheme.typography.titleMedium)
             }
             Text(body, style = MaterialTheme.typography.bodyMedium)
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = action) { Text(actionLabel) }
-                TextButton(onClick = onRecheck) { Text(stringResource(R.string.recheck)) }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Button(
+                    onClick = action,
+                    shapes = ButtonDefaults.shapes(),
+                ) { Text(actionLabel) }
+                TextButton(onClick = onRecheck) {
+                    Text(stringResource(R.string.recheck), color = MaterialTheme.colorScheme.onPrimaryContainer)
+                }
             }
         }
     }

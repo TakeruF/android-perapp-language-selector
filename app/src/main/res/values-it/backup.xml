@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Backup e ripristino</string>
+    <string name="backup_export">Backup delle lingue</string>
+    <string name="backup_export_body">Salva le lingue personalizzate, anche delle app di sistema nascoste. Il JSON non cifrato contiene nomi dei pacchetti, stato di clonazione e tag di lingua. Scegli una posizione sicura.</string>
+    <string name="backup_save">Salva JSON</string>
+    <string name="backup_import">Ripristina lingue</string>
+    <string name="backup_import_body">Controlla prima il file. Cambieranno solo le app in elenco. Quelle mancanti resteranno in attesa fino al prossimo tentativo.</string>
+    <string name="backup_open">Scegli file JSON</string>
+    <string name="backup_pending">In attesa (%1$d)</string>
+    <string name="backup_pending_body">Riprova dopo aver installato o clonato le app. Anche le modifiche non riuscite e i cloni non identificabili restano in attesa.</string>
+    <string name="backup_retry">Controlla app in attesa</string>
+    <string name="backup_clear">Svuota elenco di attesa</string>
+    <string name="backup_clear_body">Svuotare l’elenco di attesa (%1$d)? Le lingue applicate e i file di backup resteranno invariati.</string>
+    <string name="backup_waiting">In attesa</string>
+    <string name="backup_saving">Da salvare: %1$d. Voci illeggibili o ambigue saltate: %2$d.</string>
+    <string name="backup_preview">Da applicare ora: %1$d. In attesa: %2$d. Verranno sostituite le lingue e le voci in attesa delle app indicate.</string>
+    <string name="backup_confirm">Ripristina</string>
+    <string name="backup_saved">Salvate: %1$d. Saltate: %2$d.</string>
+    <string name="backup_result">Verificate: %1$d. Ancora in attesa: %2$d, di cui non riuscite: %3$d.</string>
+    <string name="backup_empty">Nessuna lingua personalizzata da salvare. Voci saltate: %1$d.</string>
+    <string name="backup_save_error">Impossibile salvare il backup. Verifica la posizione e lo spazio disponibile.</string>
+    <string name="backup_read_error">Backup illeggibile. Scegli un file JSON valido e non vuoto di Per-App Language (massimo 2 MB).</string>
+    <string name="backup_restore_error">Ripristino interrotto. Controlla le lingue e le voci in attesa prima di riprovare.</string>
+    <string name="backup_picker_error">Selettore file di Android non disponibile.</string>
+    <string name="backup_recorded_only">Shizuku è disconnesso. Verranno salvate solo le impostazioni registrate qui. Le modifiche apportate in Android potrebbero mancare.</string>
+    <string name="backup_no_records">Nessuna impostazione registrata. Connetti Shizuku per leggere le lingue attuali da Android.</string>
+    <string name="backup_import_offline">Controlla il file e metti tutte le voci in attesa. Dopo aver connesso Shizuku, controlla l’elenco per applicarle insieme.</string>
+    <string name="backup_queue_preview">Mettere tutte le voci in attesa (%1$d)? Le voci corrispondenti verranno sostituite. Le lingue non cambieranno ora.</string>
+    <string name="backup_queue">Metti in attesa</string>
+    <string name="backup_queued">Voci messe in attesa: %1$d. Nessuna lingua modificata.</string>
+</resources>

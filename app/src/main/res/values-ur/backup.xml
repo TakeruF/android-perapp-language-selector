@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">بیک اپ اور بحالی</string>
+    <string name="backup_export">زبانوں کا بیک اپ لیں</string>
+    <string name="backup_export_body">زبان کی الگ ترتیبات محفوظ کریں، بشمول پوشیدہ سسٹم ایپس۔ غیر مرموز JSON میں پیکیج کے نام، کلون کی حیثیت اور زبان کے ٹیگ شامل ہیں۔ قابل اعتماد جگہ چنیں۔</string>
+    <string name="backup_save">JSON محفوظ کریں</string>
+    <string name="backup_import">زبانیں بحال کریں</string>
+    <string name="backup_import_body">لاگو کرنے سے پہلے فائل دیکھیں۔ صرف فہرست میں موجود ایپس بدلیں گی۔ غیر نصب ایپس دوبارہ کوشش تک زیر التوا رہیں گی۔</string>
+    <string name="backup_open">JSON فائل چنیں</string>
+    <string name="backup_pending">زیر التوا (%1$d)</string>
+    <string name="backup_pending_body">ایپس انسٹال کرنے یا کلون بنانے کے بعد جائزہ لے کر دوبارہ کوشش کریں۔ ناکام تبدیلیاں اور غیر واضح کلون بھی یہیں رہیں گے۔</string>
+    <string name="backup_retry">زیر التوا ایپس دیکھیں</string>
+    <string name="backup_clear">زیر التوا فہرست صاف کریں</string>
+    <string name="backup_clear_body">زیر التوا فہرست (%1$d) صاف کریں؟ لاگو زبانیں اور بیک اپ فائلیں نہیں بدلیں گی۔</string>
+    <string name="backup_waiting">زیر التوا</string>
+    <string name="backup_saving">محفوظ کرنے کے لیے تیار: %1$d۔ پڑھنے یا شناخت میں دشواری کی وجہ سے چھوڑے گئے: %2$d۔</string>
+    <string name="backup_preview">فوری بحالی: %1$d۔ زیر التوا: %2$d۔ درج ایپس کی موجودہ زبانیں اور زیر التوا اندراجات بدل جائیں گے۔</string>
+    <string name="backup_confirm">بحال کریں</string>
+    <string name="backup_saved">محفوظ شدہ: %1$d۔ نظر انداز کردہ: %2$d۔</string>
+    <string name="backup_result">تصدیق شدہ: %1$d۔ اس بار زیر التوا: %2$d۔ ان میں شامل ناکام تبدیلیاں: %3$d۔</string>
+    <string name="backup_empty">محفوظ کرنے کے لیے زبان کی کوئی الگ ترتیب نہیں۔ چھوڑے گئے: %1$d۔</string>
+    <string name="backup_save_error">بیک اپ محفوظ نہیں ہوا۔ جگہ اور دستیاب گنجائش دیکھیں۔</string>
+    <string name="backup_read_error">بیک اپ نہیں پڑھا جا سکا۔ Per-App Language کی درست اور غیر خالی JSON فائل چنیں (زیادہ سے زیادہ ۲ ایم بی)۔</string>
+    <string name="backup_restore_error">بحالی رک گئی۔ دوبارہ کوشش سے پہلے موجودہ زبانیں اور زیر التوا فہرست دیکھیں۔</string>
+    <string name="backup_picker_error">Android کا فائل منتخب کرنے کا آلہ دستیاب نہیں۔</string>
+    <string name="backup_recorded_only">Shizuku سے رابطہ نہیں ہے۔ صرف اس ایپ میں درج ترتیبات محفوظ ہوں گی۔ ممکن ہے Android کی ترتیبات میں کی گئی تبدیلیاں شامل نہ ہوں۔</string>
+    <string name="backup_no_records">محفوظ کرنے کے لیے کوئی ریکارڈ نہیں۔ Android کی موجودہ زبانیں پڑھنے کے لیے Shizuku سے جڑیں۔</string>
+    <string name="backup_import_offline">فائل دیکھ کر سبھی اندراجات زیر التوا محفوظ کریں۔ Shizuku سے جڑنے کے بعد فہرست دیکھ کر سبھی ایک ساتھ لاگو کریں۔</string>
+    <string name="backup_queue_preview">سبھی اندراجات (%1$d) زیر التوا فہرست میں شامل کریں؟ ملتے ہوئے اندراجات بدل جائیں گے۔ ابھی زبانیں نہیں بدلیں گی۔</string>
+    <string name="backup_queue">زیر التوا محفوظ کریں</string>
+    <string name="backup_queued">زیر التوا فہرست میں محفوظ اندراجات: %1$d۔ کوئی زبان نہیں بدلی۔</string>
+</resources>

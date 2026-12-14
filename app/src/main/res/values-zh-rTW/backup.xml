@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">備份與還原</string>
+    <string name="backup_export">備份語言設定</string>
+    <string name="backup_export_body">儲存個別語言設定，包括已隱藏的系統應用程式。JSON 檔案沒有加密，內含套件名稱、分身狀態及語言標記。請選擇可信任的儲存位置。</string>
+    <string name="backup_save">儲存為 JSON</string>
+    <string name="backup_import">還原語言設定</string>
+    <string name="backup_import_body">套用前請先確認檔案內容。只會變更列出的應用程式。未安裝的項目會保留至下次重試。</string>
+    <string name="backup_open">選取 JSON 檔案</string>
+    <string name="backup_pending">待還原 (%1$d)</string>
+    <string name="backup_pending_body">安裝應用程式或建立分身後，請確認並重試。套用失敗或無法辨識分身的項目也會保留在這裡。</string>
+    <string name="backup_retry">查看待還原項目</string>
+    <string name="backup_clear">清空待還原清單</string>
+    <string name="backup_clear_body">要清空待還原清單（%1$d 項）嗎？已套用的語言與備份檔案不會變更。</string>
+    <string name="backup_waiting">待還原</string>
+    <string name="backup_saving">即將儲存 %1$d 項。因無法讀取或辨識而略過 %2$d 項。</string>
+    <string name="backup_preview">立即套用 %1$d 項，保留 %2$d 項待還原。將覆寫下列應用程式的語言設定和待還原紀錄。</string>
+    <string name="backup_confirm">還原</string>
+    <string name="backup_saved">已儲存 %1$d 項，略過 %2$d 項。</string>
+    <string name="backup_result">已驗證 %1$d 項。本次仍有 %2$d 項待還原，其中 %3$d 項套用失敗。</string>
+    <string name="backup_empty">沒有可儲存的個別語言設定。已略過 %1$d 項。</string>
+    <string name="backup_save_error">無法儲存備份。請檢查儲存位置和可用空間。</string>
+    <string name="backup_read_error">無法讀取備份。請選取有效且含有設定的 Per-App Language JSON 檔案（不超過 2 MB）。</string>
+    <string name="backup_restore_error">還原中斷。重試前請先確認目前的語言設定與待還原項目。</string>
+    <string name="backup_picker_error">無法開啟 Android 檔案選擇器。</string>
+    <string name="backup_recorded_only">Shizuku 未連線。只會儲存本應用程式記錄的設定，可能不含在 Android 設定中所做的變更。</string>
+    <string name="backup_no_records">沒有可儲存的紀錄。請連線至 Shizuku 以讀取 Android 目前的語言設定。</string>
+    <string name="backup_import_offline">確認檔案內容後可將所有項目加入待還原清單。連線至 Shizuku 後，請從清單確認並一次套用。</string>
+    <string name="backup_queue_preview">要將全部 %1$d 項加入待還原清單嗎？相符的待還原紀錄會被覆寫，目前的語言不會變更。</string>
+    <string name="backup_queue">加入待還原清單</string>
+    <string name="backup_queued">已將 %1$d 項加入待還原清單。語言設定未變更。</string>
+</resources>

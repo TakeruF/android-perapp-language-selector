@@ -3,39 +3,45 @@ package com.takeruf.perapplocale.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.ClickableText
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -45,11 +51,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.takeruf.perapplocale.R
@@ -70,7 +77,6 @@ import kotlinx.coroutines.withContext
  * [LocaleCatalog]), and searchable by endonym, English name or tag — 日本語, Japanese and ja-JP
  * all find the same row.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LocaleSheet(
     app: AppInfo,
@@ -80,11 +86,10 @@ fun LocaleSheet(
     onDismiss: () -> Unit,
     onApply: (LocaleOption, Boolean) -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     var selectedTag by remember(app.target) { mutableStateOf(app.localeTag) }
-    var query by remember(app.target) { mutableStateOf("") }
-    var supportedLanguagesExpanded by remember(app.target) { mutableStateOf(false) }
+    val search = remember(app.target) { TextFieldState() }
+    val query = search.text.toString()
 
     val supportedLocales by produceState<SupportedLocales>(
         initialValue = SupportedLocales.Loading,
@@ -94,12 +99,14 @@ fun LocaleSheet(
     }
 
     // ~800 locales with several display names each: too slow for the frame that opens the sheet.
-    val catalog by produceState<List<LocaleEntry>?>(initialValue = null) {
-        value = withContext(Dispatchers.Default) { LocaleCatalog.entries() }
+    val context = LocalContext.current
+    val catalog by produceState<List<LocaleEntry>?>(initialValue = null, key1 = context) {
+        value = withContext(Dispatchers.Default) { LocaleCatalog.entries(context) }
     }
 
-    val rows = remember(catalog, query, app.localeTag, supportedLocales) {
-        catalog?.let { buildRows(it, query, app.localeTag, supportedLocales) }.orEmpty()
+    val defaultLabel = stringResource(R.string.system_default)
+    val rows = remember(catalog, query, app.localeTag, supportedLocales, defaultLabel) {
+        catalog?.let { buildRows(it, query, app.localeTag, supportedLocales, defaultLabel) }.orEmpty()
     }
 
     val listState = rememberLazyListState()
@@ -112,14 +119,15 @@ fun LocaleSheet(
         if (index > 0) listState.scrollToItem(index)
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight(0.92f)
-                .padding(horizontal = 24.dp)
-                .padding(bottom = 24.dp),
-        ) {
+    LocalePickerSheet(
+        onDismiss = onDismiss,
+        search = search,
+        rows = rows,
+        listState = listState,
+        loading = catalog == null,
+        selectedTag = selectedTag,
+        onSelect = { selectedTag = it },
+        header = {
             Text(app.label, style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(
                 app.packageName,
@@ -127,63 +135,9 @@ fun LocaleSheet(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            SupportedLocalesSummary(
-                supportedLocales = supportedLocales,
-                expanded = supportedLanguagesExpanded,
-                onExpand = { supportedLanguagesExpanded = true },
-            )
-
-            Spacer(Modifier.height(12.dp))
-
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text(stringResource(R.string.language_search_hint)) },
-                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-                trailingIcon = {
-                    if (query.isNotEmpty()) {
-                        IconButton(onClick = { query = "" }) {
-                            Icon(Icons.Filled.Clear, contentDescription = stringResource(R.string.clear_search))
-                        }
-                    }
-                },
-                singleLine = true,
-                shape = RoundedCornerShape(28.dp),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            )
-
-            Spacer(Modifier.height(8.dp))
-
-            Box(Modifier.weight(1f)) {
-                when {
-                    catalog == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator()
-                    }
-                    rows.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text(
-                            stringResource(R.string.no_language_matches, query.trim()),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    else -> LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
-                        items(rows, key = { it.key }) { row ->
-                            when (row) {
-                                is SheetRow.Header -> GroupHeader(row.group)
-                                is SheetRow.Item -> LocaleRow(
-                                    entry = row.entry,
-                                    selected = selectedTag == row.entry.tag,
-                                    onClick = { selectedTag = row.entry.tag },
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-
-            HorizontalDivider(Modifier.padding(vertical = 8.dp))
-
+            SupportedLocalesSummary(supportedLocales)
+        },
+        actions = {
             val selection = remember(catalog, selectedTag) {
                 catalog?.firstOrNull { it.tag == selectedTag }?.toOption()
                     ?: LocaleOption(selectedTag, LocaleOption.labelFor(selectedTag))
@@ -192,7 +146,7 @@ fun LocaleSheet(
                 if (selection.isSystemDefault) {
                     stringResource(R.string.selected_system_default)
                 } else {
-                    stringResource(R.string.selected_language, selection.label, selection.tag)
+                    stringResource(R.string.selected_language, bidiWrap(selection.label), bidiWrap(selection.tag))
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 maxLines = 1,
@@ -216,27 +170,25 @@ fun LocaleSheet(
                     ),
                 ) {
                     Text(
-                        stringResource(R.string.unsupported_language_warning, selection.label),
+                        stringResource(R.string.unsupported_language_warning, bidiWrap(selection.label)),
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(12.dp),
                     )
                 }
             }
 
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(8.dp))
 
             val canApply = enabled && !busy
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(
-                    onClick = { onApply(selection, false) },
+            ApplyButtons {
+                ActionButton(
+                    stringResource(R.string.apply), { onApply(selection, false) },
+                    enabled = canApply, outlined = true,
+                )
+                ActionButton(
+                    stringResource(R.string.apply_and_restart), { onApply(selection, true) },
                     enabled = canApply,
-                    modifier = Modifier.weight(1f),
-                ) { Text(stringResource(R.string.apply)) }
-                Button(
-                    onClick = { onApply(selection, true) },
-                    enabled = canApply,
-                    modifier = Modifier.weight(1f),
-                ) { Text(stringResource(R.string.apply_and_restart)) }
+                )
             }
 
             if (!enabled) {
@@ -247,17 +199,30 @@ fun LocaleSheet(
                     modifier = Modifier.padding(top = 8.dp),
                 )
             }
-        }
-    }
-
+        },
+    )
 }
 
 @Composable
-private fun SupportedLocalesSummary(
-    supportedLocales: SupportedLocales,
-    expanded: Boolean,
-    onExpand: () -> Unit,
-) {
+private fun ApplyButtons(content: @Composable () -> Unit) {
+    // Keep equal widths, stacking only if a translated label would wrap in half the row.
+    Layout(content = content, modifier = Modifier.fillMaxWidth()) { buttons, constraints ->
+        val width = constraints.maxWidth
+        val half = (width - 12.dp.roundToPx()) / 2
+        val stack = buttons.any { it.maxIntrinsicWidth(Int.MAX_VALUE) > half }
+        val buttonWidth = if (stack) width else half
+        val bounds = constraints.copy(minWidth = buttonWidth, maxWidth = buttonWidth)
+        val (apply, restart) = buttons.map { it.measure(bounds) }
+        val height = if (stack) apply.height + restart.height else maxOf(apply.height, restart.height)
+        layout(width, height) {
+            apply.placeRelative(0, 0)
+            restart.placeRelative(width - buttonWidth, if (stack) apply.height else 0)
+        }
+    }
+}
+
+@Composable
+private fun SupportedLocalesSummary(supportedLocales: SupportedLocales) {
     Column(Modifier.padding(top = 10.dp)) {
         when (supportedLocales) {
             SupportedLocales.Loading -> Text(
@@ -266,76 +231,55 @@ private fun SupportedLocalesSummary(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             is SupportedLocales.Declared -> {
-                Text(
-                    stringResource(R.string.supported_languages_count, supportedLocales.tags.size),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                val languageNames = remember(supportedLocales.tags) {
+                var showAll by remember(supportedLocales) { mutableStateOf(false) }
+                val names = remember(supportedLocales.tags) {
                     supportedLocales.tags.map { tag ->
                         val entry = LocaleCatalog.entryFor(tag, LocaleGroup.SUPPORTED)
                         entry.displayName.ifBlank { entry.label }
                     }
                 }
-                val preview = languageNames.take(SUPPORTED_LOCALE_PREVIEW_SIZE).joinToString(", ")
-                if (expanded || languageNames.size <= SUPPORTED_LOCALE_PREVIEW_SIZE) {
+                val preview = names.take(SUPPORTED_LOCALE_PREVIEW_SIZE).joinToString(", ")
+                val more = names.size > SUPPORTED_LOCALE_PREVIEW_SIZE
+                Column(
+                    Modifier.fillMaxWidth().then(
+                        if (more) Modifier.clickable(
+                            onClickLabel = stringResource(R.string.show_all_supported_languages),
+                        ) { showAll = true } else Modifier,
+                    ),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            stringResource(R.string.supported_languages_count, names.size),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        if (more) Icon(Icons.Filled.KeyboardArrowDown, null, tint = MaterialTheme.colorScheme.primary)
+                    }
                     Text(
-                        languageNames.joinToString(", "),
+                        if (more) stringResource(R.string.supported_languages_preview_more, preview, names.size - SUPPORTED_LOCALE_PREVIEW_SIZE)
+                        else preview,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                } else {
-                    val collapsedText = stringResource(
-                        R.string.supported_languages_preview_more,
-                        preview,
-                        languageNames.size - SUPPORTED_LOCALE_PREVIEW_SIZE,
-                    )
-                    val moreStart = collapsedText.indexOf(preview)
-                        .takeIf { it >= 0 }
-                        ?.plus(preview.length)
-                        ?: 0
-                    val moreColor = MaterialTheme.colorScheme.primary
-                    val moreText = remember(
-                        collapsedText,
-                        moreStart,
-                        moreColor,
-                    ) {
-                        buildAnnotatedString {
-                            append(collapsedText)
-                            addStyle(
-                                style = SpanStyle(
-                                    color = moreColor,
-                                    fontWeight = FontWeight.SemiBold,
-                                ),
-                                start = moreStart,
-                                end = collapsedText.length,
-                            )
-                            addStringAnnotation(
-                                tag = SUPPORTED_LOCALE_MORE_ANNOTATION,
-                                annotation = "expand",
-                                start = moreStart,
-                                end = collapsedText.length,
-                            )
-                        }
-                    }
-                    @Suppress("DEPRECATION")
-                    ClickableText(
-                        text = moreText,
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        ),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
-                        onClick = { offset ->
-                            if (
-                                moreText.getStringAnnotations(
-                                    tag = SUPPORTED_LOCALE_MORE_ANNOTATION,
-                                    start = offset,
-                                    end = offset,
-                                ).isNotEmpty()
-                            ) {
-                                onExpand()
+                    )
+                }
+                if (showAll) {
+                    AlertDialog(
+                        onDismissRequest = { showAll = false },
+                        title = { Text(stringResource(R.string.supported_languages_dialog_title)) },
+                        text = {
+                            LazyColumn(Modifier.heightIn(max = 360.dp)) {
+                                items(names.size) { index ->
+                                    Text(
+                                        "${bidiWrap(names[index])} · ${bidiWrap(supportedLocales.tags[index])}",
+                                        modifier = Modifier.padding(vertical = 6.dp),
+                                    )
+                                }
                             }
+                        },
+                        confirmButton = {
+                            TextButton(onClick = { showAll = false }) { Text(stringResource(R.string.close)) }
                         },
                     )
                 }
@@ -360,7 +304,6 @@ private fun SupportedLocalesSummary(
 }
 
 private const val SUPPORTED_LOCALE_PREVIEW_SIZE = 4
-private const val SUPPORTED_LOCALE_MORE_ANNOTATION = "supported-locale-more"
 
 internal sealed interface SheetRow {
     val key: String
@@ -369,7 +312,7 @@ internal sealed interface SheetRow {
         override val key: String get() = "header:$group"
     }
 
-    data class Item(val entry: LocaleEntry) : SheetRow {
+    data class Item(val entry: LocaleEntry, val index: Int, val count: Int) : SheetRow {
         override val key: String get() = "tag:${entry.group}:${entry.tag}"
     }
 }
@@ -386,6 +329,7 @@ internal fun buildRows(
     rawQuery: String,
     currentTag: String,
     supportedLocales: SupportedLocales,
+    systemDefaultLabel: String,
 ): List<SheetRow> {
     // A locale already applied to this app that the catalog does not list — set by another tool,
     // or shipped by a system image this one does not know. It has to stay reachable.
@@ -421,7 +365,7 @@ internal fun buildRows(
         return sections.flatMapTo(ArrayList()) { (group, entries) ->
             buildList<SheetRow> {
                 add(SheetRow.Header(group))
-                entries.forEach { add(SheetRow.Item(it)) }
+                entries.forEachIndexed { index, entry -> add(SheetRow.Item(entry, index, entries.size)) }
             }
         }
     }
@@ -430,14 +374,19 @@ internal fun buildRows(
     // locale from the broad fallback list.
     return sections.flatMapTo(ArrayList()) { (group, entries) ->
         val matches = entries
-            .mapNotNull { entry -> entry.score(needle).takeIf { it >= 0 }?.let { it to entry } }
+            .mapNotNull { entry ->
+                val rank = if (entry.isSystemDefault && needle in LocaleCatalog.normalizeQuery(systemDefaultLabel)) {
+                    0
+                } else entry.score(needle)
+                if (rank >= 0) rank to entry else null
+            }
             .sortedBy { it.first } // stable: ties keep each section's own ordering
         if (matches.isEmpty()) {
             emptyList()
         } else {
             buildList<SheetRow> {
                 add(SheetRow.Header(group))
-                matches.forEach { (_, entry) -> add(SheetRow.Item(entry)) }
+                matches.forEachIndexed { index, (_, entry) -> add(SheetRow.Item(entry, index, matches.size)) }
             }
         }
     }
@@ -462,32 +411,110 @@ internal fun GroupHeader(group: LocaleGroup) {
     )
 }
 
+/** The two pickers share keyboard behavior, group boundaries and accessibility semantics. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun LocaleRow(entry: LocaleEntry, selected: Boolean, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+internal fun LocalePickerSheet(
+    onDismiss: () -> Unit,
+    search: TextFieldState,
+    rows: List<SheetRow>,
+    listState: LazyListState,
+    loading: Boolean,
+    selectedTag: String?,
+    onSelect: (String) -> Unit,
+    header: @Composable ColumnScope.() -> Unit,
+    actions: @Composable ColumnScope.() -> Unit,
+) {
+    val sheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    )
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        modifier = Modifier.imePadding(),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
-        RadioButton(selected = selected, onClick = onClick)
-        Column(Modifier.weight(1f)) {
-            Text(
-                if (entry.isSystemDefault) stringResource(R.string.system_default) else entry.label,
-                style = MaterialTheme.typography.bodyLarge,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+        val focus = LocalFocusManager.current
+        val keyboard = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+        BoxWithConstraints(Modifier.fillMaxWidth().fillMaxHeight(0.94f).padding(horizontal = 16.dp)) {
+            val available = maxHeight
+            Column {
+                // Keep results reachable in landscape, with a large font or with the IME open.
+                if (!keyboard) {
+                    Column(
+                        Modifier.heightIn(max = available * 0.25f).verticalScroll(rememberScrollState())
+                            .padding(horizontal = 4.dp, vertical = 6.dp),
+                        content = header,
+                    )
+                }
+                InlineSearchBar(search, stringResource(R.string.language_search_hint))
+                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    when {
+                        loading -> LoadingMark()
+                        rows.isEmpty() -> Text(
+                            stringResource(R.string.no_language_matches, search.text.toString().trim()),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        else -> LazyColumn(
+                            state = listState,
+                            modifier = Modifier.fillMaxSize(),
+                            verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+                            contentPadding = PaddingValues(bottom = 8.dp),
+                        ) {
+                            items(rows, key = { it.key }) { row ->
+                                when (row) {
+                                    is SheetRow.Header -> GroupHeader(row.group)
+                                    is SheetRow.Item -> LocaleRow(row, selectedTag == row.entry.tag) {
+                                        onSelect(row.entry.tag)
+                                        focus.clearFocus()
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (!keyboard) {
+                    Column(
+                        Modifier.fillMaxWidth().heightIn(max = available * 0.42f)
+                            .verticalScroll(rememberScrollState()).padding(bottom = 12.dp),
+                    ) {
+                        HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                        actions()
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LocaleRow(row: SheetRow.Item, selected: Boolean, onClick: () -> Unit) {
+    val entry = row.entry
+    SegmentedListItem(
+        selected = selected,
+        onClick = onClick,
+        shapes = segmentShapes(row.index, row.count),
+        colors = segmentColors(),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+        trailingContent = if (selected) {
+            { Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.onSecondaryContainer) }
+        } else null,
+        supportingContent = {
             Text(
                 if (entry.isSystemDefault) stringResource(R.string.follows_device_language) else entry.subtitle,
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
-        }
-        if (selected) Icon(Icons.Filled.Check, contentDescription = null)
+        },
+    ) {
+        Text(
+            if (entry.isSystemDefault) stringResource(R.string.system_default) else entry.label,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }

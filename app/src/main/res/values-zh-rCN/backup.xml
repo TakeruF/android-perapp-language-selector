@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">备份与恢复</string>
+    <string name="backup_export">备份应用语言</string>
+    <string name="backup_export_body">保存单独设置的应用语言，包括已隐藏的系统应用。JSON 文件未加密，包含软件包名称、是否为分身和语言标签。请选择安全的保存位置。</string>
+    <string name="backup_save">保存为 JSON</string>
+    <string name="backup_import">恢复应用语言</string>
+    <string name="backup_import_body">确认文件内容后，仅对列出的应用生效。未安装的应用会保留到下次重试。</string>
+    <string name="backup_open">选择 JSON 文件</string>
+    <string name="backup_pending">待恢复（%1$d）</string>
+    <string name="backup_pending_body">安装应用或创建分身后请重试。设置失败或无法确定对应分身的项目也会保留。</string>
+    <string name="backup_retry">查看并重试</string>
+    <string name="backup_clear">清空待恢复列表</string>
+    <string name="backup_clear_body">删除全部 %1$d 条待恢复记录？已应用的语言和备份文件不受影响。</string>
+    <string name="backup_waiting">待恢复</string>
+    <string name="backup_saving">将保存 %1$d 项。因无法读取或匹配，已跳过 %2$d 项。</string>
+    <string name="backup_preview">将立即应用 %1$d 项，保留 %2$d 项待恢复。以下应用的现有语言和待恢复记录将被覆盖。</string>
+    <string name="backup_confirm">恢复</string>
+    <string name="backup_saved">已保存 %1$d 项，跳过 %2$d 项。</string>
+    <string name="backup_result">已验证 %1$d 项。本次仍有 %2$d 项待恢复（其中 %3$d 项失败）。</string>
+    <string name="backup_empty">没有可保存的应用语言设置。已跳过 %1$d 项。</string>
+    <string name="backup_save_error">无法保存备份。请检查保存位置和可用空间。</string>
+    <string name="backup_read_error">无法读取备份。请选择本应用生成且包含设置的 JSON 文件（不超过 2 MB）。</string>
+    <string name="backup_restore_error">恢复中断。请检查当前语言和待恢复记录后再重试。</string>
+    <string name="backup_picker_error">无法打开 Android 文件选择器。</string>
+    <string name="backup_recorded_only">Shizuku 未连接。仅保存本应用记录的设置，可能不包含在 Android 设置中所做的更改。</string>
+    <string name="backup_no_records">没有可保存的记录。连接 Shizuku 后可以读取 Android 当前的应用语言。</string>
+    <string name="backup_import_offline">确认文件内容后可将全部项目加入待恢复列表。连接 Shizuku 后，请从列表中批量应用。</string>
+    <string name="backup_queue_preview">将 %1$d 项加入待恢复列表？相同应用的待恢复记录会被覆盖，当前语言不会改变。</string>
+    <string name="backup_queue">加入待恢复列表</string>
+    <string name="backup_queued">已将 %1$d 项加入待恢复列表。语言设置未更改。</string>
+</resources>

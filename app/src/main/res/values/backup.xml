@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Backup &amp; restore</string>
+    <string name="backup_export">Back up languages</string>
+    <string name="backup_export_body">Save language overrides, including hidden system apps. The unencrypted JSON contains package names, clone status and language tags. Choose a trusted location.</string>
+    <string name="backup_save">Save JSON</string>
+    <string name="backup_import">Restore languages</string>
+    <string name="backup_import_body">Review the file before applying it. Only listed apps will change. Missing apps stay pending until you retry.</string>
+    <string name="backup_open">Choose JSON file</string>
+    <string name="backup_pending">Pending (%1$d)</string>
+    <string name="backup_pending_body">After installing the apps or setting up their clones, review and retry. Failed changes and ambiguous clones also stay here.</string>
+    <string name="backup_retry">Review pending apps</string>
+    <string name="backup_clear">Clear pending list</string>
+    <string name="backup_clear_body">Clear the pending list (%1$d)? Applied languages and backup files will stay unchanged.</string>
+    <string name="backup_waiting">Pending</string>
+    <string name="backup_saving">Ready to save: %1$d. Skipped due to unreadable settings or ambiguous matches: %2$d.</string>
+    <string name="backup_preview">Apply now: %1$d. Keep pending: %2$d. This replaces existing languages and pending entries for the listed apps.</string>
+    <string name="backup_confirm">Restore</string>
+    <string name="backup_saved">Saved %1$d. Skipped %2$d.</string>
+    <string name="backup_result">Verified: %1$d. Pending from this batch: %2$d. Failed changes included in this count: %3$d.</string>
+    <string name="backup_empty">No language overrides to save. Skipped %1$d.</string>
+    <string name="backup_save_error">Could not save the backup. Check the location and available space.</string>
+    <string name="backup_read_error">Could not read the backup. Choose a valid, nonempty Per-App Language JSON file (up to 2 MB).</string>
+    <string name="backup_restore_error">Restore interrupted. Check current languages and pending entries before retrying.</string>
+    <string name="backup_picker_error">The Android file picker is unavailable.</string>
+    <string name="backup_recorded_only">Shizuku is disconnected. Only settings recorded by this app will be saved. Changes made in Android settings may be missing.</string>
+    <string name="backup_no_records">No recorded settings to save. Connect Shizuku to read current languages from Android.</string>
+    <string name="backup_import_offline">Review the file and save all entries as pending. Once Shizuku is connected, review the pending list to apply them together.</string>
+    <string name="backup_queue_preview">Add all entries to the pending list (%1$d)? Matching pending entries will be replaced. No languages will change now.</string>
+    <string name="backup_queue">Save as pending</string>
+    <string name="backup_queued">Saved to the pending list: %1$d. No languages changed.</string>
+</resources>

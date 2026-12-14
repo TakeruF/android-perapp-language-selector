@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Sauvegarde et restauration</string>
+    <string name="backup_export">Sauvegarder les langues</string>
+    <string name="backup_export_body">Les applis système masquées sont incluses. Le JSON non chiffré contient les noms de package, le statut de clone et les codes de langue des applis configurées. Choisissez un emplacement sûr.</string>
+    <string name="backup_save">Enregistrer le JSON</string>
+    <string name="backup_import">Restaurer les langues</string>
+    <string name="backup_import_body">Vérifiez le fichier. Seules les applis indiquées seront modifiées. Les applis absentes resteront en attente jusqu’au prochain essai.</string>
+    <string name="backup_open">Choisir un fichier JSON</string>
+    <string name="backup_pending">En attente (%1$d)</string>
+    <string name="backup_pending_body">Réessayez après avoir installé les applis ou créé leurs clones. Les échecs et les clones difficiles à identifier restent aussi en attente.</string>
+    <string name="backup_retry">Vérifier et réessayer</string>
+    <string name="backup_clear">Vider la liste d’attente</string>
+    <string name="backup_clear_body">Vider la liste d’attente (%1$d) ? Les langues appliquées et les fichiers de sauvegarde seront conservés.</string>
+    <string name="backup_waiting">En attente</string>
+    <string name="backup_saving">À enregistrer : %1$d. Entrées illisibles ou ambiguës ignorées : %2$d.</string>
+    <string name="backup_preview">À appliquer : %1$d. En attente : %2$d. Les langues et les entrées en attente des applis indiquées seront remplacées.</string>
+    <string name="backup_confirm">Restaurer</string>
+    <string name="backup_saved">Enregistrées : %1$d. Ignorées : %2$d.</string>
+    <string name="backup_result">Vérifications réussies : %1$d. En attente pour ce lot : %2$d. Échecs compris dans ce total : %3$d.</string>
+    <string name="backup_empty">Aucune langue à sauvegarder. Applis ignorées : %1$d.</string>
+    <string name="backup_save_error">Enregistrement impossible. Vérifiez l’emplacement et l’espace disponible.</string>
+    <string name="backup_read_error">Lecture impossible. Choisissez un JSON de Per-App Language contenant des réglages valides (2 Mo maximum).</string>
+    <string name="backup_restore_error">Restauration interrompue. Vérifiez les langues et la liste d’attente avant de réessayer.</string>
+    <string name="backup_picker_error">Impossible d’ouvrir le sélecteur de fichiers Android.</string>
+    <string name="backup_recorded_only">Shizuku est déconnecté. Seuls les réglages enregistrés par cette appli seront sauvegardés. Les changements effectués dans Android peuvent manquer.</string>
+    <string name="backup_no_records">Aucun réglage enregistré à sauvegarder. Connectez Shizuku pour lire les langues actuelles dans Android.</string>
+    <string name="backup_import_offline">Vérifiez le fichier et placez toutes les entrées en attente. Une fois Shizuku connecté, appliquez-les ensemble depuis la liste d’attente.</string>
+    <string name="backup_queue_preview">Mettre toutes les entrées en attente (%1$d) ? Les entrées en attente correspondantes seront remplacées. Les langues actuelles ne changeront pas.</string>
+    <string name="backup_queue">Mettre en attente</string>
+    <string name="backup_queued">Entrées mises en attente : %1$d. Aucune langue modifiée.</string>
+</resources>

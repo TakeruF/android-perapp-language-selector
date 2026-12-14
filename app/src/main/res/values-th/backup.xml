@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">สำรองและกู้คืน</string>
+    <string name="backup_export">สำรองการตั้งค่าภาษา</string>
+    <string name="backup_export_body">บันทึกภาษาที่ตั้งแยกไว้ รวมถึงแอประบบที่ซ่อนอยู่ ไฟล์ JSON ไม่ได้เข้ารหัสและมีชื่อแพ็กเกจ สถานะการโคลน และแท็กภาษา โปรดเลือกตำแหน่งที่เชื่อถือได้</string>
+    <string name="backup_save">บันทึก JSON</string>
+    <string name="backup_import">กู้คืนการตั้งค่าภาษา</string>
+    <string name="backup_import_body">ตรวจสอบไฟล์ก่อนใช้ เฉพาะแอปในรายการเท่านั้นที่จะเปลี่ยน แอปที่ยังไม่ได้ติดตั้งจะอยู่ในรายการรอจนกว่าจะลองอีกครั้ง</string>
+    <string name="backup_open">เลือกไฟล์ JSON</string>
+    <string name="backup_pending">รอดำเนินการ (%1$d)</string>
+    <string name="backup_pending_body">เมื่อติดตั้งแอปหรือสร้างโคลนแล้ว ให้ตรวจสอบและลองอีกครั้ง รายการที่ใช้ไม่ได้และโคลนที่ระบุไม่ได้จะยังอยู่ที่นี่</string>
+    <string name="backup_retry">ตรวจสอบรายการรอ</string>
+    <string name="backup_clear">ล้างรายการรอ</string>
+    <string name="backup_clear_body">ล้างรายการรอ (%1$d) ไหม ภาษาที่ใช้แล้วและไฟล์สำรองจะไม่เปลี่ยนแปลง</string>
+    <string name="backup_waiting">รอดำเนินการ</string>
+    <string name="backup_saving">พร้อมบันทึก %1$d รายการ ข้าม %2$d รายการเพราะอ่านค่าไม่ได้หรือระบุแอปไม่ได้</string>
+    <string name="backup_preview">ใช้ทันที %1$d รายการ รอดำเนินการ %2$d รายการ ระบบจะแทนที่ภาษาเดิมและรายการรอของแอปต่อไปนี้</string>
+    <string name="backup_confirm">กู้คืน</string>
+    <string name="backup_saved">บันทึกแล้ว %1$d รายการ ข้าม %2$d รายการ</string>
+    <string name="backup_result">ตรวจสอบแล้ว %1$d รายการ ในชุดนี้ยังรอดำเนินการ %2$d รายการ ซึ่งรวมถึง %3$d รายการที่ไม่สำเร็จ</string>
+    <string name="backup_empty">ไม่มีภาษาที่ตั้งแยกไว้ให้บันทึก ข้าม %1$d รายการ</string>
+    <string name="backup_save_error">บันทึกข้อมูลสำรองไม่ได้ ตรวจสอบตำแหน่งและพื้นที่ว่าง</string>
+    <string name="backup_read_error">อ่านข้อมูลสำรองไม่ได้ เลือกไฟล์ JSON ที่ถูกต้องจาก Per-App Language ซึ่งมีการตั้งค่าอยู่และขนาดไม่เกิน 2 MB</string>
+    <string name="backup_restore_error">การกู้คืนหยุดลง ตรวจสอบภาษาปัจจุบันและรายการรอก่อนลองใหม่</string>
+    <string name="backup_picker_error">ตัวเลือกไฟล์ของ Android ไม่พร้อมใช้งาน</string>
+    <string name="backup_recorded_only">ไม่ได้เชื่อมต่อ Shizuku จึงบันทึกเฉพาะค่าที่แอปนี้เก็บไว้ การเปลี่ยนแปลงในการตั้งค่า Android อาจไม่รวมอยู่ด้วย</string>
+    <string name="backup_no_records">ไม่มีข้อมูลที่บันทึกไว้ เชื่อมต่อ Shizuku เพื่ออ่านภาษาปัจจุบันจาก Android</string>
+    <string name="backup_import_offline">ตรวจสอบไฟล์แล้วบันทึกทุกอย่างไว้ในรายการรอ เมื่อเชื่อมต่อ Shizuku แล้ว ให้ตรวจสอบรายการเพื่อใช้พร้อมกัน</string>
+    <string name="backup_queue_preview">เพิ่มทั้งหมด (%1$d) ลงในรายการรอไหม ระบบจะแทนที่รายการรอที่ตรงกัน แต่จะยังไม่เปลี่ยนภาษา</string>
+    <string name="backup_queue">บันทึกไว้ในรายการรอ</string>
+    <string name="backup_queued">บันทึกไว้ในรายการรอแล้ว %1$d รายการ ยังไม่มีการเปลี่ยนภาษา</string>
+</resources>

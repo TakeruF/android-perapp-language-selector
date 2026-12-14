@@ -2,9 +2,12 @@ package com.takeruf.perapplocale.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -19,8 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.takeruf.perapplocale.R
 import com.takeruf.perapplocale.shizuku.ShizukuState
 
-const val ADB_START_COMMAND: String =
-    "adb shell sh /storage/emulated/0/Android/data/moe.shizuku.privileged.api/start.sh"
+private const val SHIZUKU_RELEASES = "https://github.com/RikkaApps/Shizuku/releases/latest"
 
 /**
  * The whole Shizuku story on one screen: where the app currently stands, the four steps that get
@@ -35,7 +37,6 @@ fun SetupScreen(
     onRecheck: () -> Unit,
     onOpenShizukuApp: () -> Unit,
     onOpenUrl: (String) -> Unit,
-    onCopy: (String) -> Unit,
 ) {
     DocScaffold(
         title = stringResource(R.string.shizuku_setup_guide),
@@ -48,6 +49,7 @@ fun SetupScreen(
             onRequestPermission = onRequestPermission,
             onRecheck = onRecheck,
             onOpenShizukuApp = onOpenShizukuApp,
+            onOpenReleases = { onOpenUrl(SHIZUKU_RELEASES) },
         )
 
         DocSection(stringResource(R.string.why_shizuku_title)) {
@@ -70,17 +72,16 @@ fun SetupScreen(
                 stringResource(R.string.setup_computer_title),
                 stringResource(R.string.setup_computer_body),
             )
-            DocCommand(ADB_START_COMMAND) { onCopy(ADB_START_COMMAND) }
             DocStep(
                 4,
                 stringResource(R.string.setup_grant_title),
-                stringResource(R.string.setup_grant_body),
+                stringResource(R.string.setup_grant_body, stringResource(R.string.grant_permission)),
             )
         }
 
         DocCallout(
-            stringResource(R.string.setup_reboot_title),
-            stringResource(R.string.setup_reboot_body),
+            stringResource(R.string.limitation_reboot_title),
+            stringResource(R.string.setup_reboot_body, 2, 3),
         )
 
         DocSection(stringResource(R.string.troubleshooting_title)) {
@@ -115,26 +116,28 @@ private fun CurrentStatus(
     onRequestPermission: () -> Unit,
     onRecheck: () -> Unit,
     onOpenShizukuApp: () -> Unit,
+    onOpenReleases: () -> Unit,
 ) {
-    val ready = shizuku == ShizukuState.READY
     val (title, body) = when (shizuku) {
         ShizukuState.READY ->
             stringResource(R.string.connected) to stringResource(R.string.connected_body)
         ShizukuState.PERMISSION_REQUIRED ->
-            stringResource(R.string.waiting_for_permission) to stringResource(R.string.waiting_for_permission_body)
+            stringResource(R.string.waiting_for_permission) to
+                stringResource(R.string.waiting_for_permission_body, 4)
         ShizukuState.NOT_RUNNING ->
-            stringResource(R.string.shizuku_installed_not_running) to stringResource(R.string.shizuku_installed_not_running_body)
+            stringResource(R.string.shizuku_installed_not_running) to
+                stringResource(R.string.shizuku_installed_not_running_body, 2, 3)
         ShizukuState.NOT_INSTALLED ->
-            stringResource(R.string.shizuku_not_installed) to stringResource(R.string.shizuku_not_installed_short_body)
+            stringResource(R.string.shizuku_not_installed) to
+                stringResource(R.string.shizuku_not_installed_short_body, 1)
     }
 
     Card(
         modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(
-            containerColor = if (ready) MaterialTheme.colorScheme.primaryContainer
-            else MaterialTheme.colorScheme.errorContainer,
-            contentColor = if (ready) MaterialTheme.colorScheme.onPrimaryContainer
-            else MaterialTheme.colorScheme.onErrorContainer,
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ),
     ) {
         Column(
@@ -143,12 +146,25 @@ private fun CurrentStatus(
         ) {
             Text(title, style = MaterialTheme.typography.titleSmall)
             Text(body, style = MaterialTheme.typography.bodyMedium)
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (shizuku == ShizukuState.PERMISSION_REQUIRED) {
-                    TextButton(onClick = onRequestPermission) { Text(stringResource(R.string.grant_permission)) }
+                    Button(onClick = onRequestPermission, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.grant_permission)) }
                 }
-                TextButton(onClick = onOpenShizukuApp) { Text(stringResource(R.string.open_shizuku)) }
-                TextButton(onClick = onRecheck) { Text(stringResource(R.string.recheck)) }
+                if (shizuku == ShizukuState.NOT_INSTALLED) {
+                    Button(onClick = onOpenShizukuApp, shapes = ButtonDefaults.shapes()) {
+                        Text(stringResource(R.string.google_play))
+                    }
+                    OutlinedButton(onClick = onOpenReleases) {
+                        Text(stringResource(R.string.github_releases))
+                    }
+                } else {
+                    Button(onClick = onOpenShizukuApp, shapes = ButtonDefaults.shapes()) {
+                        Text(stringResource(R.string.open_shizuku))
+                    }
+                }
+                TextButton(onClick = onRecheck) {
+                    Text(stringResource(R.string.recheck), color = MaterialTheme.colorScheme.onPrimaryContainer)
+                }
             }
         }
     }

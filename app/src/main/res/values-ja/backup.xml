@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">バックアップと復元</string>
+    <string name="backup_export">言語設定のバックアップ</string>
+    <string name="backup_export_body">非表示のシステムアプリを含め、個別に設定した言語を保存します。パッケージ名、クローンの区別、言語タグを含む JSON は暗号化されません。安全な保存先を選んでください。</string>
+    <string name="backup_save">JSON で保存</string>
+    <string name="backup_import">言語設定の復元</string>
+    <string name="backup_import_body">ファイルの内容を確認してから、記載されたアプリだけに設定を適用します。未インストールのアプリは再試行するまで保留します。</string>
+    <string name="backup_open">JSON ファイルを選択</string>
+    <string name="backup_pending">復元保留中（%1$d件）</string>
+    <string name="backup_pending_body">アプリのインストールやクローンの作成後に再試行してください。適用に失敗した場合やクローンを特定できない場合も保留されます。</string>
+    <string name="backup_retry">保留分を確認して再試行</string>
+    <string name="backup_clear">保留リストを消去</string>
+    <string name="backup_clear_body">保留中の%1$d件をすべて削除しますか？ 適用済みの言語とバックアップファイルは変わりません。</string>
+    <string name="backup_waiting">保留</string>
+    <string name="backup_saving">保存対象は%1$d件です。読み取れない、または対象を特定できない%2$d件を除外しました。</string>
+    <string name="backup_preview">%1$d件を適用し、%2$d件を保留します。以下のアプリの言語設定と保留内容を上書きします。</string>
+    <string name="backup_confirm">復元する</string>
+    <string name="backup_saved">%1$d件を保存し、%2$d件を除外しました。</string>
+    <string name="backup_result">適用を確認したのは%1$d件です。今回の保留は%2$d件（うち失敗%3$d件）です。</string>
+    <string name="backup_empty">保存できる個別の言語設定がありません。除外したアプリは%1$d件です。</string>
+    <string name="backup_save_error">保存できませんでした。保存先と空き容量を確認してください。</string>
+    <string name="backup_read_error">読み込めませんでした。設定が含まれるこのアプリの JSON ファイル（2 MB 以下）を選んでください。</string>
+    <string name="backup_restore_error">復元を中断しました。現在の言語設定と保留内容を確認してから再試行してください。</string>
+    <string name="backup_picker_error">Android のファイル選択画面を開けませんでした。</string>
+    <string name="backup_recorded_only">Shizuku に接続していないため、このアプリに記録された設定だけを保存します。Android の設定画面での変更は反映されない場合があります。</string>
+    <string name="backup_no_records">保存できる記録がありません。Shizuku に接続すると、Android から現在の言語設定を読み取れます。</string>
+    <string name="backup_import_offline">内容を確認して全件を保留できます。Shizuku に接続後、保留リストからまとめて適用してください。</string>
+    <string name="backup_queue_preview">%1$d件を保留します。同じアプリの保留内容は上書きされます。現在の言語設定は変わりません。</string>
+    <string name="backup_queue">保留リストに保存</string>
+    <string name="backup_queued">%1$d件を保留リストに保存しました。言語設定は変更していません。</string>
+</resources>

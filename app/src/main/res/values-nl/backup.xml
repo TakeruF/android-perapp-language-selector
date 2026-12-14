@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Back-up en herstel</string>
+    <string name="backup_export">Back-up van talen maken</string>
+    <string name="backup_export_body">Sla ook de taalinstellingen van verborgen systeemapps op. Het onversleutelde JSON-bestand bevat pakketnamen, kloonstatus en taaltags. Kies een veilige locatie.</string>
+    <string name="backup_save">JSON opslaan</string>
+    <string name="backup_import">Talen herstellen</string>
+    <string name="backup_import_body">Controleer eerst het bestand. Alleen de vermelde apps veranderen. Ontbrekende apps blijven op de wachtlijst tot je het opnieuw probeert.</string>
+    <string name="backup_open">JSON-bestand kiezen</string>
+    <string name="backup_pending">Wachtlijst (%1$d)</string>
+    <string name="backup_pending_body">Controleer de lijst opnieuw na het installeren of klonen. Mislukte wijzigingen en onduidelijke koppelingen met klonen blijven op de lijst.</string>
+    <string name="backup_retry">Wachtlijst controleren</string>
+    <string name="backup_clear">Wachtlijst wissen</string>
+    <string name="backup_clear_body">Wachtlijst wissen (%1$d)? Toegepaste talen en back-ups blijven ongewijzigd.</string>
+    <string name="backup_waiting">In afwachting</string>
+    <string name="backup_saving">Klaar om op te slaan: %1$d. Onleesbaar of niet eenduidig: %2$d.</string>
+    <string name="backup_preview">Nu toepassen: %1$d. Op de wachtlijst: %2$d. Dit vervangt de talen en wachtlijstgegevens voor de vermelde apps.</string>
+    <string name="backup_confirm">Herstellen</string>
+    <string name="backup_saved">Opgeslagen: %1$d. Overgeslagen: %2$d.</string>
+    <string name="backup_result">Gecontroleerd: %1$d. Nog in afwachting: %2$d, waarvan mislukt: %3$d.</string>
+    <string name="backup_empty">Geen aparte talen om op te slaan. Overgeslagen: %1$d.</string>
+    <string name="backup_save_error">Kan de back-up niet opslaan. Controleer de locatie en de vrije ruimte.</string>
+    <string name="backup_read_error">Kan de back-up niet lezen. Kies een geldig, niet-leeg JSON-bestand van Per-App Language (max. 2 MB).</string>
+    <string name="backup_restore_error">Herstel onderbroken. Controleer de huidige talen en de wachtlijst voor je het opnieuw probeert.</string>
+    <string name="backup_picker_error">De Android-bestandskiezer is niet beschikbaar.</string>
+    <string name="backup_recorded_only">Geen verbinding met Shizuku. Alleen hier vastgelegde instellingen worden opgeslagen. Wijzigingen in Android kunnen ontbreken.</string>
+    <string name="backup_no_records">Geen vastgelegde instellingen. Verbind Shizuku om de huidige talen van Android te lezen.</string>
+    <string name="backup_import_offline">Controleer het bestand en zet alles op de wachtlijst. Verbind Shizuku en controleer de lijst om alles samen toe te passen.</string>
+    <string name="backup_queue_preview">Alles op de wachtlijst zetten (%1$d)? Bestaande vermeldingen voor dezelfde apps worden vervangen. De talen veranderen nu niet.</string>
+    <string name="backup_queue">Op wachtlijst zetten</string>
+    <string name="backup_queued">Op de wachtlijst gezet: %1$d. Geen talen gewijzigd.</string>
+</resources>

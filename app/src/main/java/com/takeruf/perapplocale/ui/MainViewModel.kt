@@ -92,6 +92,13 @@ class MainViewModel(
     private var lastScannedForReady = false
     private var dataLoadingStarted = false
 
+    internal val backup = BackupController(
+        application, viewModelScope, appRepository, settingsStore,
+        canStart = { dataLoadingStarted && !resettingAll.value && busyTargets.value.isEmpty() },
+        connected = { shizukuRepository.state.value == ShizukuState.READY },
+        refresh = ::refresh,
+    )
+
     val uiState: StateFlow<MainUiState> =
         combine(
             shizukuRepository.state,
@@ -142,7 +149,9 @@ class MainViewModel(
         // still recognisable immediately after launch.
         val merged = apps.map { app ->
             if (app.localeKnown) app
-            else settings.assignments[app.assignmentKey]?.let { app.copy(localeTag = it) } ?: app
+            else settings.assignments[app.assignmentKey]?.let {
+                app.copy(localeTag = it.substringBefore(','))
+            } ?: app
         }
 
         val eligible = merged.filter { settings.showSystemApps || !it.isSystemApp }
@@ -234,7 +243,7 @@ class MainViewModel(
 
     /** Clears every per-app locale override after the Activity has obtained confirmation. */
     fun resetAllCustomizations() {
-        if (resettingAll.value || busyTargets.value.isNotEmpty()) return
+        if (backup.busy || resettingAll.value || busyTargets.value.isNotEmpty()) return
         viewModelScope.launch {
             if (shizukuRepository.state.value != ShizukuState.READY) {
                 events.send(UiEvent.Error(text(R.string.reset_all_requires_shizuku)))
@@ -408,7 +417,7 @@ class MainViewModel(
      * relaunch it, which is what makes the change visible in apps that cache their strings.
      */
     fun apply(target: AppTarget, option: LocaleOption, restart: Boolean) {
-        if (resettingAll.value || busyTargets.value.isNotEmpty()) return
+        if (backup.busy || resettingAll.value || busyTargets.value.isNotEmpty()) return
         viewModelScope.launch {
             busyTargets.value = setOf(target)
             try {
@@ -472,7 +481,7 @@ class MainViewModel(
 
     /** Applies one locale to every target, even when a target already has another override. */
     fun applyBulk(targets: Set<AppTarget>, option: LocaleOption) {
-        if (targets.isEmpty() || resettingAll.value || busyTargets.value.isNotEmpty()) return
+        if (backup.busy || targets.isEmpty() || resettingAll.value || busyTargets.value.isNotEmpty()) return
         viewModelScope.launch {
             busyTargets.value = targets
             val ownPackageName = getApplication<Application>().packageName
@@ -533,7 +542,7 @@ class MainViewModel(
 
     private fun appliedMessage(option: LocaleOption): String =
         if (option.isSystemDefault) text(R.string.reset_to_system_locale)
-        else text(R.string.applied_language, option.label)
+        else text(R.string.applied_language, bidiWrap(option.label))
 
     private fun text(id: Int, vararg args: Any?): String =
         getApplication<Application>().getString(id, *args)

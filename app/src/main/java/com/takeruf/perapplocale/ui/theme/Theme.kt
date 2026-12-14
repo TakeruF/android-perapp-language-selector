@@ -1,7 +1,7 @@
 package com.takeruf.perapplocale.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
@@ -22,5 +22,5 @@ fun PerAppLocaleTheme(
     val colorScheme =
         if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
 
-    MaterialTheme(colorScheme = colorScheme, content = content)
+    MaterialExpressiveTheme(colorScheme = colorScheme, content = content)
 }

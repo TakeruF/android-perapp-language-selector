@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Копіювання й відновлення</string>
+    <string name="backup_export">Резервна копія мов</string>
+    <string name="backup_export_body">Збережіть також мови прихованих системних застосунків. Незашифрований файл JSON містить назви пакетів, позначки клонів і теги мов. Виберіть надійне сховище.</string>
+    <string name="backup_save">Зберегти JSON</string>
+    <string name="backup_import">Відновити мови</string>
+    <string name="backup_import_body">Спочатку перевірте файл. Зміняться лише вказані застосунки. Відсутні залишаться в черзі до наступної спроби.</string>
+    <string name="backup_open">Вибрати файл JSON</string>
+    <string name="backup_pending">У черзі (%1$d)</string>
+    <string name="backup_pending_body">Після встановлення застосунків або створення клонів перевірте чергу й повторіть спробу. Невдалі зміни та неоднозначні збіги клонів також залишаться в черзі.</string>
+    <string name="backup_retry">Перевірити чергу</string>
+    <string name="backup_clear">Очистити чергу</string>
+    <string name="backup_clear_body">Очистити чергу (%1$d)? Застосовані мови й резервні копії не зміняться.</string>
+    <string name="backup_waiting">У черзі</string>
+    <string name="backup_saving">Готово до збереження: %1$d. Не вдалося прочитати або зіставити: %2$d.</string>
+    <string name="backup_preview">Застосувати зараз: %1$d. Залишити в черзі: %2$d. Мови й записи черги для вказаних застосунків буде замінено.</string>
+    <string name="backup_confirm">Відновити</string>
+    <string name="backup_saved">Збережено: %1$d. Пропущено: %2$d.</string>
+    <string name="backup_result">Перевірено: %1$d. У черзі з цієї групи: %2$d, з них із помилками: %3$d.</string>
+    <string name="backup_empty">Немає окремих мов для збереження. Пропущено: %1$d.</string>
+    <string name="backup_save_error">Не вдалося зберегти копію. Перевірте місце збереження й вільний простір.</string>
+    <string name="backup_read_error">Копію не прочитано. Виберіть дійсний непорожній файл JSON з Per-App Language (до 2 МБ).</string>
+    <string name="backup_restore_error">Відновлення перервано. Перевірте поточні мови й чергу перед повторною спробою.</string>
+    <string name="backup_picker_error">Системне вікно вибору файлів недоступне.</string>
+    <string name="backup_recorded_only">Shizuku не підключено. Буде збережено лише записані тут налаштування. Зміни в налаштуваннях Android можуть бути відсутні.</string>
+    <string name="backup_no_records">Немає записаних налаштувань. Підключіть Shizuku, щоб прочитати поточні мови з Android.</string>
+    <string name="backup_import_offline">Перевірте файл і додайте всі записи в чергу. Після підключення Shizuku перевірте чергу й застосуйте зміни разом.</string>
+    <string name="backup_queue_preview">Додати всі записи в чергу (%1$d)? Відповідні записи буде замінено. Зараз мови не зміняться.</string>
+    <string name="backup_queue">У чергу</string>
+    <string name="backup_queued">Додано в чергу: %1$d. Мови не змінено.</string>
+</resources>

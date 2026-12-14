@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Sao lưu và khôi phục</string>
+    <string name="backup_export">Sao lưu ngôn ngữ</string>
+    <string name="backup_export_body">Lưu các thiết lập ngôn ngữ riêng, kể cả của ứng dụng hệ thống bị ẩn. Tệp JSON không mã hóa chứa tên gói, trạng thái nhân bản và thẻ ngôn ngữ. Hãy chọn nơi lưu đáng tin cậy.</string>
+    <string name="backup_save">Lưu JSON</string>
+    <string name="backup_import">Khôi phục ngôn ngữ</string>
+    <string name="backup_import_body">Kiểm tra tệp trước khi áp dụng. Chỉ ứng dụng trong danh sách mới thay đổi. Ứng dụng chưa cài đặt sẽ chờ đến lần thử tiếp theo.</string>
+    <string name="backup_open">Chọn tệp JSON</string>
+    <string name="backup_pending">Đang chờ (%1$d)</string>
+    <string name="backup_pending_body">Hãy kiểm tra và thử lại sau khi cài đặt hoặc tạo bản nhân bản của ứng dụng. Thay đổi không thành công và bản nhân bản không xác định được cũng sẽ nằm ở đây.</string>
+    <string name="backup_retry">Xem danh sách chờ</string>
+    <string name="backup_clear">Xóa danh sách chờ</string>
+    <string name="backup_clear_body">Xóa danh sách chờ (%1$d)? Ngôn ngữ đã áp dụng và tệp sao lưu sẽ không thay đổi.</string>
+    <string name="backup_waiting">Đang chờ</string>
+    <string name="backup_saving">Có thể lưu %1$d mục. Bỏ qua %2$d mục do không đọc được hoặc không xác định được ứng dụng.</string>
+    <string name="backup_preview">Áp dụng ngay %1$d mục và giữ %2$d mục trong danh sách chờ. Ngôn ngữ và mục đang chờ của các ứng dụng bên dưới sẽ bị thay thế.</string>
+    <string name="backup_confirm">Khôi phục</string>
+    <string name="backup_saved">Đã lưu %1$d mục, bỏ qua %2$d mục.</string>
+    <string name="backup_result">Đã xác minh %1$d mục. Còn %2$d mục đang chờ trong lần này, gồm %3$d mục bị lỗi.</string>
+    <string name="backup_empty">Không có thiết lập ngôn ngữ riêng để lưu. Đã bỏ qua %1$d mục.</string>
+    <string name="backup_save_error">Không thể lưu bản sao lưu. Kiểm tra vị trí và dung lượng trống.</string>
+    <string name="backup_read_error">Không thể đọc bản sao lưu. Hãy chọn tệp JSON hợp lệ của Per-App Language có chứa thiết lập (tối đa 2 MB).</string>
+    <string name="backup_restore_error">Khôi phục bị gián đoạn. Kiểm tra ngôn ngữ hiện tại và các mục đang chờ trước khi thử lại.</string>
+    <string name="backup_picker_error">Không thể mở trình chọn tệp của Android.</string>
+    <string name="backup_recorded_only">Shizuku chưa kết nối. Chỉ những thiết lập do ứng dụng này ghi lại mới được lưu. Các thay đổi trong phần cài đặt Android có thể bị bỏ sót.</string>
+    <string name="backup_no_records">Chưa có thiết lập nào được ghi lại. Hãy kết nối Shizuku để đọc ngôn ngữ hiện tại từ Android.</string>
+    <string name="backup_import_offline">Kiểm tra tệp và lưu tất cả vào danh sách chờ. Khi đã kết nối Shizuku, hãy xem lại danh sách để áp dụng cùng lúc.</string>
+    <string name="backup_queue_preview">Thêm tất cả vào danh sách chờ (%1$d)? Các mục chờ trùng khớp sẽ bị thay thế. Ngôn ngữ hiện tại chưa thay đổi.</string>
+    <string name="backup_queue">Thêm vào danh sách chờ</string>
+    <string name="backup_queued">Đã lưu %1$d mục vào danh sách chờ. Ngôn ngữ không thay đổi.</string>
+</resources>

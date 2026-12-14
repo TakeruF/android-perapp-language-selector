@@ -15,10 +15,29 @@ body:
       options:
         - English
         - Simplified Chinese
-        - Japanese
-        - Korean
+        - Traditional Chinese
         - Spanish
+        - Portuguese (Brazil)
+        - Indonesian
+        - Japanese
+        - Russian
+        - Hindi
+        - German
         - French
+        - Turkish
+        - Vietnamese
+        - Korean
+        - Arabic
+        - Thai
+        - Ukrainian
+        - Polish
+        - Italian
+        - Bengali
+        - Persian
+        - Malay
+        - Dutch
+        - Urdu
+        - Filipino
         - Other
     validations:
       required: true

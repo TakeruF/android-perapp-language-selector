@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">ব্যাকআপ ও পুনরুদ্ধার</string>
+    <string name="backup_export">ভাষার ব্যাকআপ নিন</string>
+    <string name="backup_export_body">লুকানো সিস্টেম অ্যাপসহ সব অ্যাপের আলাদা ভাষা সেটিংস সেভ করুন। এনক্রিপশনবিহীন JSON ফাইলে প্যাকেজের নাম, ক্লোনের অবস্থা ও ভাষার ট্যাগ থাকে। বিশ্বস্ত জায়গা বেছে নিন।</string>
+    <string name="backup_save">JSON সেভ করুন</string>
+    <string name="backup_import">ভাষা পুনরুদ্ধার করুন</string>
+    <string name="backup_import_body">প্রয়োগের আগে ফাইলটি দেখুন। শুধু তালিকাভুক্ত অ্যাপ বদলাবে। ইনস্টল করা নেই এমন অ্যাপ পরের চেষ্টা পর্যন্ত অপেক্ষায় থাকবে।</string>
+    <string name="backup_open">JSON ফাইল বেছে নিন</string>
+    <string name="backup_pending">অপেক্ষায় (%1$d)</string>
+    <string name="backup_pending_body">অ্যাপ ইনস্টল বা ক্লোন তৈরি করে তালিকা দেখুন ও আবার চেষ্টা করুন। ব্যর্থ পরিবর্তন ও যে ক্লোনগুলো শনাক্ত করা যায়নি সেগুলোও এখানে থাকে।</string>
+    <string name="backup_retry">অপেক্ষায় থাকা অ্যাপ দেখুন</string>
+    <string name="backup_clear">অপেক্ষার তালিকা মুছুন</string>
+    <string name="backup_clear_body">অপেক্ষার তালিকা (%1$d) মুছবেন? প্রয়োগ করা ভাষা ও ব্যাকআপ ফাইল বদলাবে না।</string>
+    <string name="backup_waiting">অপেক্ষায়</string>
+    <string name="backup_saving">সেভ করার জন্য প্রস্তুত: %1$d। পড়া বা শনাক্ত করা যায়নি বলে বাদ গেছে: %2$d।</string>
+    <string name="backup_preview">এখন প্রয়োগ হবে: %1$d। অপেক্ষায় থাকবে: %2$d। এই অ্যাপগুলোর বর্তমান ভাষা ও অপেক্ষায় থাকা সেটিংস প্রতিস্থাপিত হবে।</string>
+    <string name="backup_confirm">পুনরুদ্ধার করুন</string>
+    <string name="backup_saved">সেভ হয়েছে %1$dটি। বাদ গেছে %2$dটি।</string>
+    <string name="backup_result">যাচাই হয়েছে %1$dটি। এই দলের %2$dটি অপেক্ষায় আছে, এর মধ্যে %3$dটি প্রয়োগ করা যায়নি।</string>
+    <string name="backup_empty">সেভ করার মতো আলাদা ভাষা সেটিং নেই। বাদ গেছে %1$dটি।</string>
+    <string name="backup_save_error">ব্যাকআপ সেভ করা যায়নি। নির্বাচিত জায়গা ও খালি স্টোরেজ দেখুন।</string>
+    <string name="backup_read_error">ব্যাকআপ পড়া যায়নি। Per-App Language-এর বৈধ ও খালি নয় এমন JSON ফাইল বেছে নিন (সর্বোচ্চ ২ এমবি)।</string>
+    <string name="backup_restore_error">পুনরুদ্ধার থেমে গেছে। আবার চেষ্টা করার আগে বর্তমান ভাষা ও অপেক্ষার তালিকা দেখুন।</string>
+    <string name="backup_picker_error">Android-এর ফাইল বাছাইয়ের সুবিধা পাওয়া যাচ্ছে না।</string>
+    <string name="backup_recorded_only">Shizuku সংযুক্ত নেই। শুধু এই অ্যাপে রেকর্ড করা সেটিংস সেভ হবে। Android-এর সেটিংসে করা পরিবর্তন বাদ যেতে পারে।</string>
+    <string name="backup_no_records">সেভ করার মতো কোনো রেকর্ড নেই। Android থেকে বর্তমান ভাষা পড়তে Shizuku সংযুক্ত করুন।</string>
+    <string name="backup_import_offline">ফাইল দেখে সব সেটিংস অপেক্ষার তালিকায় সেভ করুন। Shizuku সংযুক্ত হলে তালিকা দেখে সব একসঙ্গে প্রয়োগ করুন।</string>
+    <string name="backup_queue_preview">সবগুলো (%1$d) অপেক্ষার তালিকায় যোগ করবেন? তালিকার মিল থাকা সেটিংস প্রতিস্থাপিত হবে। এখন কোনো ভাষা বদলাবে না।</string>
+    <string name="backup_queue">অপেক্ষার তালিকায় রাখুন</string>
+    <string name="backup_queued">অপেক্ষার তালিকায় সেভ হয়েছে %1$dটি। কোনো ভাষা বদলায়নি।</string>
+</resources>

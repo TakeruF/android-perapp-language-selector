@@ -1,6 +1,7 @@
 package com.takeruf.perapplocale.data
 
-import android.content.res.Resources
+import android.app.LocaleManager
+import android.content.Context
 import android.icu.util.ULocale
 import android.os.LocaleList
 import java.text.Collator
@@ -86,8 +87,7 @@ data class LocaleEntry(
  */
 object LocaleCatalog {
 
-    @Volatile private var cached: List<LocaleEntry>? = null
-    @Volatile private var cachedKey: String = ""
+    @Volatile private var cached: Pair<String, List<LocaleEntry>>? = null
 
     /** Representative tags for the most spoken languages, most speakers first. */
     private val COMMON_TAGS = listOf(
@@ -155,32 +155,19 @@ object LocaleCatalog {
         }
     }
 
-    fun entries(): List<LocaleEntry> {
-        val key = cacheKey()
-        cached?.let { if (cachedKey == key) return it }
-        val built = build()
-        cached = built
-        cachedKey = key
-        return built
+    fun entries(context: Context): List<LocaleEntry> {
+        // Even Resources.getSystem() can include the tool's own UI override in this process.
+        val system = context.getSystemService(LocaleManager::class.java).systemLocales
+        val key = system.toLanguageTags() + "|" + Locale.getDefault().toLanguageTag()
+        cached?.let { if (it.first == key) return it.second }
+        return build(system).also { cached = key to it }
     }
 
     /** An entry for a tag outside the catalog — one already applied to an app, say. */
     fun entryFor(tag: String, group: LocaleGroup): LocaleEntry =
         if (tag.isEmpty()) SYSTEM_DEFAULT else entryFor(Locale.forLanguageTag(tag), group, tag)
 
-    private fun cacheKey(): String = systemLocales().toLanguageTags() + "|" + Locale.getDefault().toLanguageTag()
-
-    /**
-     * The device's language list, in the order the user put it in Android's settings. We read the
-     * system configuration rather than [LocaleList.getDefault] so a per-app locale on *this* app
-     * cannot disguise itself as the device language.
-     */
-    private fun systemLocales(): LocaleList {
-        val fromSystem = Resources.getSystem().configuration.locales
-        return if (!fromSystem.isEmpty) fromSystem else LocaleList.getDefault()
-    }
-
-    private fun build(): List<LocaleEntry> {
+    private fun build(system: LocaleList): List<LocaleEntry> {
         val available = LinkedHashMap<String, Locale>()
         for (locale in Locale.getAvailableLocales()) {
             if (locale.language.isNullOrEmpty()) continue
@@ -196,7 +183,6 @@ object LocaleCatalog {
         val result = ArrayList<LocaleEntry>(available.size + 2)
         result += SYSTEM_DEFAULT
 
-        val system = systemLocales()
         for (i in 0 until system.size()) {
             val locale = system.get(i) ?: continue
             val tag = locale.toLanguageTag()

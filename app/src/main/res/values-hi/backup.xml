@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">बैकअप और बहाली</string>
+    <string name="backup_export">भाषाओं का बैकअप लें</string>
+    <string name="backup_export_body">छिपे हुए सिस्टम ऐप समेत सभी की अलग भाषा सेटिंग सेव करें। बिना एन्क्रिप्शन वाली JSON फ़ाइल में पैकेज के नाम, क्लोन की स्थिति और भाषा टैग होते हैं। भरोसेमंद जगह चुनें।</string>
+    <string name="backup_save">JSON सेव करें</string>
+    <string name="backup_import">भाषाएँ बहाल करें</string>
+    <string name="backup_import_body">लागू करने से पहले फ़ाइल जाँचें। सिर्फ़ सूची वाले ऐप बदलेंगे। जो ऐप इंस्टॉल नहीं हैं, वे अगली कोशिश तक लंबित रहेंगे।</string>
+    <string name="backup_open">JSON फ़ाइल चुनें</string>
+    <string name="backup_pending">लंबित (%1$d)</string>
+    <string name="backup_pending_body">ऐप इंस्टॉल करने या क्लोन बनाने के बाद जाँचकर फिर कोशिश करें। असफल बदलाव और पहचाने न जा सके क्लोन भी यहीं रहेंगे।</string>
+    <string name="backup_retry">लंबित ऐप देखें</string>
+    <string name="backup_clear">लंबित सूची साफ़ करें</string>
+    <string name="backup_clear_body">लंबित सूची (%1$d) साफ़ करें? लागू भाषाएँ और बैकअप फ़ाइलें नहीं बदलेंगी।</string>
+    <string name="backup_waiting">लंबित</string>
+    <string name="backup_saving">सेव करने के लिए तैयार: %1$d। पढ़ने या पहचानने में दिक्कत के कारण छोड़े गए: %2$d।</string>
+    <string name="backup_preview">अभी लागू होंगे: %1$d। लंबित रहेंगे: %2$d। इन ऐप की मौजूदा भाषा और लंबित सेटिंग बदल जाएँगी।</string>
+    <string name="backup_confirm">बहाल करें</string>
+    <string name="backup_saved">सेव हुए: %1$d। छोड़े गए: %2$d।</string>
+    <string name="backup_result">पुष्टि हुई: %1$d। इस समूह में %2$d लंबित हैं, जिनमें %3$d असफल बदलाव शामिल हैं।</string>
+    <string name="backup_empty">सेव करने के लिए अलग भाषा सेटिंग नहीं है। छोड़े गए: %1$d।</string>
+    <string name="backup_save_error">बैकअप सेव नहीं हुआ। चुनी गई जगह और खाली स्टोरेज जाँचें।</string>
+    <string name="backup_read_error">बैकअप नहीं पढ़ पाए। Per-App Language की सही JSON फ़ाइल चुनें जिसमें सेटिंग हों (अधिकतम 2 एमबी)।</string>
+    <string name="backup_restore_error">बहाली रुक गई। फिर कोशिश करने से पहले मौजूदा भाषाएँ और लंबित सेटिंग जाँचें।</string>
+    <string name="backup_picker_error">Android का फ़ाइल पिकर उपलब्ध नहीं है।</string>
+    <string name="backup_recorded_only">Shizuku कनेक्ट नहीं है। सिर्फ़ इस ऐप में दर्ज सेटिंग सेव होंगी। Android की सेटिंग में किए बदलाव छूट सकते हैं।</string>
+    <string name="backup_no_records">सेव करने के लिए कोई रिकॉर्ड नहीं है। Android की मौजूदा भाषाएँ पढ़ने के लिए Shizuku से कनेक्ट करें।</string>
+    <string name="backup_import_offline">फ़ाइल देखें और सभी सेटिंग लंबित सूची में सेव करें। Shizuku से कनेक्ट होने पर सूची जाँचकर सबको एक साथ लागू करें।</string>
+    <string name="backup_queue_preview">सभी सेटिंग (%1$d) लंबित सूची में जोड़ें? मेल खाती लंबित सेटिंग बदल जाएँगी। अभी भाषाएँ नहीं बदलेंगी।</string>
+    <string name="backup_queue">लंबित सूची में सेव करें</string>
+    <string name="backup_queued">लंबित सूची में सेव हुईं: %1$d। कोई भाषा नहीं बदली।</string>
+</resources>

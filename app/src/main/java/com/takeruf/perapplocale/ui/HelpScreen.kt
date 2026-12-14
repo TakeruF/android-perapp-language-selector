@@ -3,7 +3,7 @@ package com.takeruf.perapplocale.ui
 import android.os.Build
 import android.os.Process
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
@@ -17,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.takeruf.perapplocale.R
 import com.takeruf.perapplocale.core.LocaleGateway
+import com.takeruf.perapplocale.shizuku.ShizukuRepository.Companion.SHIZUKU_PACKAGE
 import com.takeruf.perapplocale.shizuku.ShizukuState
 import java.util.Locale
 
@@ -71,6 +72,7 @@ fun HelpScreen(
         DocSection(stringResource(R.string.help_what_title)) {
             DocBody(stringResource(R.string.help_what_body_1))
             DocBody(stringResource(R.string.help_what_body_2))
+            DocBody(stringResource(R.string.help_language_scope))
         }
 
         DocCallout(
@@ -92,7 +94,7 @@ fun HelpScreen(
         DocSection(stringResource(R.string.requirements_title)) {
             DocBullet(stringResource(R.string.requirement_android_title), stringResource(R.string.requirement_android_body))
             DocBullet(stringResource(R.string.requirement_shizuku_title), stringResource(R.string.requirement_shizuku_body))
-            DocBullet(stringResource(R.string.requirement_no_root_title), stringResource(R.string.requirement_no_root_body))
+            DocBullet(stringResource(R.string.requirement_no_root_title), stringResource(R.string.why_shizuku_body))
         }
 
         DocSection(stringResource(R.string.limitations_title)) {
@@ -144,7 +146,7 @@ fun HelpScreen(
             )
             DocBody(stringResource(R.string.diagnostics_body))
             DocCommand(diagnostics) { onCopy(diagnostics) }
-            Row(
+            FlowRow(
                 modifier = Modifier.padding(top = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -154,5 +156,3 @@ fun HelpScreen(
         }
     }
 }
-
-private const val SHIZUKU_PACKAGE = "moe.shizuku.privileged.api"

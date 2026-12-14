@@ -24,7 +24,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.takeruf.perapplocale.data.AppInfo
 import com.takeruf.perapplocale.data.AppTarget
@@ -32,6 +35,8 @@ import android.os.Process
 import android.os.UserHandle
 import android.content.pm.LauncherApps
 import com.takeruf.perapplocale.data.LocaleOption
+import com.takeruf.perapplocale.shizuku.ShizukuRepository.Companion.SHIZUKU_PACKAGE
+import com.takeruf.perapplocale.ui.BackupScreen
 import com.takeruf.perapplocale.ui.BulkLocaleSheet
 import com.takeruf.perapplocale.ui.HelpScreen
 import com.takeruf.perapplocale.ui.LocaleSheet
@@ -39,10 +44,11 @@ import com.takeruf.perapplocale.ui.MainScreen
 import com.takeruf.perapplocale.ui.MainViewModel
 import com.takeruf.perapplocale.ui.SetupScreen
 import com.takeruf.perapplocale.ui.UiEvent
+import com.takeruf.perapplocale.ui.bidiWrap
 import com.takeruf.perapplocale.ui.theme.PerAppLocaleTheme
 
-/** The three top-level destinations. Small enough that a navigation library would be overhead. */
-private enum class Screen { LIST, SETUP, HELP }
+/** The top-level destinations. Small enough that a navigation library would be overhead. */
+private enum class Screen { LIST, SETUP, HELP, BACKUP }
 
 class MainActivity : ComponentActivity() {
 
@@ -66,6 +72,7 @@ class MainActivity : ComponentActivity() {
                 val state by viewModel.uiState.collectAsStateWithLifecycle()
                 val snackbarHostState = remember { SnackbarHostState() }
                 val context = LocalContext.current
+                val eventResources by rememberUpdatedState(LocalResources.current)
 
                 var sheetApp by remember { mutableStateOf<AppInfo?>(null) }
                 var selectedTargets by remember { mutableStateOf<Set<AppTarget>>(emptySet()) }
@@ -102,12 +109,12 @@ class MainActivity : ComponentActivity() {
                             }.fold(
                                 onSuccess = {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.applied_restarting, event.appliedMessage),
+                                        eventResources.getString(R.string.applied_restarting, event.appliedMessage),
                                     )
                                 },
                                 onFailure = {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(
+                                        eventResources.getString(
                                             R.string.error_relaunch_after_applied,
                                             event.appliedMessage,
                                             it.message ?: it.javaClass.simpleName,
@@ -131,12 +138,12 @@ class MainActivity : ComponentActivity() {
                             }.fold(
                                 onSuccess = {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.applied_restarting, event.appliedMessage),
+                                        eventResources.getString(R.string.applied_restarting, event.appliedMessage),
                                     )
                                 },
                                 onFailure = {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.applied_reopen_clone_manually, event.appliedMessage),
+                                        eventResources.getString(R.string.applied_reopen_clone_manually, event.appliedMessage),
                                         duration = SnackbarDuration.Long,
                                     )
                                 },
@@ -148,16 +155,16 @@ class MainActivity : ComponentActivity() {
                 if (showResetAllConfirmation.value) {
                     AlertDialog(
                         onDismissRequest = { showResetAllConfirmation.value = false },
-                        title = { Text(context.getString(R.string.reset_all_confirmation_title)) },
+                        title = { Text(stringResource(R.string.reset_all_confirmation_title)) },
                         text = {
-                            Text(context.getString(R.string.reset_all_confirmation_body))
+                            Text(stringResource(R.string.reset_all_confirmation_body))
                         },
                         dismissButton = {
                             TextButton(
                                 onClick = { showResetAllConfirmation.value = false },
                                 enabled = !state.resettingAll,
                             ) {
-                                Text(context.getString(R.string.cancel))
+                                Text(stringResource(R.string.cancel))
                             }
                         },
                         confirmButton = {
@@ -168,7 +175,7 @@ class MainActivity : ComponentActivity() {
                                 },
                                 enabled = !state.resettingAll,
                             ) {
-                                Text(context.getString(R.string.reset_all_confirm))
+                                Text(stringResource(R.string.reset_all_confirm))
                             }
                         },
                     )
@@ -181,11 +188,11 @@ class MainActivity : ComponentActivity() {
                 ) {
                     AlertDialog(
                         onDismissRequest = { showPackageVisibilityDisclosure = false },
-                        title = { Text(context.getString(R.string.package_visibility_disclosure_title)) },
-                        text = { Text(context.getString(R.string.package_visibility_disclosure_body)) },
+                        title = { Text(stringResource(R.string.package_visibility_disclosure_title)) },
+                        text = { Text(stringResource(R.string.package_visibility_disclosure_body)) },
                         dismissButton = {
                             TextButton(onClick = { showPackageVisibilityDisclosure = false }) {
-                                Text(context.getString(R.string.package_visibility_disclosure_not_now))
+                                Text(stringResource(R.string.package_visibility_disclosure_not_now))
                             }
                         },
                         confirmButton = {
@@ -195,7 +202,7 @@ class MainActivity : ComponentActivity() {
                                     viewModel.acknowledgePackageVisibilityDisclosure()
                                 },
                             ) {
-                                Text(context.getString(R.string.package_visibility_disclosure_continue))
+                                Text(stringResource(R.string.package_visibility_disclosure_continue))
                             }
                         },
                     )
@@ -204,18 +211,18 @@ class MainActivity : ComponentActivity() {
                 pendingBulkOption?.let { option ->
                     val count = selectedTargets.size
                     val language = if (option.isSystemDefault) {
-                        context.getString(R.string.system_default)
+                        stringResource(R.string.system_default)
                     } else {
-                        "${option.label} · ${option.tag}"
+                        "${bidiWrap(option.label)} · ${bidiWrap(option.tag)}"
                     }
                     AlertDialog(
                         onDismissRequest = { pendingBulkOption = null },
                         title = {
-                            Text(context.getString(R.string.bulk_confirmation_title, count))
+                            Text(stringResource(R.string.bulk_confirmation_title, count))
                         },
                         text = {
                             Text(
-                                context.getString(
+                                stringResource(
                                     R.string.bulk_confirmation_body,
                                     language,
                                     count,
@@ -224,7 +231,7 @@ class MainActivity : ComponentActivity() {
                         },
                         dismissButton = {
                             TextButton(onClick = { pendingBulkOption = null }) {
-                                Text(context.getString(R.string.cancel))
+                                Text(stringResource(R.string.cancel))
                             }
                         },
                         confirmButton = {
@@ -239,7 +246,7 @@ class MainActivity : ComponentActivity() {
                                     state.busyTargets.isEmpty() &&
                                     !state.resettingAll,
                             ) {
-                                Text(context.getString(R.string.confirm_bulk_change))
+                                Text(stringResource(R.string.confirm_bulk_change))
                             }
                         },
                     )
@@ -263,6 +270,7 @@ class MainActivity : ComponentActivity() {
                                 setupOrigin = Screen.LIST
                                 screen = Screen.SETUP
                             },
+                            onOpenBackup = { screen = Screen.BACKUP },
                             onOpenHelp = { screen = Screen.HELP },
                             onRecheckShizuku = viewModel::refreshShizuku,
                             onAppClick = { sheetApp = it },
@@ -324,7 +332,13 @@ class MainActivity : ComponentActivity() {
                         onRecheck = viewModel::refreshShizuku,
                         onOpenShizukuApp = ::openShizuku,
                         onOpenUrl = ::openUrl,
-                        onCopy = ::copyToClipboard,
+                    )
+
+                    Screen.BACKUP -> BackupScreen(
+                        controller = viewModel.backup,
+                        ready = state.shizukuReady && state.packageVisibilityDisclosureAcknowledged,
+                        snackbarHostState = snackbarHostState,
+                        onBack = goBack,
                     )
 
                     Screen.HELP -> HelpScreen(
@@ -368,7 +382,7 @@ class MainActivity : ComponentActivity() {
 
     private fun copyToClipboard(text: String) {
         val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.shizuku_start_command), text))
+        clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), text))
         // Android 13+ shows its own copy confirmation, so saying it twice would be noise.
     }
 
@@ -387,9 +401,5 @@ class MainActivity : ComponentActivity() {
         // Do not show the destructive confirmation again after a configuration change.
         intent.action = Intent.ACTION_MAIN
         showResetAllConfirmation.value = true
-    }
-
-    private companion object {
-        const val SHIZUKU_PACKAGE = "moe.shizuku.privileged.api"
     }
 }

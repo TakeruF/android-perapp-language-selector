@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Backup e restauração</string>
+    <string name="backup_export">Fazer backup dos idiomas</string>
+    <string name="backup_export_body">Salve os ajustes de idioma, inclusive de apps do sistema ocultos. O JSON contém nomes de pacote, status de clonagem e tags de idioma, sem criptografia. Escolha um local confiável.</string>
+    <string name="backup_save">Salvar JSON</string>
+    <string name="backup_import">Restaurar idiomas</string>
+    <string name="backup_import_body">Confira o arquivo antes de aplicar. Só os apps listados serão alterados. Apps ausentes ficarão pendentes até a próxima tentativa.</string>
+    <string name="backup_open">Escolher arquivo JSON</string>
+    <string name="backup_pending">Pendentes (%1$d)</string>
+    <string name="backup_pending_body">Revise e tente de novo depois de instalar os apps ou criar os clones. Alterações com falha e clones sem identificação única também ficam aqui.</string>
+    <string name="backup_retry">Revisar apps pendentes</string>
+    <string name="backup_clear">Limpar lista de pendências</string>
+    <string name="backup_clear_body">Limpar a lista de pendências (%1$d)? Os idiomas aplicados e os arquivos de backup não serão alterados.</string>
+    <string name="backup_waiting">Pendente</string>
+    <string name="backup_saving">Itens para salvar: %1$d. Itens ignorados por falha de leitura ou identificação: %2$d.</string>
+    <string name="backup_preview">Para aplicar agora: %1$d. Pendentes: %2$d. Os idiomas e as pendências dos apps listados serão substituídos.</string>
+    <string name="backup_confirm">Restaurar</string>
+    <string name="backup_saved">Itens salvos: %1$d. Ignorados: %2$d.</string>
+    <string name="backup_result">Itens verificados: %1$d. Pendências deste lote: %2$d. Falhas incluídas nas pendências: %3$d.</string>
+    <string name="backup_empty">Não há ajustes de idioma para salvar. Itens ignorados: %1$d.</string>
+    <string name="backup_save_error">Não foi possível salvar o backup. Confira o local e o espaço disponível.</string>
+    <string name="backup_read_error">Não foi possível ler o backup. Escolha um JSON válido do Per-App Language com ajustes de idioma (até 2 MB).</string>
+    <string name="backup_restore_error">Restauração interrompida. Confira os idiomas atuais e as pendências antes de tentar de novo.</string>
+    <string name="backup_picker_error">O seletor de arquivos do Android não está disponível.</string>
+    <string name="backup_recorded_only">Shizuku desconectado. Só serão salvos os ajustes registrados por este app. Mudanças nas configurações do Android podem ficar de fora.</string>
+    <string name="backup_no_records">Não há registros para salvar. Conecte o Shizuku para ler os idiomas atuais no Android.</string>
+    <string name="backup_import_offline">Confira o arquivo e salve tudo como pendente. Depois de conectar o Shizuku, revise a lista para aplicar tudo de uma vez.</string>
+    <string name="backup_queue_preview">Adicionar todos os itens à lista de pendências (%1$d)? As pendências correspondentes serão substituídas. Nenhum idioma será alterado agora.</string>
+    <string name="backup_queue">Salvar como pendente</string>
+    <string name="backup_queued">Itens salvos na lista de pendências: %1$d. Nenhum idioma foi alterado.</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">النسخ الاحتياطي والاستعادة</string>
+    <string name="backup_export">نسخ إعدادات اللغة احتياطيًا</string>
+    <string name="backup_export_body">احفظ تخصيصات اللغة بما فيها تطبيقات النظام المخفية. يحتوي ملف JSON غير المشفّر على أسماء الحزم وحالة الاستنساخ ووسوم اللغات. اختر مكانًا موثوقًا.</string>
+    <string name="backup_save">حفظ ملف JSON</string>
+    <string name="backup_import">استعادة إعدادات اللغة</string>
+    <string name="backup_import_body">راجع الملف قبل تطبيقه. ستتغيّر التطبيقات المدرجة فقط. تبقى التطبيقات غير المثبّتة معلّقة حتى تعيد المحاولة.</string>
+    <string name="backup_open">اختيار ملف JSON</string>
+    <string name="backup_pending">قيد الانتظار (%1$d)</string>
+    <string name="backup_pending_body">راجع القائمة وأعد المحاولة بعد تثبيت التطبيقات أو استنساخها. تبقى هنا أيضًا التغييرات التي تعذّر تطبيقها والنُسخ التي تعذّر تمييزها.</string>
+    <string name="backup_retry">مراجعة قائمة الانتظار</string>
+    <string name="backup_clear">مسح قائمة الانتظار</string>
+    <string name="backup_clear_body">هل تريد مسح قائمة الانتظار (%1$d)؟ لن تتغيّر اللغات المطبّقة وملفات النسخ الاحتياطي.</string>
+    <string name="backup_waiting">قيد الانتظار</string>
+    <string name="backup_saving">جاهز للحفظ: %1$d. تم تخطّي %2$d لتعذّر القراءة أو تحديد التطبيق.</string>
+    <string name="backup_preview">إعدادات اللغة التي ستُستعاد الآن: %1$d. ما سيبقى قيد الانتظار: %2$d. ستحلّ الإعدادات المستوردة محلّ الإعدادات الحالية والمعلّقة للتطبيقات المدرجة.</string>
+    <string name="backup_confirm">استعادة</string>
+    <string name="backup_saved">تم حفظ %1$d وتخطّي %2$d.</string>
+    <string name="backup_result">تم التحقق من %1$d. ما زال %2$d قيد الانتظار من هذه الدفعة، منها %3$d تعذّر تطبيقها.</string>
+    <string name="backup_empty">لا توجد إعدادات لغة مخصّصة للحفظ. تم تخطّي %1$d.</string>
+    <string name="backup_save_error">تعذّر حفظ النسخة الاحتياطية. تحقّق من الموقع والمساحة المتاحة.</string>
+    <string name="backup_read_error">تعذّرت قراءة النسخة الاحتياطية. اختر ملف JSON صالحًا وغير فارغ من Per-App Language بحجم لا يتجاوز 2 ميغابايت.</string>
+    <string name="backup_restore_error">توقفت الاستعادة. راجع اللغات الحالية وقائمة الانتظار قبل إعادة المحاولة.</string>
+    <string name="backup_picker_error">أداة اختيار الملفات في Android غير متاحة.</string>
+    <string name="backup_recorded_only">انقطع الاتصال بخدمة Shizuku. ستُحفظ الإعدادات المسجّلة هنا فقط، وقد تغيب التغييرات التي أجريتها في إعدادات Android.</string>
+    <string name="backup_no_records">لا توجد إعدادات مسجّلة للحفظ. اتصل بخدمة Shizuku لقراءة إعدادات اللغة الحالية من Android.</string>
+    <string name="backup_import_offline">راجع الملف واحفظ كل العناصر في قائمة الانتظار. بعد الاتصال بخدمة Shizuku، راجع القائمة لتطبيقها دفعة واحدة.</string>
+    <string name="backup_queue_preview">هل تريد إضافة كل العناصر إلى قائمة الانتظار (%1$d)؟ ستُستبدل العناصر المطابقة دون تغيير أي لغة الآن.</string>
+    <string name="backup_queue">حفظ في قائمة الانتظار</string>
+    <string name="backup_queued">أُضيف إلى قائمة الانتظار: %1$d. لم تتغيّر أي لغة.</string>
+</resources>

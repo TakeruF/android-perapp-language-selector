@@ -10,8 +10,11 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import org.json.JSONObject
 import java.io.IOException
@@ -23,7 +26,7 @@ data class Settings(
     val showSystemApps: Boolean = false,
     val configuredFirst: Boolean = true,
     val packageVisibilityDisclosureAcknowledged: Boolean = false,
-    /** Stable user-serial + package key -> BCP 47 tag. A cache of system state, not source of truth. */
+    /** Stable user-serial + package key -> ordered BCP 47 tags. A cache of system state, not source of truth. */
     val assignments: Map<String, String> = emptyMap(),
 )
 
@@ -34,6 +37,7 @@ class SettingsStore(private val context: Context) {
         val CONFIGURED_FIRST = booleanPreferencesKey("configured_first")
         val PACKAGE_VISIBILITY_DISCLOSURE_ACKNOWLEDGED =
             booleanPreferencesKey("package_visibility_disclosure_acknowledged")
+        val PENDING = stringPreferencesKey("pending_restore")
         val ASSIGNMENTS = stringPreferencesKey("assignments")
     }
 
@@ -82,6 +86,39 @@ class SettingsStore(private val context: Context) {
             }
             prefs[Keys.ASSIGNMENTS] = encodeAssignments(current)
         }
+    }
+
+    internal suspend fun recordedSnapshot(): Snapshot =
+        recordedSnapshot(settings.first().assignments, currentUserSerialNumber())
+
+    internal val pending: Flow<LocaleBackup> = context.dataStore.data.map { prefs ->
+        prefs[Keys.PENDING]?.let(BackupJson::decode).orEmpty()
+    }.flowOn(Dispatchers.IO)
+
+    /** Queue first so an interrupted restore can always be retried with confirmation. */
+    internal suspend fun queueRestore(entries: LocaleBackup) {
+        context.dataStore.edit { prefs ->
+            val previous = prefs[Keys.PENDING]?.let(BackupJson::decode).orEmpty()
+            prefs[Keys.PENDING] = BackupJson.encode(previous + entries)
+        }
+    }
+
+    internal suspend fun finishRestore(plan: RestorePlan, result: RestoreResult) {
+        context.dataStore.edit { prefs ->
+            val current = migrateLegacyAssignmentKeys(
+                decodeAssignments(prefs[Keys.ASSIGNMENTS]), currentUserSerialNumber(),
+            )
+            prefs[Keys.ASSIGNMENTS] = encodeAssignments(current + result.applied)
+            val pending = prefs[Keys.PENDING]?.let(BackupJson::decode).orEmpty()
+            val done = plan.installed.filterValues { it.assignmentKey in result.applied }.keys
+            val remaining = pending - done
+            if (remaining.isEmpty()) prefs.remove(Keys.PENDING)
+            else prefs[Keys.PENDING] = BackupJson.encode(remaining)
+        }
+    }
+
+    internal suspend fun clearPending() {
+        context.dataStore.edit { it.remove(Keys.PENDING) }
     }
 
     /** Forgets successfully reset packages without discarding unrelated UI preferences. */

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Copia y restauración</string>
+    <string name="backup_export">Guardar idiomas</string>
+    <string name="backup_export_body">Se incluyen las apps del sistema ocultas con idioma propio. El JSON sin cifrar contiene nombres de paquete, indicadores de clonación y etiquetas de idioma. Elige una ubicación segura.</string>
+    <string name="backup_save">Guardar JSON</string>
+    <string name="backup_import">Restaurar idiomas</string>
+    <string name="backup_import_body">Revisa el archivo antes de aplicar los cambios. Solo se modificarán las apps indicadas. Las que falten quedarán pendientes hasta que lo intentes de nuevo.</string>
+    <string name="backup_open">Elegir archivo JSON</string>
+    <string name="backup_pending">Pendientes (%1$d)</string>
+    <string name="backup_pending_body">Vuelve a intentarlo tras instalar las apps o crear los clones. Los cambios fallidos y los clones ambiguos también quedan pendientes.</string>
+    <string name="backup_retry">Revisar y reintentar</string>
+    <string name="backup_clear">Vaciar lista de pendientes</string>
+    <string name="backup_clear_body">¿Vaciar la lista de pendientes (%1$d)? Los idiomas aplicados y los archivos de copia no cambiarán.</string>
+    <string name="backup_waiting">Pendiente</string>
+    <string name="backup_saving">Entradas para guardar: %1$d. Omitidas por problemas de lectura o identificación: %2$d.</string>
+    <string name="backup_preview">Para aplicar ahora: %1$d. Pendientes: %2$d. Se reemplazarán los idiomas y las entradas pendientes de las apps indicadas.</string>
+    <string name="backup_confirm">Restaurar</string>
+    <string name="backup_saved">Entradas guardadas: %1$d. Omitidas: %2$d.</string>
+    <string name="backup_result">Entradas verificadas: %1$d. Pendientes de este lote: %2$d. Errores incluidos en las pendientes: %3$d.</string>
+    <string name="backup_empty">No hay idiomas que guardar. Apps omitidas: %1$d.</string>
+    <string name="backup_save_error">No se pudo guardar la copia. Comprueba la ubicación y el espacio disponible.</string>
+    <string name="backup_read_error">No se pudo leer la copia. Elige un JSON de Per-App Language con ajustes válidos (máximo 2 MB).</string>
+    <string name="backup_restore_error">Restauración interrumpida. Revisa los idiomas y las entradas pendientes antes de reintentar.</string>
+    <string name="backup_picker_error">El selector de archivos de Android no está disponible.</string>
+    <string name="backup_recorded_only">Shizuku está desconectado. Solo se guardarán los ajustes registrados por esta app. Pueden faltar cambios hechos en los ajustes de Android.</string>
+    <string name="backup_no_records">No hay ajustes registrados. Conecta Shizuku para leer los idiomas actuales de Android.</string>
+    <string name="backup_import_offline">Revisa el archivo y deja todas las entradas pendientes. Cuando conectes Shizuku, podrás aplicarlas juntas desde la lista de pendientes.</string>
+    <string name="backup_queue_preview">¿Dejar todas las entradas pendientes (%1$d)? Se sustituirán las entradas pendientes de las mismas apps. Los idiomas actuales no cambiarán.</string>
+    <string name="backup_queue">Dejar pendiente</string>
+    <string name="backup_queued">Entradas guardadas como pendientes: %1$d. No se cambió ningún idioma.</string>
+</resources>

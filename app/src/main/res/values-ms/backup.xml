@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Sandaran &amp; pemulihan</string>
+    <string name="backup_export">Sandarkan bahasa</string>
+    <string name="backup_export_body">Simpan tetapan bahasa setiap apl, termasuk apl sistem yang tersembunyi. Fail JSON yang tidak disulitkan mengandungi nama pakej, status klon dan teg bahasa. Pilih lokasi yang dipercayai.</string>
+    <string name="backup_save">Simpan JSON</string>
+    <string name="backup_import">Pulihkan bahasa</string>
+    <string name="backup_import_body">Semak fail dahulu. Hanya apl dalam senarai akan berubah. Apl yang belum dipasang akan kekal tertunda sehingga anda mencuba lagi.</string>
+    <string name="backup_open">Pilih fail JSON</string>
+    <string name="backup_pending">Tertunda (%1$d)</string>
+    <string name="backup_pending_body">Semak dan cuba lagi selepas memasang apl atau menyediakan klonnya. Perubahan yang gagal dan klon yang sukar dibezakan juga kekal di sini.</string>
+    <string name="backup_retry">Semak apl tertunda</string>
+    <string name="backup_clear">Kosongkan senarai tertunda</string>
+    <string name="backup_clear_body">Kosongkan senarai tertunda (%1$d)? Bahasa yang telah ditetapkan dan fail sandaran tidak akan berubah.</string>
+    <string name="backup_waiting">Tertunda</string>
+    <string name="backup_saving">Sedia disimpan %1$d. Sebanyak %2$d dilangkau kerana tidak dapat dibaca atau dipadankan.</string>
+    <string name="backup_preview">Gunakan %1$d sekarang dan tangguhkan %2$d. Bahasa serta entri tertunda bagi apl berikut akan diganti.</string>
+    <string name="backup_confirm">Pulihkan</string>
+    <string name="backup_saved">%1$d disimpan, %2$d dilangkau.</string>
+    <string name="backup_result">%1$d disahkan. Masih tertunda dalam kumpulan ini %2$d, termasuk %3$d yang gagal.</string>
+    <string name="backup_empty">Tiada tetapan bahasa khas untuk disimpan. %1$d dilangkau.</string>
+    <string name="backup_save_error">Gagal menyimpan sandaran. Semak lokasi dan ruang yang tersedia.</string>
+    <string name="backup_read_error">Gagal membaca sandaran. Pilih fail JSON Per-App Language yang sah dan mengandungi tetapan (maksimum 2 MB).</string>
+    <string name="backup_restore_error">Pemulihan terganggu. Semak bahasa semasa dan entri tertunda sebelum mencuba lagi.</string>
+    <string name="backup_picker_error">Pemilih fail Android tidak tersedia.</string>
+    <string name="backup_recorded_only">Shizuku tidak disambungkan. Hanya tetapan yang direkodkan oleh apl ini akan disimpan. Perubahan dalam tetapan Android mungkin tidak disertakan.</string>
+    <string name="backup_no_records">Tiada rekod untuk disimpan. Sambungkan Shizuku untuk membaca tetapan bahasa semasa daripada Android.</string>
+    <string name="backup_import_offline">Semak fail dan simpan semua entri sebagai tertunda. Selepas Shizuku disambungkan, semak senarai tertunda untuk menggunakan semuanya serentak.</string>
+    <string name="backup_queue_preview">Tambah semua entri pada senarai tertunda (%1$d)? Entri tertunda yang sepadan akan diganti. Bahasa tidak akan berubah buat masa ini.</string>
+    <string name="backup_queue">Simpan sebagai tertunda</string>
+    <string name="backup_queued">%1$d entri disimpan dalam senarai tertunda. Bahasa tidak berubah.</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Kopia i przywracanie</string>
+    <string name="backup_export">Kopia ustawień języka</string>
+    <string name="backup_export_body">Zapisz też języki ukrytych aplikacji systemowych. Niezaszyfrowany plik JSON zawiera nazwy pakietów, informacje o klonach i tagi języków. Wybierz bezpieczne miejsce.</string>
+    <string name="backup_save">Zapisz JSON</string>
+    <string name="backup_import">Przywracanie języków</string>
+    <string name="backup_import_body">Sprawdź plik przed zastosowaniem. Zmienią się tylko aplikacje z listy. Brakujące pozostaną w kolejce do kolejnej próby.</string>
+    <string name="backup_open">Wybierz plik JSON</string>
+    <string name="backup_pending">W kolejce (%1$d)</string>
+    <string name="backup_pending_body">Po instalacji aplikacji lub utworzeniu klonów sprawdź kolejkę i ponów próbę. Trafią tu też nieudane zmiany i nierozpoznane klony.</string>
+    <string name="backup_retry">Sprawdź kolejkę</string>
+    <string name="backup_clear">Wyczyść kolejkę</string>
+    <string name="backup_clear_body">Wyczyścić kolejkę (%1$d)? Ustawione języki i pliki kopii nie zmienią się.</string>
+    <string name="backup_waiting">W kolejce</string>
+    <string name="backup_saving">Do zapisania: %1$d. Pominięte z powodu błędu odczytu lub dopasowania: %2$d.</string>
+    <string name="backup_preview">Do zastosowania: %1$d. W kolejce: %2$d. Ustawienia i wpisy w kolejce zostaną zastąpione dla podanych aplikacji.</string>
+    <string name="backup_confirm">Przywróć</string>
+    <string name="backup_saved">Zapisano: %1$d. Pominięto: %2$d.</string>
+    <string name="backup_result">Potwierdzono: %1$d. W kolejce z tej grupy: %2$d, w tym nieudane: %3$d.</string>
+    <string name="backup_empty">Brak ustawień do zapisania. Pominięto: %1$d.</string>
+    <string name="backup_save_error">Nie zapisano kopii. Sprawdź lokalizację i dostępne miejsce.</string>
+    <string name="backup_read_error">Nie można odczytać kopii. Wybierz prawidłowy, niepusty plik JSON z Per-App Language (do 2 MB).</string>
+    <string name="backup_restore_error">Przerwano przywracanie. Przed ponowną próbą sprawdź języki i kolejkę.</string>
+    <string name="backup_picker_error">Systemowy wybór plików jest niedostępny.</string>
+    <string name="backup_recorded_only">Brak połączenia z Shizuku. Zapisane zostaną tylko ustawienia zarejestrowane tutaj. Zmiany w ustawieniach Androida mogą nie być uwzględnione.</string>
+    <string name="backup_no_records">Brak zapisanych ustawień. Połącz się z Shizuku, aby odczytać bieżące języki z Androida.</string>
+    <string name="backup_import_offline">Sprawdź plik i dodaj wszystkie wpisy do kolejki. Po połączeniu z Shizuku sprawdź kolejkę i zastosuj zmiany razem.</string>
+    <string name="backup_queue_preview">Dodać wszystkie wpisy do kolejki (%1$d)? Pasujące wpisy zostaną zastąpione. Języki na razie się nie zmienią.</string>
+    <string name="backup_queue">Dodaj do kolejki</string>
+    <string name="backup_queued">Dodano do kolejki: %1$d. Języki bez zmian.</string>
+</resources>
