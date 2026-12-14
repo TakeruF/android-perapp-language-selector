@@ -15,7 +15,7 @@
 <body>
   <h1>Privacy Policy for Per-App Language</h1>
 
-  <p>Effective date: November 10, 2026</p>
+  <p>Effective date: December 14, 2026</p>
 
   <p>Per-App Language is developed by TakeruF. This policy explains how the app handles information.</p>
 
@@ -28,19 +28,26 @@
   <p>The app also stores the following information locally on your device:</p>
 
   <ul>
-    <li>display preferences, such as whether system apps are shown, and whether you acknowledged the app visibility notice;</li>
-    <li>package names, Android profile identifiers, and locale tags associated with the language settings you applied, so configured apps can be identified when the app starts.</li>
+    <li>display preferences, such as whether to show system apps, and whether you acknowledged the app visibility notice</li>
+    <li>package names, Android profile identifiers and language tags for settings applied or restored through this app</li>
+    <li>package names, clone status and language tags for pending restores</li>
   </ul>
 
   <h2>How information is used</h2>
 
-  <p>The installed-app information and locally stored preferences are used only to display the app list, show declared language compatibility, and perform the language-setting actions you request. When you apply a language, the selected package name and locale tag are passed on the same device to the user-installed Shizuku service, which performs the requested Android system operation.</p>
+  <p>The app uses this information to display and filter apps, show declared language support and carry out the language changes, backups and restores you request. With your authorization, the app uses Shizuku on the same device to read and change other apps’ language settings. You can change Per-App Language’s own language without Shizuku.</p>
 
   <h2>Data collection and sharing</h2>
 
   <p>Per-App Language has no Internet permission and does not itself send app data over the internet. The developer does not use the app to collect, sell, or share personal or device data. The app contains no advertising or analytics SDKs.</p>
 
-  <p>Shizuku is a separate application that you choose to install and authorize. Communication with Shizuku occurs locally on your device. You can review Shizuku&#x27;s project and documentation at <a href="https://shizuku.rikka.app/">https://shizuku.rikka.app/</a>.</p>
+  <p>Shizuku is a separate application that you choose to install and authorize. Communication with Shizuku occurs locally on your device. You can review Shizuku's project and documentation at <a href="https://shizuku.rikka.app/">https://shizuku.rikka.app/</a>.</p>
+
+  <h2>Manual JSON backups</h2>
+
+  <p>When you choose to export, the app writes a plain-text JSON file containing configured package names, clone status and language tags to the location you select. With Shizuku disconnected, exports use the app’s local records, which can include previous settings for uninstalled apps. Your storage provider can read or sync that file. Delete exported copies separately, even after uninstalling the app.</p>
+
+  <p>When you import a file, you can review its contents before confirming. If Shizuku is disconnected, you can save the entries as pending without changing any languages. Connect Shizuku and confirm the restore to apply them. The app keeps entries locally until it verifies the changes. Missing apps, ambiguous matches and failed changes stay pending until you retry successfully, replace the entries or clear the pending list.</p>
 
   <h2>Android backup and device transfer</h2>
 
@@ -48,7 +55,7 @@
 
   <h2>Data retention and deletion</h2>
 
-  <p>The app does not store app data on developer-operated servers. Local preferences remain on your device until you clear the app&#x27;s storage or uninstall the app. Clearing local data or uninstalling does not necessarily delete existing system backups. Android may restore saved preferences from a backup. Removing a per-app language assignment in Per-App Language removes that assignment from the app&#x27;s local record and requests Android to reset the corresponding system locale override.</p>
+  <p>The app does not store app data on developer-operated servers. Clearing app storage or uninstalling removes local preferences, including pending restores. Exported JSON files and existing system backups are managed separately. Android may restore saved preferences from a system backup. Choosing System Default for a target app resets its Android language override and removes the corresponding local assignment after a successful reset.</p>
 
   <h2>Security</h2>
 

@@ -2,6 +2,8 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | 日本語 | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md)
 
+**[25言語に対応](#ui-languages)**
+
 ## ダウンロード
 
 [<img src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" alt="Google Play で手に入れよう" height="60">](https://play.google.com/store/apps/details?id=com.takeruf.perapplocale)
@@ -35,6 +37,8 @@
 > アプリから「見える」ロケールを変更します。アプリにその言語のリソースが含まれていなければ、
 > 表示は何も変わりません。詳しくは[できないこと](#できないこと)を参照してください。
 
+本アプリの[表示言語](app/src/main/res/xml/locales_config.xml)は25言語です。アプリ一覧では地域を問わず言語単位で絞り込めます。たとえば、英語のタブには米国英語と英国英語の両方が入ります。各アプリの設定では引き続き地域を選べ、指定できる言語はこの25言語に限られません。
+
 ---
 
 ## 開発を支援
@@ -53,20 +57,24 @@ Per-App Language が役に立ったら、コーヒー1杯分のご支援で継�
 
 <table>
   <tr>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/list.png" alt="アプリごとのロケールを表示するアプリ一覧" width="100%"><br>
-      <sub><b>インストール済みの全アプリ</b><br>変更済みのアプリには印が付き、先頭に表示できます</sub>
+    <td align="center" width="20%">
+      <img src="store-assets/screenshots/ja/list.png" alt="アプリごとのロケールを表示するアプリ一覧" width="100%"><br>
+      <sub><b>インストール済みの全アプリ</b><br>設定の有無や言語で絞り込み</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/picker.png" alt="言語選択画面" width="100%"><br>
-      <sub><b>言語を選択</b><br>プリセット、追加した言語、任意の BCP 47 タグを使用できます</sub>
+    <td align="center" width="20%">
+      <img src="store-assets/screenshots/ja/picker.png" alt="言語選択画面" width="100%"><br>
+      <sub><b>言語を選択</b><br>言語名や BCP 47 タグで候補を検索</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/setup.png" alt="Shizuku セットアップガイド" width="100%"><br>
+    <td align="center" width="20%">
+      <img src="store-assets/screenshots/ja/backup.png" alt="バックアップと復元" width="100%"><br>
+      <sub><b>バックアップと復元</b><br>新しい端末に設定を引き継ぐ</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="store-assets/screenshots/ja/setup.png" alt="Shizuku セットアップガイド" width="100%"><br>
       <sub><b>Shizuku のセットアップ</b><br>4 ステップ、root もパソコンも不要です</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/help.png" alt="ヘルプ画面" width="100%"><br>
+    <td align="center" width="20%">
+      <img src="store-assets/screenshots/ja/help.png" alt="ヘルプ画面" width="100%"><br>
       <sub><b>ヘルプ</b><br>できることと、その限界を説明します</sub>
     </td>
   </tr>
@@ -96,7 +104,7 @@ Android 13 では**アプリごとのロケール** が導入されました。�
 |---|---|
 | Android | 13（API 33）以降 |
 | Root | 不要 |
-| [Shizuku](https://shizuku.rikka.app/) | 必要（root 済み端末では Sui も利用可能） |
+| [Shizuku](https://shizuku.rikka.app/) | 他のアプリの言語変更に必要（root 化端末では Sui も利用可能） |
 
 ### Android 13 以降が必要な理由
 
@@ -117,61 +125,41 @@ void setApplicationLocales(String packageName, int userId, in LocaleList locales
 LocaleList getApplicationLocales(String packageName, int userId);
 ```
 
-`LocaleManagerService` がこれらの呼び出しを許可するのは、呼び出し元が対象パッケージ自身であるか、
-次の権限を持っている場合です。
+他のアプリに対するこれらの操作には通常、システム権限が必要です。ワイヤレス デバッグや USB デバッグで起動した Shizuku は、ユーザーの許可を受けて Android の shell 経由で操作を代行します。Per-App Language 自体にこれらのシステム権限は付与されません。
 
 * `android.permission.CHANGE_CONFIGURATION` — ロケールの書き込み
 * `android.permission.READ_APP_SPECIFIC_LOCALES` — ロケールの読み取り
 * `android.permission.FORCE_STOP_PACKAGES` — 「適用して再起動」で使用
 
-3 つとも `signature|privileged` 権限なので、通常のアプリには付与できません。一方、
-`com.android.shell`（uid 2000）は 3 つすべてをマニフェストで宣言しています。
-`adb shell cmd locale set-app-locales …` が動作するのもそのためです。
-
-Shizuku は同じ shell uid で小さなサービスを実行し、アプリが Binder トランザクションを
-そのサービス経由で送れるようにします。つまり、このアプリ自体が権限を得るのではなく、
-shell uid に呼び出しを代行してもらいます。root が不要なのもこの仕組みによるものです。
-
 ### 完全なアプリ一覧が必要な理由
 
 コア機能は、パッケージ名を事前に知ることのできない**任意のインストール済みアプリ** を選ぶことです。
 対象を限定したパッケージ照会ではこの一覧を作れないため、`QUERY_ALL_PACKAGES` を宣言しています。
-取得したパッケージ名、表示名、アイコン、ロケール設定、公式の対応言語宣言は端末内だけで使用します。
+取得したパッケージ名、表示名、アイコン、ロケール設定、公式の対応言語宣言は端末内で処理します。
 インターネット権限はなく、アプリ一覧を共有しません。詳しくは[プライバシーポリシー](PRIVACY_POLICY.md)を参照してください。
+
+### バックアップと復元
+
+Shizuku 接続時は、旧端末の **⋮ → バックアップと復元 → JSON で保存** で、非表示のシステムアプリを含む現在の個別設定を保存できます。復元保留中の設定は含みません。ファイルにはパッケージ名、クローンの区別、言語タグが平文で入ります。保存先のサービスが同期することもあるため、信頼できる場所を選んでください。
+
+新端末で同じメニューから JSON ファイルを選び、対象を確認して復元します。一覧にないアプリの言語は変わりません。未インストールのアプリや、クローンを特定できない場合、適用に失敗した場合は保留されます。アプリのインストールやクローンの作成後に **保留分を確認して再試行** を選んでください。
+
+Shizuku 未接続時は、このアプリに記録された設定だけを書き出します。Android の設定画面での変更は反映されない場合があります。読み込み時は **保留リストに保存** を選ぶと、言語を変更せずに全件を保留できます。接続後に **保留分を確認して再試行** から一括適用してください。
 
 ---
 
 ## セットアップ
 
-1. **Shizuku をインストール** — [Google Play](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api)、
-   または [GitHub Releases](https://github.com/RikkaApps/Shizuku/releases)から
-   インストールします。
+1. [Google Play](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api) または [GitHub Releases](https://github.com/RikkaApps/Shizuku/releases/latest) から Shizuku をインストールします。root 化端末では Sui も利用できます。
+2. 次の**いずれか一方**の方法で Shizuku を起動します。
+   - **端末のみ** — Wi-Fi に接続し、開発者向けオプションで「ワイヤレス デバッグ」をオンにします。初回は Shizuku でペア設定を開始し、「ワイヤレス デバッグ」で「ペア設定コードによるデバイスのペア設定」を選びます。表示されたコードを Shizuku の通知に入力し、Shizuku に戻って「開始」をタップします。
+   - **パソコンを使う場合** — USB デバッグをオンにし、接続したパソコンを許可します。Shizuku に表示される adb コマンドを、そのパソコンで実行します。
+3. Per-App Language を開き、初回のアプリ一覧へのアクセス案内で「続ける」を選びます。「権限を許可」をタップし、Shizuku の確認画面で許可します。
+4. 対象アプリと言語を選び、「適用」または「適用して再起動」をタップします。
 
-2. **Shizuku サービスを起動します。**
+> 端末を再起動しても、設定済みの言語は Android に保持されます。Shizuku が停止している場合は、他のアプリの言語を変更する前に起動してください。[Shizuku 13.6.0](https://github.com/RikkaApps/Shizuku/releases/tag/v13.6.0) では、Android 13 以降で信頼済みの Wi-Fi に接続したときに自動起動する機能が追加されました。
 
-   *端末だけで起動する場合（Android 11 以降、パソコン不要）：*
-   開発者向けオプション → **ワイヤレス デバッグ** をオン → Shizuku を開く →
-   **ワイヤレスデバッグで開始** を選択します。
-
-   *パソコンから起動する場合：*
-   ```
-   adb shell sh /storage/emulated/0/Android/data/moe.shizuku.privileged.api/start.sh
-   ```
-
-   Shizuku は端末を再起動すると停止するため、再起動のたびにこの手順が必要です。
-   root 済み端末では、自動起動する **Sui** も利用できます。
-
-3. **Per-App Language を開き** 、表示される Shizuku の権限ダイアログで許可します。
-
-4. アプリをタップして言語を選び、**適用して再起動** をタップします。
-
-> **セットアップ後：** Shizuku が停止したり、端末を再起動したり、開発者向けオプションを
-> オフにしたりしても、適用済みの言語設定は Android に保持されます。開発者向けオプションと
-> デバッグが必要なのは、Shizuku を起動して利用可能な状態に保つためだけです。言語を変更または
-> リセットするときは、再びオンにして Shizuku を起動してください。root 化していない端末では、
-> 再起動するたびにこの起動手順が必要です。Shizuku を常時利用できる状態にしたい場合、
-> [トラブルシューティングガイド](https://shizuku.rikka.app/guide/setup/#start-via-wireless-debugging-start-by-connecting-to-a-computer-shizuku-randomly-stops)では、
-> 開発者向けオプションと USB デバッグをオンのままにすることが推奨されています。
+[Shizuku ドキュメント](https://shizuku.rikka.app/guide/setup/)
 
 ---
 
@@ -221,8 +209,7 @@ LocaleManagerService  →  パッケージ単位の LocaleList 上書き  →  �
   アプリごとのロケールではなく、アカウント設定や `Accept-Language` に従います。
 * **一部の OEM ビルドでは強制停止が拒否される場合があります。** ロケール自体は書き込まれるので、
   アプリを手動で閉じれば適用できます。この場合は UI にその旨が表示されます。
-* **仕事用プロファイル / セカンダリユーザー：** 本アプリは、インストールされたユーザー領域
-  （プロファイル）の設定のみを変更します。プロファイルをまたいだ一括適用には対応していません。
+* Android のクローンプロファイルに対応した端末では、元のアプリとクローンに別々の言語を設定できます。仕事用プロファイルやほかのユーザーのアプリは対象外です。
 * 大幅に変更された OEM ROM では、shell 権限がさらに制限されている場合があります。その場合、
   アプリは黙って失敗せず、`SecurityException` を表示します。
 
@@ -244,6 +231,8 @@ HyperOS などで動作することが期待できます。ベンダーが何ら
 `app/src/debug/.../LocaleGatewayProbe.kt` は
 実際の `LocaleGateway` と `ProcessGateway` クラスを `app_process` により uid 2000 で
 実行し、端末上の `LocaleManagerService` に直接接続します。Shizuku もモックも使いません。
+
+> プローブは対象アプリの言語を変更し、システムのデフォルトに戻してからアプリを強制停止します。停止しても問題ないテスト用アプリを使ってください。実行前に `adb shell cmd locale get-app-locales com.android.settings` の結果が空のリスト（`[]`）であることを確認します。言語が設定されている場合は別のテスト用パッケージに変更し、同様に確認してください。
 
 ```
 ./gradlew assembleDebug
@@ -287,11 +276,20 @@ app/src/main/java/com/takeruf/perapplocale/
 ├── data/
 │   ├── AppInfo.kt              一覧の 1 行分
 │   ├── AppRepository.kt        PackageManager クエリ
-│   ├── LocaleOption.kt         プリセット + BCP 47 検証
+│   ├── LocaleOption.kt         言語タグと表示名
+│   ├── LocaleCatalog.kt        言語候補と検索
+│   ├── LocaleBackup.kt
+│   ├── BackupJson.kt
 │   └── SettingsStore.kt        DataStore：設定 + ロケール割り当てのローカルミラー
-├── ui/                         Compose（Material 3）：MainScreen、LocaleSheet、
-│   │                           ShizukuStatusCard、MainViewModel、および DocScreen から構築した
-│   │                           2 つの説明画面 SetupScreen と HelpScreen
+├── ui/                         Compose · Material 3 Expressive
+│   ├── MainScreen.kt
+│   ├── LocaleSheet.kt
+│   ├── BulkLocaleSheet.kt
+│   ├── BackupScreen.kt
+│   ├── BackupController.kt
+│   ├── SetupScreen.kt
+│   ├── HelpScreen.kt
+│   ├── MainViewModel.kt
 │   └── theme/Theme.kt          利用可能ならダイナミックカラー。ライト + ダーク
 └── util/AppIcon.kt             遅延読み込み、LRU キャッシュ付きのランチャーアイコン
 ```
@@ -300,7 +298,7 @@ app/src/main/java/com/takeruf/perapplocale/
 設定を 1 つの `MainUiState` にまとめ、UI はその純粋関数として動作します。Snackbar や
 アプリ起動などの一度限りの処理は、別のイベントチャンネルを通ります。
 
-ロケールの正しい状態はシステムを情報源とします。DataStore はミラーを保持するだけで、
+ロケールの正しい状態はシステムを情報源とします。DataStore は復元保留分と別に設定のコピーを保持し、
 パッケージごとの Binder スキャンが終わる前でも、設定済みアプリを一覧へ即座に表示するために使います。
 
 ---
@@ -313,7 +311,7 @@ cd android-perapp-language-selector
 ./gradlew assembleDebug
 ```
 
-JDK 17 と Android SDK 36 が必要です。Android Studio で開けば、そのままインポートできます。
+JDK 17 と Android SDK 37 が必要です。Android Studio で開けば、そのままインポートできます。
 
 ### リリースビルド
 
@@ -328,6 +326,19 @@ keyPassword=…
 ```
 
 このファイルとキーストアはいずれも gitignore の対象です。
+
+---
+
+<a id="ui-languages"></a>
+
+## アプリの表示言語
+
+| [English](store-assets/screenshots/en/list.png) `en` | [Bahasa Indonesia](store-assets/screenshots/id/list.png) `id` | [Français](store-assets/screenshots/fr/list.png) `fr` | [ไทย](store-assets/screenshots/th/list.png) `th` | [فارسی](store-assets/screenshots/fa/list.png) `fa` |
+|---|---|---|---|---|
+| [简体中文](store-assets/screenshots/zh-CN/list.png) `zh-CN` | [日本語](store-assets/screenshots/ja/list.png) `ja` | [Türkçe](store-assets/screenshots/tr/list.png) `tr` | [Українська](store-assets/screenshots/uk/list.png) `uk` | [Bahasa Melayu](store-assets/screenshots/ms/list.png) `ms` |
+| [繁體中文](store-assets/screenshots/zh-TW/list.png) `zh-TW` | [Русский](store-assets/screenshots/ru/list.png) `ru` | [Tiếng Việt](store-assets/screenshots/vi/list.png) `vi` | [Polski](store-assets/screenshots/pl/list.png) `pl` | [Nederlands](store-assets/screenshots/nl/list.png) `nl` |
+| [Español](store-assets/screenshots/es/list.png) `es` | [हिन्दी](store-assets/screenshots/hi/list.png) `hi` | [한국어](store-assets/screenshots/ko/list.png) `ko` | [Italiano](store-assets/screenshots/it/list.png) `it` | [اردو](store-assets/screenshots/ur/list.png) `ur` |
+| [Português (Brasil)](store-assets/screenshots/pt-BR/list.png) `pt-BR` | [Deutsch](store-assets/screenshots/de/list.png) `de` | [العربية](store-assets/screenshots/ar/list.png) `ar` | [বাংলা](store-assets/screenshots/bn/list.png) `bn` | [Filipino](store-assets/screenshots/fil/list.png) `fil` |
 
 ---
 

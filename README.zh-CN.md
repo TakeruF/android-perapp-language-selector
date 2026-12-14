@@ -2,6 +2,8 @@
 
 [English](README.md) | 简体中文 | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md)
 
+**[支持 25 种语言](#ui-languages)**
+
 ## 下载
 
 [<img src="https://play.google.com/intl/en_us/badges/static/images/badges/zh-cn_badge_web_generic.png" alt="立即在 Google Play 下载" height="60">](https://play.google.com/store/apps/details?id=com.takeruf.perapplocale)
@@ -33,6 +35,8 @@
 > 它改变的是应用所“看到”的语言区域。如果应用没有提供该语言的资源，界面不会发生任何可见变化。
 > 详见[它做不到什么](#它做不到什么)。
 
+本应用提供 25 种[界面语言](app/src/main/res/xml/locales_config.xml)。列表按语言筛选，不区分地区。为应用设置语言时仍可选择具体地区，可选语言不限于这 25 种。
+
 ---
 
 ## 支持开发
@@ -51,20 +55,24 @@
 
 <table>
   <tr>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/list.png" alt="显示各应用语言区域的应用列表" width="100%"><br>
-      <sub><b>所有已安装应用</b><br>已覆盖语言的应用会有标记，并可置顶显示</sub>
+    <td align="center" width="20%">
+      <img src="store-assets/screenshots/zh-CN/list.png" alt="显示各应用语言区域的应用列表" width="100%"><br>
+      <sub><b>所有已安装应用</b><br>按语言或设置状态筛选</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/picker.png" alt="语言选择器" width="100%"><br>
-      <sub><b>选择语言</b><br>可选预设、自定义语言，或输入任意 BCP 47 标签</sub>
+    <td align="center" width="20%">
+      <img src="store-assets/screenshots/zh-CN/picker.png" alt="语言选择器" width="100%"><br>
+      <sub><b>选择语言</b><br>按语言名称或 BCP 47 标签搜索</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/setup.png" alt="Shizuku 设置指南" width="100%"><br>
+    <td align="center" width="20%">
+      <img src="store-assets/screenshots/zh-CN/backup.png" alt="备份与恢复" width="100%"><br>
+      <sub><b>备份与恢复</b><br>将设置迁移到新设备</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="store-assets/screenshots/zh-CN/setup.png" alt="Shizuku 设置指南" width="100%"><br>
       <sub><b>设置 Shizuku</b><br>四个步骤，无需 root，也无需电脑</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/help.png" alt="帮助页面" width="100%"><br>
+    <td align="center" width="20%">
+      <img src="store-assets/screenshots/zh-CN/help.png" alt="帮助页面" width="100%"><br>
       <sub><b>帮助</b><br>说明它能做什么，以及能力边界</sub>
     </td>
   </tr>
@@ -92,7 +100,7 @@ Android 13 引入了**单应用语言区域** 。系统会为每个软件包保�
 |---|---|
 | Android | 13（API 33）或更高版本 |
 | Root | 不需要 |
-| [Shizuku](https://shizuku.rikka.app/) | 需要（已 root 的设备也可使用 Sui） |
+| [Shizuku](https://shizuku.rikka.app/) | 更改其他应用的语言时需要，已 root 的设备也可使用 Sui |
 
 ### 为什么需要 Android 13+
 
@@ -112,55 +120,41 @@ void setApplicationLocales(String packageName, int userId, in LocaleList locales
 LocaleList getApplicationLocales(String packageName, int userId);
 ```
 
-当调用方拥有目标软件包，或持有以下权限时，`LocaleManagerService` 才允许调用这些接口：
+对其他应用执行这些操作通常需要系统权限。经用户授权后，通过无线调试或 USB 调试启动的 Shizuku 会借助 Android shell 代为执行操作。Per-App Language 本身不会获得这些系统权限。
 
 * `android.permission.CHANGE_CONFIGURATION`——写入语言区域
 * `android.permission.READ_APP_SPECIFIC_LOCALES`——读取语言区域
 * `android.permission.FORCE_STOP_PACKAGES`——用于“应用并重启”
 
-这三个权限均为 `signature|privileged`，普通应用无法获得。但 `com.android.shell`
-（uid 2000）在其清单中声明了全部三个权限——这也正是
-`adb shell cmd locale set-app-locales …` 能够工作的原因。
-
-Shizuku 以同一个 shell uid 运行一个小型服务，并允许应用通过它转发 Binder 事务。
-因此，本应用自身不会获得任何权限，而是请 shell uid 代为调用。这也是本项目无需 root 的原因。
-
 ### 为什么需要完整的应用可见性
 
 核心功能是让用户选择**任意已安装应用** ，而这些应用的软件包名称无法预先得知。
 Android 的定向软件包查询无法生成这份列表，因此本应用声明了 `QUERY_ALL_PACKAGES`。
-获取的软件包名称、显示名称、图标、语言区域设置和官方支持语言声明只在设备本地使用；
+获取的软件包名称、显示名称、图标、语言区域设置和官方支持语言声明在设备本地处理。
 本应用没有互联网权限，也不会共享应用清单。详见[隐私政策](PRIVACY_POLICY.zh-CN.md)。
+
+### 备份与恢复
+
+连接 Shizuku 后，在旧设备上选择 **⋮ → 备份与恢复 → 保存为 JSON**，保存当前已单独设置的应用语言，包括隐藏的系统应用，不含待恢复项。文件以明文保存包名、是否为分身和语言标签。存储服务可能同步文件，请选择可信的位置。
+
+在新设备上从同一菜单选择 JSON 文件，核对列表后恢复。未列出的应用不受影响。未安装、无法确定对应分身或设置失败的项目会保留。安装应用或创建分身后，选择 **查看并重试**。
+
+未连接 Shizuku 时，只能导出本应用记录的设置，可能不包含在 Android 设置中所做的更改。导入时选择 **加入待恢复列表** 即可保留全部项目，暂不更改语言。连接 Shizuku 后，选择 **查看并重试** 并确认即可批量应用。
 
 ---
 
 ## 设置
 
-1. **安装 Shizuku** ——可从 [Google Play](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api)、
-   或 [GitHub Releases](https://github.com/RikkaApps/Shizuku/releases) 安装。
+1. 从 [Google Play](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api) 或 [GitHub Releases](https://github.com/RikkaApps/Shizuku/releases/latest) 安装 Shizuku。已 root 的设备也可使用 Sui。
+2. 任选以下一种方式启动 Shizuku。
+   - **在设备上** — 连接 Wi-Fi，在开发者选项中开启“无线调试”。首次使用时，在 Shizuku 中开始配对，然后在“无线调试”中选择“使用配对码配对设备”。在 Shizuku 通知中输入配对码，返回 Shizuku 并点按“启动”。
+   - **使用电脑** — 开启 USB 调试并授权所连接的电脑。在电脑上运行 Shizuku 中显示的 adb 命令。
+3. 打开 Per-App Language，在首次显示的应用列表访问提示中选择“继续”。点按“授予权限”，然后允许 Shizuku 的授权请求。
+4. 选择应用和语言，点按“应用”或“应用并重启”。
 
-2. **启动 Shizuku 服务。**
+> 重启设备后，Android 会保留已设置的语言。如果 Shizuku 未运行，请在更改其他应用的语言前重新启动它。[Shizuku 13.6.0](https://github.com/RikkaApps/Shizuku/releases/tag/v13.6.0) 新增了自动启动选项，适用于连接到受信任 Wi-Fi 的 Android 13 及以上设备。
 
-   *直接在设备上启动（Android 11+，无需电脑）：*
-   打开开发者选项 → 开启**无线调试** → 打开 Shizuku → 选择**通过无线调试启动** 。
-
-   *通过电脑启动：*
-   ```
-   adb shell sh /storage/emulated/0/Android/data/moe.shizuku.privileged.api/start.sh
-   ```
-
-   Shizuku 会在设备重启后停止，因此每次重启后都需要重复此步骤。
-   已 root 的用户可以安装 **Sui** ，它会自动启动。
-
-3. **打开 Per-App Language** ，并在弹出的 Shizuku 权限对话框中授权。
-
-4. 点选一个应用，选择语言，然后点击**应用并重启** 。
-
-> **设置完成后：** 即使 Shizuku 停止、设备重启或开发者选项被关闭，Android 仍会保留已经应用的
-> 语言设置。开发者选项和调试只用于启动并保持 Shizuku 可用；当你需要更改或重置语言时，
-> 请重新开启它们并启动 Shizuku。在未 root 的设备上，每次重启后都需要重新启动 Shizuku。
-> 如果希望 Shizuku 持续可用，其[故障排除指南](https://shizuku.rikka.app/guide/setup/#start-via-wireless-debugging-start-by-connecting-to-a-computer-shizuku-randomly-stops)
-> 建议保持开发者选项和 USB 调试开启。
+[Shizuku 文档](https://shizuku.rikka.app/guide/setup/)
 
 ---
 
@@ -205,7 +199,7 @@ LocaleManagerService  →  按软件包保存的 LocaleList 覆盖  →  下次�
   而不是单应用语言区域。
 * **某些 OEM 系统可能拒绝强制停止。** 语言区域仍会成功写入；你只需自行关闭应用。
   发生这种情况时，界面会明确提示。
-* **工作资料 / 次要用户：** 本应用仅对其当前安装所在的用户环境生效，无法跨工作资料或次要用户操作。
+* 在支持 Android 克隆配置文件的设备上，可以为原应用和分身分别设置语言。不支持管理工作资料或其他用户的应用。
 * 一些深度修改的 OEM ROM 可能会进一步限制 shell 权限。此时，本应用会报告
   `SecurityException`，而不是静默失败。
 
@@ -226,6 +220,8 @@ LocaleManagerService  →  按软件包保存的 LocaleList 覆盖  →  下次�
 特权层功能均经过实际验证，而非仅基于推测。`app/src/debug/.../LocaleGatewayProbe.kt`
 会通过 `app_process` 以 uid 2000 运行真实的 `LocaleGateway` 和 `ProcessGateway` 类，
 直接连接设备上的 `LocaleManagerService`——不使用 Shizuku，也不使用 mock：
+
+> 探针会更改目标应用的语言，将其重置为系统默认值，然后强行停止该应用。请使用可以安全停止的测试应用。先确认 `adb shell cmd locale get-app-locales com.android.settings` 返回空列表（`[]`）。如果已设置语言，请换用其他测试包并再次检查。
 
 ```
 ./gradlew assembleDebug
@@ -267,11 +263,20 @@ app/src/main/java/com/takeruf/perapplocale/
 ├── data/
 │   ├── AppInfo.kt              单行数据
 │   ├── AppRepository.kt        PackageManager 查询
-│   ├── LocaleOption.kt         预设 + BCP 47 验证
+│   ├── LocaleOption.kt         语言标签和显示名称
+│   ├── LocaleCatalog.kt        语言选项与搜索
+│   ├── LocaleBackup.kt
+│   ├── BackupJson.kt
 │   └── SettingsStore.kt        DataStore：偏好设置 + 本地语言分配镜像
-├── ui/                         Compose（Material 3）：MainScreen、LocaleSheet、
-│   │                           ShizukuStatusCard、MainViewModel，以及由 DocScreen 构建的
-│   │                           两个说明页面——SetupScreen 和 HelpScreen
+├── ui/                         Compose · Material 3 Expressive
+│   ├── MainScreen.kt
+│   ├── LocaleSheet.kt
+│   ├── BulkLocaleSheet.kt
+│   ├── BackupScreen.kt
+│   ├── BackupController.kt
+│   ├── SetupScreen.kt
+│   ├── HelpScreen.kt
+│   ├── MainViewModel.kt
 │   └── theme/Theme.kt          可用时使用动态颜色；支持浅色 + 深色
 └── util/AppIcon.kt             延迟加载、使用 LRU 缓存的启动器图标
 ```
@@ -279,7 +284,7 @@ app/src/main/java/com/takeruf/perapplocale/
 数据流是单向的：`MainViewModel` 将 Shizuku 状态、软件包列表和 DataStore 偏好设置合并为一个
 `MainUiState`；UI 是其纯函数，而 Snackbar、启动应用等一次性事件通过独立事件通道传递。
 
-语言区域以系统记录为事实来源——DataStore 只保留一份镜像，使列表可以在按软件包进行的
+语言区域以系统记录为事实来源——DataStore 分别保存待恢复项目和当前设置的镜像，使列表可以在按软件包进行的
 Binder 扫描完成前立即显示已配置的应用。
 
 ---
@@ -292,7 +297,7 @@ cd android-perapp-language-selector
 ./gradlew assembleDebug
 ```
 
-需要 JDK 17 和 Android SDK 36。用 Android Studio 打开后应可直接导入。
+需要 JDK 17 和 Android SDK 37。用 Android Studio 打开后应可直接导入。
 
 ### 发布版本构建
 
@@ -307,6 +312,19 @@ keyPassword=…
 ```
 
 该文件和密钥库均已加入 `.gitignore`。
+
+---
+
+<a id="ui-languages"></a>
+
+## 界面语言
+
+| [English](store-assets/screenshots/en/list.png) `en` | [Bahasa Indonesia](store-assets/screenshots/id/list.png) `id` | [Français](store-assets/screenshots/fr/list.png) `fr` | [ไทย](store-assets/screenshots/th/list.png) `th` | [فارسی](store-assets/screenshots/fa/list.png) `fa` |
+|---|---|---|---|---|
+| [简体中文](store-assets/screenshots/zh-CN/list.png) `zh-CN` | [日本語](store-assets/screenshots/ja/list.png) `ja` | [Türkçe](store-assets/screenshots/tr/list.png) `tr` | [Українська](store-assets/screenshots/uk/list.png) `uk` | [Bahasa Melayu](store-assets/screenshots/ms/list.png) `ms` |
+| [繁體中文](store-assets/screenshots/zh-TW/list.png) `zh-TW` | [Русский](store-assets/screenshots/ru/list.png) `ru` | [Tiếng Việt](store-assets/screenshots/vi/list.png) `vi` | [Polski](store-assets/screenshots/pl/list.png) `pl` | [Nederlands](store-assets/screenshots/nl/list.png) `nl` |
+| [Español](store-assets/screenshots/es/list.png) `es` | [हिन्दी](store-assets/screenshots/hi/list.png) `hi` | [한국어](store-assets/screenshots/ko/list.png) `ko` | [Italiano](store-assets/screenshots/it/list.png) `it` | [اردو](store-assets/screenshots/ur/list.png) `ur` |
+| [Português (Brasil)](store-assets/screenshots/pt-BR/list.png) `pt-BR` | [Deutsch](store-assets/screenshots/de/list.png) `de` | [العربية](store-assets/screenshots/ar/list.png) `ar` | [বাংলা](store-assets/screenshots/bn/list.png) `bn` | [Filipino](store-assets/screenshots/fil/list.png) `fil` |
 
 ---
 

@@ -2,6 +2,8 @@
 
 English | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md)
 
+**[Available in 25 languages](#ui-languages)**
+
 ## Download
 
 [<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="60">](https://play.google.com/store/apps/details?id=com.takeruf.perapplocale)
@@ -36,6 +38,8 @@ in English, and Google Maps stays in Japanese.
 > It changes the locale an app *sees*. If the app does not ship resources for that language,
 > nothing visible will change. See [What this cannot do](#what-this-cannot-do).
 
+Per-App Language supports 25 [interface languages](app/src/main/res/xml/locales_config.xml). The app list groups regional variants under one language filter. The target picker still offers individual regional locales, including languages outside the interface list.
+
 ---
 
 ## Support development
@@ -54,20 +58,24 @@ If Per-App Language is useful to you, you can support its continued development 
 
 <table>
   <tr>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/list.png" alt="App list with per-app locales" width="100%"><br>
-      <sub><b>Every installed app</b><br>Overridden apps are marked and can be floated to the top</sub>
+    <td align="center" width="20%">
+      <img src="store-assets/screenshots/en/list.png" alt="App list with per-app locales" width="100%"><br>
+      <sub><b>Every installed app</b><br>Filter by language or configuration status</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/picker.png" alt="Language picker" width="100%"><br>
-      <sub><b>Pick a language</b><br>Presets, your own languages, or any BCP 47 tag you type</sub>
+    <td align="center" width="20%">
+      <img src="store-assets/screenshots/en/picker.png" alt="Language picker" width="100%"><br>
+      <sub><b>Pick a language</b><br>Search by name or BCP 47 tag</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/setup.png" alt="Shizuku setup guide" width="100%"><br>
+    <td align="center" width="20%">
+      <img src="store-assets/screenshots/en/backup.png" alt="Backup & restore" width="100%"><br>
+      <sub><b>Backup & restore</b><br>Move settings to a new phone</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="store-assets/screenshots/en/setup.png" alt="Shizuku setup guide" width="100%"><br>
       <sub><b>Shizuku setup</b><br>Four steps, no root, no computer required</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/help.png" alt="Help screen" width="100%"><br>
+    <td align="center" width="20%">
+      <img src="store-assets/screenshots/en/help.png" alt="Help screen" width="100%"><br>
       <sub><b>Help</b><br>What it does, and where it stops</sub>
     </td>
   </tr>
@@ -102,7 +110,7 @@ applied if an OEM later reuses its numeric user ID.
 |---|---|
 | Android | 13 (API 33) or newer |
 | Root | not required |
-| [Shizuku](https://shizuku.rikka.app/) | required (or Sui on rooted devices) |
+| [Shizuku](https://shizuku.rikka.app/) | Required to change other apps’ languages (or use Sui on a rooted device) |
 
 ### Why Android 13+
 
@@ -122,60 +130,42 @@ void setApplicationLocales(String packageName, int userId, in LocaleList locales
 LocaleList getApplicationLocales(String packageName, int userId);
 ```
 
-`LocaleManagerService` allows those calls only when the caller is the target package itself or
-holds:
+These operations on other apps normally require system privileges. With wireless or USB debugging, Shizuku forwards the calls through the Android shell after you authorize Per-App Language. The app does not acquire those system permissions.
 
 * `android.permission.CHANGE_CONFIGURATION` — to write a locale
 * `android.permission.READ_APP_SPECIFIC_LOCALES` — to read one
 * `android.permission.FORCE_STOP_PACKAGES` — for *Apply & Restart*
-
-All three are `signature|privileged`, so a normal app can never be granted them. But
-`com.android.shell` (uid 2000) declares all three in its manifest — which is exactly why
-`adb shell cmd locale set-app-locales …` works.
-
-Shizuku runs a small service as that same shell uid and lets an app route binder transactions
-through it. So this app does not gain any permission itself; it asks the shell uid to make the
-call on its behalf. That is also the reason nothing here needs root.
 
 ### Why full app visibility
 
 The core feature is a picker for **any installed app**, whose package names cannot be known in
 advance. Android's targeted package queries cannot build that list, so the app declares
 `QUERY_ALL_PACKAGES`. It uses the resulting package names, labels, icons, locale settings, and
-official language declarations only on the device; it has no Internet permission and does not
+official language declarations locally. The app has no Internet permission and does not
 share the inventory. See the [Privacy Policy](PRIVACY_POLICY.md).
+
+### Backup & restore
+
+On your old device, connect Shizuku and open **⋮ → Backup & restore → Save JSON**. This saves current overrides, including hidden system apps, without pending entries. The file is unencrypted and includes package names, clone status and language tags. Choose a trusted location as your provider may sync the file.
+
+On the new device, choose the JSON file in the same menu and review the listed apps before restoring. Other apps keep their current languages. After installing missing apps or creating their clones, select **Review pending apps** to retry. Failed or ambiguous matches also stay pending.
+
+With Shizuku disconnected, exports use only the settings recorded by this app. They may miss changes made in Android settings. Choose **Save as pending** to import without changing any languages. After connecting Shizuku, select **Review pending apps** and confirm to apply them together.
 
 ---
 
 ## Setup
 
-1. **Install Shizuku** — [Google Play](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api),
-   or [GitHub releases](https://github.com/RikkaApps/Shizuku/releases).
+1. Install Shizuku from [Google Play](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api) or [GitHub Releases](https://github.com/RikkaApps/Shizuku/releases/latest). On a rooted device you can use Sui instead.
+2. Start Shizuku using **one** of these methods.
+   - **On your phone** — Connect to Wi-Fi and enable Wireless debugging in Developer options. For first-time pairing, start pairing in Shizuku, choose “Pair device with pairing code” in Wireless debugging and enter the code in the Shizuku notification. Return to Shizuku and tap Start.
+   - **With a computer** — Enable USB debugging and authorize your computer. Run the adb command shown in Shizuku on that computer.
+3. Open Per-App Language and choose **Continue** on the installed-app notice. Tap **Grant permission** and approve the Shizuku request.
+4. Select an app, choose a language and tap **Apply** or **Apply & Restart**.
 
-2. **Start the Shizuku service.**
+> Android keeps existing language settings across reboots. If Shizuku is not running, start it again before changing other apps. [Shizuku 13.6.0](https://github.com/RikkaApps/Shizuku/releases/tag/v13.6.0) added optional automatic startup on Android 13+ when connected to trusted Wi-Fi.
 
-   *On-device (Android 11+, no computer needed):*
-   Developer options → **Wireless debugging** on → open Shizuku → **Start via Wireless debugging**.
-
-   *From a computer:*
-   ```
-   adb shell sh /storage/emulated/0/Android/data/moe.shizuku.privileged.api/start.sh
-   ```
-
-   Shizuku dies on reboot. This step has to be repeated after every restart.
-   Rooted users can install **Sui** instead, which starts automatically.
-
-3. **Open Per-App Language** and grant the Shizuku permission prompt.
-
-4. Tap an app, pick a language, tap **Apply & Restart**.
-
-> **After setup:** Android keeps the applied language setting even if Shizuku stops, the device
-> reboots, or Developer options are turned off. Developer options and debugging are only needed to
-> start and keep Shizuku available; turn them back on and start Shizuku whenever you want to change
-> or reset a language. On non-rooted devices, that startup step is required after every reboot. If
-> you want Shizuku to remain continuously available, its
-> [troubleshooting guide](https://shizuku.rikka.app/guide/setup/#start-via-wireless-debugging-start-by-connecting-to-a-computer-shizuku-randomly-stops)
-> recommends leaving Developer options and USB debugging enabled.
+[Shizuku documentation](https://shizuku.rikka.app/guide/setup/)
 
 ---
 
@@ -224,8 +214,7 @@ Selecting **System Default** sends an empty `LocaleList`, which is how the frame
   `Accept-Language`, not the per-app locale.
 * **Force-stop may be refused** on some OEM builds. The locale is still written; you just have to
   close the app yourself. The UI says so when this happens.
-* **Work profiles / secondary users**: the app only affects the user profile it is installed in;
-  cross-profile management is not supported.
+* You can set separate languages for the original app and its clone on devices that expose Android clone profiles. Work profiles and other users are outside the scope of this app.
 * Some heavily modified OEM ROMs may restrict shell permissions further than AOSP does. In that
   case the app reports the `SecurityException` instead of silently failing.
 
@@ -261,6 +250,8 @@ The privileged layer is verified against live Android system services rather tha
 mocks. `app/src/debug/.../LocaleGatewayProbe.kt` runs the real `LocaleGateway` and `ProcessGateway`
 classes as uid 2000 via `app_process`, straight against the live `LocaleManagerService` — no
 Shizuku, no mocks:
+
+> The probe changes the target’s language, resets it to System Default and force-stops the app. Use a test app that is safe to stop. First check that `adb shell cmd locale get-app-locales com.android.settings` returns an empty list (`[]`). If it has an override, choose another test package and check it before proceeding.
 
 ```
 ./gradlew assembleDebug
@@ -303,11 +294,20 @@ app/src/main/java/com/takeruf/perapplocale/
 ├── data/
 │   ├── AppInfo.kt              One row
 │   ├── AppRepository.kt        PackageManager queries
-│   ├── LocaleOption.kt         Presets + BCP 47 validation
+│   ├── LocaleOption.kt         Language tags and display names
+│   ├── LocaleCatalog.kt        Language choices and search
+│   ├── LocaleBackup.kt
+│   ├── BackupJson.kt
 │   └── SettingsStore.kt        DataStore: preferences + local mirror of assignments
-├── ui/                         Compose (Material 3): MainScreen, LocaleSheet,
-│   │                           ShizukuStatusCard, MainViewModel, and two prose
-│   │                           screens — SetupScreen, HelpScreen — built from DocScreen
+├── ui/                         Compose · Material 3 Expressive
+│   ├── MainScreen.kt
+│   ├── LocaleSheet.kt
+│   ├── BulkLocaleSheet.kt
+│   ├── BackupScreen.kt
+│   ├── BackupController.kt
+│   ├── SetupScreen.kt
+│   ├── HelpScreen.kt
+│   ├── MainViewModel.kt
 │   └── theme/Theme.kt          Dynamic color where available; light + dark
 └── util/AppIcon.kt             Lazy, LRU-cached launcher icons
 ```
@@ -316,7 +316,7 @@ Unidirectional data flow: `MainViewModel` combines the Shizuku state, the packag
 DataStore preferences into one `MainUiState`; the UI is a pure function of it, and one-shot things
 (snackbars, launching an app) travel over a separate event channel.
 
-The system is the source of truth for locales — DataStore only keeps a mirror so the list can show
+The system is the source of truth for locales — DataStore stores pending restores separately and keeps a mirror so the list can show
 configured apps instantly before the (per-package) binder scan finishes.
 
 ---
@@ -329,7 +329,7 @@ cd android-perapp-language-selector
 ./gradlew assembleDebug
 ```
 
-Requires JDK 17 and Android SDK 36. Open in Android Studio and it should just import.
+Requires JDK 17 and Android SDK 37. Open in Android Studio and it should just import.
 
 ### Release builds
 
@@ -344,6 +344,19 @@ keyPassword=…
 ```
 
 The file and the keystore are both gitignored.
+
+---
+
+<a id="ui-languages"></a>
+
+## Interface languages
+
+| [English](store-assets/screenshots/en/list.png) `en` | [Bahasa Indonesia](store-assets/screenshots/id/list.png) `id` | [Français](store-assets/screenshots/fr/list.png) `fr` | [ไทย](store-assets/screenshots/th/list.png) `th` | [فارسی](store-assets/screenshots/fa/list.png) `fa` |
+|---|---|---|---|---|
+| [简体中文](store-assets/screenshots/zh-CN/list.png) `zh-CN` | [日本語](store-assets/screenshots/ja/list.png) `ja` | [Türkçe](store-assets/screenshots/tr/list.png) `tr` | [Українська](store-assets/screenshots/uk/list.png) `uk` | [Bahasa Melayu](store-assets/screenshots/ms/list.png) `ms` |
+| [繁體中文](store-assets/screenshots/zh-TW/list.png) `zh-TW` | [Русский](store-assets/screenshots/ru/list.png) `ru` | [Tiếng Việt](store-assets/screenshots/vi/list.png) `vi` | [Polski](store-assets/screenshots/pl/list.png) `pl` | [Nederlands](store-assets/screenshots/nl/list.png) `nl` |
+| [Español](store-assets/screenshots/es/list.png) `es` | [हिन्दी](store-assets/screenshots/hi/list.png) `hi` | [한국어](store-assets/screenshots/ko/list.png) `ko` | [Italiano](store-assets/screenshots/it/list.png) `it` | [اردو](store-assets/screenshots/ur/list.png) `ur` |
+| [Português (Brasil)](store-assets/screenshots/pt-BR/list.png) `pt-BR` | [Deutsch](store-assets/screenshots/de/list.png) `de` | [العربية](store-assets/screenshots/ar/list.png) `ar` | [বাংলা](store-assets/screenshots/bn/list.png) `bn` | [Filipino](store-assets/screenshots/fil/list.png) `fil` |
 
 ---
 

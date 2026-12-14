@@ -6,19 +6,19 @@ content and Permissions Declaration entries used in future updates.
 
 ## App access
 
-No sign-in is required. The app is usable without an account. The write path requires the separately installed Shizuku service and the user's explicit authorization.
+No sign-in is required. Changing other apps’ languages requires a running Shizuku service and explicit authorization. You can change Per-App Language’s own language without Shizuku.
 
 Reviewer steps:
 
 1. Install and open Per-App Language.
 2. On first launch, read the installed-app access notice and choose **Continue**. Choosing **Not now** leaves the installed-app inventory unread and the list empty.
-3. Open **Shizuku** and start its service using Wireless debugging, or use a rooted device with Sui.
-4. Return to Per-App Language and grant its Shizuku permission.
-5. Select a third-party app, choose a language such as English (`en-US`) or Simplified Chinese (`zh-CN`), and choose **Apply**.
+3. Install Shizuku from [Google Play](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api) or [GitHub Releases](https://github.com/RikkaApps/Shizuku/releases/latest). On Wi-Fi, enable Wireless debugging, pair using the Shizuku notification and tap **Start** in Shizuku. Alternatively, enable USB debugging, authorize the computer and run the adb command shown in Shizuku. Rooted devices can also use Sui.
+4. Return to Per-App Language, tap **Grant permission** and approve the Shizuku request. Verify **Connected** in **⋮ → Shizuku setup guide**.
+5. Select a third-party test app, note its original language, choose a language such as English (`en-US`) or Simplified Chinese (`zh-CN`), and choose **Apply**.
 6. Reopen the target app to observe the system per-app locale. **Apply & Restart** also requests a force-stop and relaunch where the device permits it.
-7. Select **System Default** to remove the override.
+7. Restore the original language and tap **Apply**. Choose **System Default** if there was no override.
 
-The app's list and read-only documentation are available even when Shizuku is not running. Without Shizuku, changing another app's locale is intentionally unavailable.
+With Shizuku disconnected, you can still browse the list after consent and open **⋮ → Backup & restore**. **Save JSON** uses only local language records, which may be out of date. **Choose JSON file** lets you preview a backup and **Save as pending** without changing any languages. After connecting, choose **Review pending apps** and confirm **Restore** to apply the settings.
 
 ## QUERY_ALL_PACKAGES declaration
 
@@ -26,21 +26,20 @@ The app's list and read-only documentation are available even when Shizuku is no
 
 **Why it is required:** the primary screen is a user-facing picker for any installed package. Package names are not known in advance, and valid targets may have no launcher activity or intent filter. Finite `<queries>` declarations or intent-based queries cannot provide the same picker and would make the core feature incomplete.
 
-**Data used:** package names, labels, icons, current per-app locale settings, and official `LocaleConfig` declarations are read only to render the picker, show language compatibility, and perform the user's selected locale action.
+**Data used:** package names, labels, icons, current per-app locale settings, and official `LocaleConfig` declarations support the picker, filters, language compatibility display, user-requested changes and backup or restore of language settings.
 
-**Data handling:** the inventory is processed on-device and is not transmitted, sold, shared, used for advertising, or used for analytics. The selected package name and locale tag are passed only to the locally installed and user-authorized Shizuku service for the requested operation.
+**Data handling:** the app processes the inventory locally. It uses the authorized Shizuku service on the device to read and change other apps’ language settings. It stores language records and pending restores locally. An explicit export writes package names, clone status and language tags as plain-text JSON to the user-selected storage provider.
 
 ## Prominent disclosure
 
-The first-run access notice explains what installed-app information is read, why the list is required, that processing remains on-device, and that no information is sent over the internet. The user must choose **Continue** before the app reads the installed-app inventory. **Not now** and back/dismiss leave the inventory unread.
+The first-run access notice explains what installed-app information is read, why the list is required, that the app has no Internet permission, and that a user-selected provider may sync exported backups. The user must choose **Continue** before the app reads the installed-app inventory. **Not now** and back/dismiss leave the inventory unread.
 
 ## Data safety
 
-- No data is collected off-device.
-- No data is shared with third parties by Per-App Language.
-- Installed-app inventory and locale assignments are processed or stored locally only.
+- The developer does not receive or sell app inventory or language data.
+- The installed-app list is processed locally. Android may back up local settings and pending restores. A user-selected storage provider can read and sync explicitly exported JSON files.
 - There is no account creation, advertising SDK, analytics SDK, or Internet permission.
-- Local preferences are removed when the user clears app storage or uninstalls the app.
+- Clearing storage or uninstalling removes local preferences. Exported files and Android backups are managed separately.
 
 ## Privacy policy
 
@@ -55,7 +54,7 @@ The same URL is linked from the in-app Help screen.
 - Package: `com.takeruf.perapplocale`
 - Minimum Android version: Android 13 / API 33
 - Target API: 36
-- Release version in this checkout: `1.0.6` / version code `10`
+- Release version in this checkout: `1.1.0` / version code `11`
 - The release artifact uses Shizuku for the user-authorized system-service call; it does not install, update, or modify other APKs.
-- Locale writes are user-triggered for the selected package and user profile. There is no background locale scanning or remote command path.
+- Locale writes follow a user action, including bulk changes, resets and confirmed restores. There is no background locale scanning or remote command path.
 - Hidden API exemptions are limited to the specific framework classes required for Shizuku's service lookup and the locale, activity, package, user, and profile calls; the app does not exempt all hidden APIs.

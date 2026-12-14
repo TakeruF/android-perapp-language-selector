@@ -7,17 +7,19 @@ test is not evidence for another manufacturer's firmware.
 
 Use a normal launchable app that is safe to stop, record its original per-app locale, and then:
 
-1. Open Per-App Language Selector and confirm that Shizuku is **Ready**.
+1. In Per-App Language, open **⋮ → Shizuku setup guide** and confirm that it shows **Connected**.
 2. Read the target app's current locale.
 3. Select a different declared language and tap **Apply & Restart**.
 4. Confirm that the target app relaunches and displays the selected language.
-5. Return to Per-App Language Selector and confirm that the selected locale is still shown.
-6. Select **System Default**, apply it, and confirm that the original state is restored.
+5. Return to Per-App Language and confirm that the selected locale is still shown.
+6. Restore the recorded language with **Apply**. Use **System Default** if there was no override. Verify the result.
 7. Copy the diagnostics block from **Help → About** and attach it to the test result.
 
-Also run the debug probe below. It independently exercises both the reflection and raw Binder
-paths, checks locale reads and writes against Android's command-line result, and resets the target
-to System Default before it exits:
+The debug probe checks both reflection and raw Binder calls against Android's command-line
+result. It changes the target's language, resets it to System Default and force-stops the app.
+Use a test app that is safe to stop. First run `adb shell cmd locale get-app-locales com.android.settings`
+and confirm the result is empty (`[]`). If an override exists, choose another test package and
+check it before continuing.
 
 ```sh
 ./gradlew assembleDebug
@@ -27,8 +29,8 @@ adb shell CLASSPATH=/data/local/tmp/probe.apk app_process /system/bin \
 adb shell cmd locale get-app-locales com.android.settings
 ```
 
-The final command must report an empty locale list. If the test target had a non-default locale
-before testing, restore that exact value instead of using the probe's default target.
+The final command must report an empty locale list. If you choose a different test app,
+replace both occurrences of `com.android.settings` in the example.
 
 ## Evidence matrix
 
