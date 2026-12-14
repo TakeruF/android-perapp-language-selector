@@ -1,0 +1,6 @@
+• I-back up ang mga setting ng wika ng bawat app at sabay-sabay na i-restore ang mga ito mula sa JSON file sa bagong device.
+• Puwedeng itabi ang mga setting ng app at i-restore kapag na-install na ito.
+• Mula 6, umabot na sa 25 ang mga wika ng interface ng app.
+• Pinagsama sa filter ang mga rehiyonal na bersiyon ng bawat wika. Puwede ka pa ring pumili ng rehiyon para sa bawat app.
+• Pinahusay ang disenyo para mas madaling gamitin ang app.
+• Na-update ang gabay sa pag-set up ng Shizuku.

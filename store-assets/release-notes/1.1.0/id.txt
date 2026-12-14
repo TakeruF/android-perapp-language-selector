@@ -1,0 +1,6 @@
+• Cadangkan setelan bahasa tiap aplikasi dan pulihkan sekaligus dari file JSON saat berganti perangkat.
+• Simpan setelan aplikasi yang belum terinstal untuk dipulihkan setelah aplikasi diinstal.
+• Jumlah bahasa antarmuka aplikasi ini bertambah dari 6 menjadi 25.
+• Filter kini mengelompokkan varian wilayah berdasarkan bahasa. Anda tetap bisa memilih wilayah untuk tiap aplikasi.
+• Desain antarmuka disempurnakan agar lebih mudah digunakan.
+• Panduan penyiapan Shizuku diperbarui.

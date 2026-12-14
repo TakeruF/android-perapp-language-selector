@@ -1,0 +1,15 @@
+Pilih bahasa bagi setiap apl, walaupun apl tersebut tidak tersenarai dalam bahagian Bahasa apl pada tetapan Android. Kekalkan bahasa telefon anda sambil menggunakan bahasa lain dalam apl pilihan anda.
+
+Lihat mana-mana apl yang dipasang, semak bahasa yang disenaraikan secara rasmi oleh apl itu dan lihat tetapan bahasa semasanya dalam Android.
+
+• Cari apl mengikut nama apl atau nama pakej.
+• Cari bahasa mengikut nama atau teg BCP 47.
+• Tapis apl mengikut bahasa, kemudian pilih variasi bahasa mengikut rantau bagi setiap apl.
+• Tetapkan bahasa, mulakan semula apl jika perlu atau kembali kepada lalai sistem.
+• Sandarkan tetapan dalam fail JSON dan pulihkan semuanya serentak. Tetapan apl yang belum dipasang boleh ditangguhkan sehingga anda memasangnya.
+
+Memerlukan Android 13 atau lebih baharu. Untuk menukar bahasa apl lain, mulakan Shizuku dan berikan kebenaran. Anda juga boleh menggunakan Sui pada peranti dengan akses root.
+
+Per-App Language tiada kebenaran Internet serta tidak mengandungi iklan atau alat analitis. Senarai apl dibaca pada peranti anda. Sandaran mengandungi nama pakej dan bahasa dalam bentuk teks biasa. Pilih lokasi yang dipercayai kerana penyedia storan anda mungkin menyegerakkan fail tersebut.
+
+Alat ini tidak menterjemahkan kandungan. Bahasa antara muka Per-App Language berasingan daripada bahasa yang boleh dipilih untuk apl lain. Setiap apl perlu menyediakan terjemahan sendiri. Sesetengah apl menggunakan tetapan bahasa dalaman atau akaun dan mungkin mengabaikan pilihan dalam Android.

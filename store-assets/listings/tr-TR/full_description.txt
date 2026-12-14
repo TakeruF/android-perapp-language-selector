@@ -1,0 +1,15 @@
+Android’in uygulama dili ayarlarında görünmeyen uygulamalar için bile ayrı bir dil seçin. Telefonunuzun dilini değiştirmeden istediğiniz uygulamaları başka bir dilde kullanın.
+
+Yüklü tüm uygulamalara göz atın, desteklediklerini bildirdikleri dilleri ve Android’deki geçerli dil ayarlarını kontrol edin.
+
+• Uygulamaları adlarına veya paket adlarına göre bulun.
+• Dilleri adlarına veya BCP 47 etiketlerine göre arayın.
+• Uygulamaları dile göre filtreleyin ve her biri için belirli bir bölge seçin.
+• Dili uygulayın, gerekirse uygulamayı yeniden başlatın veya sistem varsayılanına dönün.
+• Ayarları JSON dosyasına yedekleyin ve topluca geri yükleyin. Eksik uygulamaları yükleyene kadar bekleme listesinde tutabilirsiniz.
+
+Android 13 veya üzeri gerekir. Diğer uygulamaların dilini değiştirmek için Shizuku’yu başlatıp erişim izni verin. Root erişimi olan cihazlarda Sui de kullanabilirsiniz.
+
+Per-App Language cihazınızdaki uygulama listesini okur. İnternet izni yoktur, reklam veya analiz aracı içermez. Yedeklerde paket adları ve diller açık metin olarak saklanır. Depolama hizmetiniz dosyayı eşitleyebileceği için güvenilir bir konum seçin.
+
+Bu uygulama çeviri yapmaz. Arayüz için sunulan dillerle diğer uygulamalara atayabileceğiniz diller birbirinden bağımsızdır. Her uygulamanın kendi çevirilerini içermesi gerekir. Bazı uygulamalar kendi dil veya hesap ayarlarını kullanarak Android’deki seçimi yok sayabilir.

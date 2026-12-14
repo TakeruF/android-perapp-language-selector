@@ -1,0 +1,15 @@
+Pumili ng wika para sa bawat app kahit wala ito sa seksyong Mga wika ng app sa mga setting ng Android. Puwedeng manatili ang kasalukuyang wika ng telepono mo habang ibang wika ang ginagamit sa mga napili mong app.
+
+Tingnan ang anumang naka-install na app, ang mga wikang sinasabi nitong sinusuportahan at ang kasalukuyang wika nito sa Android.
+
+• Maghanap gamit ang pangalan ng app o package.
+• Maghanap ng wika ayon sa pangalan o BCP 47 tag.
+• I-filter ang mga app ayon sa wika, pagkatapos ay pumili ng rehiyonal na bersiyon ng wika para sa bawat app.
+• Ilapat ang wika, i-restart ang app kung kailangan o bumalik sa default ng system.
+• I-back up ang mga setting sa JSON at sabay-sabay na i-restore ang mga ito. Puwedeng manatiling nakabinbin ang mga setting ng mga app na hindi pa naka-install hanggang sa ma-install mo ang mga ito.
+
+Kailangan ang Android 13 o mas bago. Para palitan ang wika ng ibang app, simulan ang Shizuku at magbigay ng pahintulot. Puwede mo ring gamitin ang Sui sa naka-root na device.
+
+Walang pahintulot sa internet ang Per-App Language at wala itong mga ad o analytics. Sa device mo binabasa ang listahan ng mga app. Nakasulat sa backup ang mga pangalan ng package at wika nang walang encryption. Pumili ng mapagkakatiwalaang lokasyon dahil maaaring i-sync ng storage provider mo ang file.
+
+Hindi nagsasalin ng nilalaman ang tool na ito. Hiwalay ang mga wika ng interface ng Per-App Language sa mga wikang mapipili mo para sa ibang app. Kailangan ng sariling mga pagsasalin ng bawat app. May mga app na sumusunod sa sarili nilang mga setting o sa account mo at maaaring balewalain ang pinili mo sa Android.

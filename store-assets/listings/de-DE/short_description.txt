@@ -1,0 +1,1 @@
+Alle installierten Apps durchsuchen und ihre Sprache mit Shizuku festlegen.

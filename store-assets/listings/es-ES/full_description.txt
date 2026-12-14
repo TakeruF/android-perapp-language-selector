@@ -1,0 +1,15 @@
+Elige el idioma de cada app aunque no aparezca en los ajustes de idiomas de aplicaciones de Android. Puedes mantener el teléfono en español y usar algunas apps en otro idioma.
+
+Consulta todas las apps instaladas, los idiomas que indican que admiten y el idioma que tienen asignado en Android.
+
+• Busca por nombre de app o de paquete.
+• Encuentra un idioma por su nombre o su etiqueta BCP 47.
+• Filtra las apps por idioma y elige una variante regional para cada una.
+• Aplica el idioma, reinicia la app si es necesario o vuelve al idioma del sistema.
+• Guarda los ajustes en un archivo JSON y restáuralos de una vez. Si todavía no has instalado una app, puedes restaurar sus ajustes más tarde.
+
+Se necesita Android 13 o una versión posterior. Para cambiar el idioma de otras apps, inicia Shizuku y concede el permiso solicitado. También puedes usar Sui en dispositivos con acceso root.
+
+Per-App Language lee la lista de apps en tu dispositivo. No tiene permiso de Internet ni incluye anuncios o herramientas de análisis. Las copias guardan los nombres de paquete y los idiomas sin cifrar. Elige una ubicación de confianza, ya que el proveedor de almacenamiento podría sincronizar el archivo.
+
+Esta herramienta no traduce las apps. Los idiomas de su interfaz son independientes de los que puedes elegir para otras apps. Cada app debe incluir sus propias traducciones. Algunas dan prioridad a sus ajustes internos o a los de tu cuenta.

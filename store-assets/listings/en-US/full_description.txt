@@ -1,0 +1,15 @@
+Choose a language for each app, even if it doesn’t appear in Android’s App languages settings. Keep your phone in one language and use another in selected apps.
+
+Browse any installed app, check the languages it declares and see its current Android language setting.
+
+• Find apps by name or package name.
+• Search for a language by name or BCP 47 tag.
+• Filter apps by language, then choose a specific region for each app.
+• Apply a language, restart the app if needed, or return to the system default.
+• Back up settings to JSON and restore them together. Missing apps can wait until you install them.
+
+Requires Android 13 or newer. To change other apps, start Shizuku and grant access. On rooted devices you can also use Sui.
+
+Per-App Language has no internet permission, ads or analytics. It reads the app list on your device. Backups contain package names and languages in plain text. Choose a trusted location because your storage provider may sync the file.
+
+This is not a translator. The languages available for this tool’s interface are separate from those you can choose for other apps. Each app needs its own translations. Some apps use their own language or account settings and may ignore Android’s selection.

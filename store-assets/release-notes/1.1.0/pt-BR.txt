@@ -1,0 +1,6 @@
+• Faça backup das configurações de idioma de cada app em um arquivo JSON e restaure tudo de uma vez no novo dispositivo.
+• Você pode deixar as configurações de apps ausentes pendentes e restaurá-las após instalar os apps.
+• A interface passou de 6 para 25 idiomas.
+• O filtro agrupa as variantes regionais por idioma. Você ainda pode escolher a região de cada app.
+• Melhoramos o design e a facilidade de uso.
+• Atualizamos o guia de configuração do Shizuku.

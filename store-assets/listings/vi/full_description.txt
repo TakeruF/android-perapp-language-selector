@@ -1,0 +1,15 @@
+Chọn ngôn ngữ cho từng ứng dụng, ngay cả khi ứng dụng đó không xuất hiện trong mục Ngôn ngữ ứng dụng của phần cài đặt Android. Bạn có thể giữ nguyên ngôn ngữ điện thoại và dùng ngôn ngữ khác trong những ứng dụng mình chọn.
+
+Xem bất kỳ ứng dụng nào đã cài đặt, kiểm tra các ngôn ngữ ứng dụng công bố hỗ trợ và xem ngôn ngữ hiện được đặt cho ứng dụng đó trong Android.
+
+• Tìm ứng dụng theo tên ứng dụng hoặc tên gói.
+• Tìm ngôn ngữ theo tên hoặc thẻ BCP 47.
+• Lọc ứng dụng theo ngôn ngữ, sau đó chọn biến thể theo khu vực cho từng ứng dụng.
+• Áp dụng ngôn ngữ, khởi động lại ứng dụng nếu cần hoặc trở về mặc định của hệ thống.
+• Sao lưu thiết lập vào tệp JSON và khôi phục cùng lúc. Bạn có thể giữ thiết lập của ứng dụng chưa cài đặt trong danh sách chờ đến khi cài xong.
+
+Yêu cầu Android 13 trở lên. Để đổi ngôn ngữ của ứng dụng khác, hãy khởi động Shizuku và cấp quyền. Bạn cũng có thể dùng Sui trên thiết bị đã root.
+
+Per-App Language không có quyền truy cập Internet, không chứa quảng cáo hoặc công cụ phân tích. Danh sách ứng dụng được đọc trên thiết bị của bạn. Bản sao lưu chứa tên gói và ngôn ngữ ở dạng văn bản thuần túy. Hãy chọn nơi lưu đáng tin cậy vì nhà cung cấp dịch vụ lưu trữ có thể đồng bộ hóa tệp này.
+
+Công cụ này không dịch nội dung. Ngôn ngữ giao diện của Per-App Language và các ngôn ngữ bạn có thể chọn cho ứng dụng khác là hai danh sách riêng. Mỗi ứng dụng cần có bản dịch riêng. Một số ứng dụng sử dụng cài đặt nội bộ hoặc tài khoản và có thể bỏ qua ngôn ngữ bạn chọn trong Android.

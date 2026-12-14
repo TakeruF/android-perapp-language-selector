@@ -1,0 +1,6 @@
+• Sao lưu thiết lập ngôn ngữ của từng ứng dụng và khôi phục hàng loạt từ tệp JSON khi đổi thiết bị.
+• Có thể giữ lại thiết lập của ứng dụng chưa cài đặt để khôi phục sau khi cài đặt.
+• Tăng số ngôn ngữ giao diện từ 6 lên 25.
+• Bộ lọc nay nhóm các biến thể theo ngôn ngữ thay vì theo khu vực. Bạn vẫn có thể chọn khu vực cho từng ứng dụng.
+• Cải tiến giao diện để dễ sử dụng hơn.
+• Cập nhật hướng dẫn thiết lập Shizuku.

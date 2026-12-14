@@ -1,0 +1,15 @@
+Wähle für jede App eine eigene Sprache, auch wenn sie in den Android-Einstellungen für App-Sprachen fehlt. Die Sprache deines Telefons bleibt dabei unverändert.
+
+Durchsuche alle installierten Apps. Prüfe, welche Sprachen eine App angibt und welche Sprache in Android gerade für sie eingestellt ist.
+
+• Finde Apps anhand des Namens oder Paketnamens.
+• Suche Sprachen nach Namen oder BCP-47-Tag.
+• Filtere Apps nach Sprache und wähle für jede App die gewünschte Region.
+• Übernimm eine Sprache, starte die App bei Bedarf neu oder kehre zum Systemstandard zurück.
+• Sichere die Einstellungen als JSON und stelle sie gemeinsam wieder her. Fehlende Apps kannst du bis zur Installation vormerken.
+
+Du brauchst Android 13 oder neuer. Um die Sprache anderer Apps zu ändern, starte Shizuku und erlaube den Zugriff. Mit Root-Zugriff kannst du auch Sui verwenden.
+
+Per-App Language liest die App-Liste auf deinem Gerät. Die App hat keine Internetberechtigung und enthält weder Werbung noch Analysefunktionen. Sicherungen enthalten Paketnamen und Sprachen im Klartext. Wähle einen sicheren Speicherort, da dein Speicheranbieter die Datei synchronisieren kann.
+
+Per-App Language übersetzt keine Inhalte. Die Sprachen der Bedienoberfläche sind unabhängig von den Sprachen, die du für andere Apps auswählen kannst. Jede App braucht eigene Übersetzungen. Manche Apps verwenden Sprach- oder Kontoeinstellungen, die die Sprachauswahl von Android außer Kraft setzen.

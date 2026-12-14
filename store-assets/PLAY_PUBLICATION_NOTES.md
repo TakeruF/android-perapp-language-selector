@@ -10,13 +10,12 @@ Console declaration, store listing, in-app Help, README, and Privacy Policy alig
 - Direct APK distribution continues through [GitHub Releases](https://github.com/TakeruF/android-perapp-language-selector/releases/latest) and [ShizuStore](https://shizustore.com/apps/android-perapp-language-selector), which links to the GitHub APKs.
 - Both Google Play and direct APK distribution will continue to receive development and support.
 
-Use this existing Play listing for future updates.
+Use this existing Play listing for future updates. The [localized copy](listings/), [screenshots](screenshots/) and [release notes](release-notes/1.1.0/) cover 25 interface languages and 26 Play listings, including both Spanish regions.
 
 ## Core-purpose statement for the store listing
 
 Per-App Language lets users browse any app installed on their device, inspect its officially
-declared languages and current Android per-app locale, and change that locale. The user selects
-the target app and language for every operation.
+declared languages and current Android per-app locale, and change that locale. Users can also apply changes in bulk, reset overrides or confirm a restore from a JSON backup.
 
 The short description should make the same core purpose immediately clear:
 
@@ -32,13 +31,14 @@ select applications that expose no launcher activity or intent filter. Finite `<
 or intent-based queries would omit valid targets and make the core feature unusable.
 
 **How the data is used:** Package names, application labels, icons, current per-app locale settings,
-and official `LocaleConfig` declarations are read only to render the picker, show language
-compatibility, and carry out the user's locale action.
+and official `LocaleConfig` declarations support the picker, filters, language compatibility display,
+user-requested changes and backup or restore of language settings.
 
-**Data handling:** Installed-app inventory remains on the device. The app has no Internet
-permission and contains no advertising or analytics SDK. It does not collect, sell, or share app
-inventory data. The selected package name and locale tag are sent only to the locally installed,
-user-authorized Shizuku service for the requested Android operation.
+**Data handling:** The app processes the installed-app list locally. The app has no Internet
+permission and contains no advertising or analytics SDK. The developer does not receive or sell app inventory data.
+The app uses the locally authorized Shizuku service to read and change other apps’ language settings.
+An explicit export writes package names, clone status and language tags as plain-text JSON to
+the location chosen by the user. The provider can read or sync the file.
 
 ## Reviewer evidence
 
@@ -51,10 +51,11 @@ user-authorized Shizuku service for the requested Android operation.
 
 ## Data safety consistency
 
-- No data is collected or shared off-device.
-- Installed-app inventory is accessed and processed ephemerally on-device.
-- Display preferences and the local mirror of package-to-locale assignments remain on-device and
-  are deleted by clearing app storage or uninstalling the app.
+- The app does not store the complete inventory. The developer does not receive exported backups.
+- Display preferences, recorded languages and pending restores are stored in DataStore.
+  Android backup and device transfer may include these records.
+- Clearing app storage or uninstalling removes the local records. User-exported JSON files
+  and system backups are managed separately.
 - Privacy Policy source: `PRIVACY_POLICY.md`
 - Privacy Policy URL: `https://takeruf.com/en/projects/per-app-language/privacy`
 
@@ -64,5 +65,7 @@ user-authorized Shizuku service for the requested Android operation.
   equivalent functionality.
 - Update the Permissions Declaration if the use of installed-app information changes.
 - Confirm the store description prominently describes browsing and changing any installed app.
-- Confirm the GitHub Pages URL serves the current repository text publicly.
+- Check that the public privacy URL above and the static copy in `docs/privacy-policy.html` match
+  `PRIVACY_POLICY.md`, including manual JSON backups, pending restores and the support address.
+- Check the setup and help screenshots in the README and each store locale against the current build.
 - Re-record reviewer evidence if the relevant UI or workflow changes materially.

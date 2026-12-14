@@ -1,0 +1,15 @@
+Kies voor elke app een eigen taal, ook als de app niet bij de taalinstellingen van Android staat. Laat je telefoon in de ene taal staan en gebruik bepaalde apps in een andere.
+
+Blader door alle geïnstalleerde apps, bekijk welke talen een app opgeeft en controleer de huidige taalinstelling in Android.
+
+• Vind apps op app- of pakketnaam.
+• Zoek een taal op naam of BCP 47-tag.
+• Filter apps op taal en kies per app een specifieke regio.
+• Pas een taal toe, start de app zo nodig opnieuw of ga terug naar de systeemstandaard.
+• Maak een JSON-back-up en herstel de instellingen in één keer. Ontbrekende apps kunnen op de wachtlijst blijven tot je ze installeert.
+
+Android 13 of nieuwer is vereist. Start Shizuku en geef toestemming om de taal van andere apps te wijzigen. Op een geroot apparaat kun je ook Sui gebruiken.
+
+Per-App Language leest de applijst op je apparaat, heeft geen internetmachtiging en bevat geen advertenties of analysefuncties. Pakketnamen en talen staan als leesbare tekst in de back-up. Kies een vertrouwde locatie, want je opslagprovider kan het bestand synchroniseren.
+
+Per-App Language vertaalt geen inhoud. De talen van de interface staan los van de talen die je voor andere apps kunt kiezen. Elke app moet zelf vertalingen bevatten. Sommige apps gebruiken hun eigen taal- of accountinstellingen en kunnen de keuze van Android negeren.

@@ -1,0 +1,6 @@
+• Sichere die Spracheinstellungen deiner Apps in einer JSON-Datei und stelle sie auf dem neuen Gerät gemeinsam wieder her.
+• Für fehlende Apps kannst du die Einstellungen vormerken und nach der Installation wiederherstellen.
+• Die Oberfläche ist jetzt in 25 statt 6 Sprachen verfügbar.
+• Der Filter bündelt regionale Varianten je Sprache. Pro App kannst du die Region weiterhin wählen.
+• Design und Bedienung wurden verbessert.
+• Die Anleitung zur Einrichtung von Shizuku wurde aktualisiert.

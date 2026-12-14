@@ -1,0 +1,6 @@
+• Maak een JSON-back-up van de taalinstellingen per app en herstel ze in één keer op je nieuwe apparaat.
+• Je kunt de instellingen van ontbrekende apps bewaren en na de installatie herstellen.
+• De interface is nu beschikbaar in 25 talen in plaats van 6.
+• Het taalfilter groepeert regionale varianten per taal. Je kunt nog steeds per app de regio kiezen.
+• Het ontwerp en het gebruiksgemak zijn verbeterd.
+• De handleiding voor het instellen van Shizuku is bijgewerkt.

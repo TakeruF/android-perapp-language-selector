@@ -1,0 +1,6 @@
+• Zapisz kopię ustawień języka poszczególnych aplikacji w pliku JSON i przywróć je wszystkie naraz na nowym urządzeniu.
+• Ustawienia brakujących aplikacji możesz zachować i przywrócić po ich zainstalowaniu.
+• Interfejs jest teraz dostępny w 25 językach zamiast 6.
+• Filtr grupuje odmiany regionalne według języka. Nadal możesz wybrać region dla każdej aplikacji.
+• Poprawiliśmy wygląd i wygodę obsługi.
+• Zaktualizowaliśmy instrukcję konfiguracji Shizuku.

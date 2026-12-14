@@ -1,0 +1,6 @@
+• Her uygulamanın dil ayarlarını yedekleyip yeni cihazınızda JSON dosyasından topluca geri yükleyebilirsiniz.
+• Yüklü olmayan uygulamaların ayarlarını bekletip kurulumdan sonra geri yükleyebilirsiniz.
+• Arayüz dili sayısı 6’dan 25’e çıktı.
+• Dil filtresi artık aynı dilin tüm bölgelerini bir arada gösteriyor. Her uygulama için ayrı ayrı bölge seçmeye devam edebilirsiniz.
+• Arayüz tasarımını iyileştirdik ve kullanımı kolaylaştırdık.
+• Shizuku kurulum kılavuzunu güncelledik.

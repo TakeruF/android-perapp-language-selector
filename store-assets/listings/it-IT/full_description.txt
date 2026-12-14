@@ -1,0 +1,15 @@
+Scegli una lingua per ogni app, anche se non compare nelle impostazioni della lingua delle app di Android. Puoi mantenere una lingua sul telefono e usarne un’altra nelle app che preferisci.
+
+Sfoglia tutte le app installate, controlla quali lingue dichiarano di supportare e verifica la lingua impostata in Android per ciascuna.
+
+• Trova le app per nome o per nome del pacchetto.
+• Cerca una lingua per nome o tag BCP 47.
+• Filtra le app per lingua e scegli una variante regionale per ciascuna.
+• Applica una lingua, riavvia l’app se necessario o ripristina la lingua di sistema.
+• Salva le impostazioni in un file JSON e ripristinale insieme. Le app mancanti possono restare in attesa finché non le installi.
+
+Richiede Android 13 o versioni successive. Per cambiare la lingua delle altre app, avvia Shizuku e concedi l’accesso. Sui dispositivi con root puoi usare anche Sui.
+
+Per-App Language legge l’elenco delle app sul dispositivo. Non ha il permesso di accedere a Internet e non contiene pubblicità o strumenti di analisi. I backup contengono nomi di pacchetto e lingue in chiaro. Scegli una posizione sicura perché il servizio di archiviazione potrebbe sincronizzare il file.
+
+Per-App Language non traduce i contenuti. Le lingue dell’interfaccia sono indipendenti da quelle selezionabili per le altre app. Ogni app deve includere le proprie traduzioni. Alcune app usano impostazioni interne o dell’account e possono ignorare la scelta di Android.

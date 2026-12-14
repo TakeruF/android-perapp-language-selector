@@ -1,0 +1,6 @@
+• Salva le impostazioni della lingua di ogni app in un file JSON e ripristinale tutte insieme sul nuovo dispositivo.
+• Puoi lasciare in sospeso le impostazioni delle app mancanti e ripristinarle dopo l’installazione.
+• L’interfaccia passa da 6 a 25 lingue.
+• Il filtro raggruppa le varianti regionali per lingua. Puoi ancora scegliere la regione per ogni app.
+• Abbiamo migliorato il design e la facilità d’uso.
+• Abbiamo aggiornato la guida alla configurazione di Shizuku.

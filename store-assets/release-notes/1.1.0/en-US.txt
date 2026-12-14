@@ -1,0 +1,6 @@
+• Back up per-app language settings to a JSON file and restore them all at once on a new device.
+• Keep settings pending for apps you haven’t installed yet and restore them after installation.
+• The interface now supports 25 languages, up from 6.
+• Filters now group apps by language across regions. You can still choose a region for each app.
+• Improved the design and made the app easier to use.
+• Updated the Shizuku setup guide.

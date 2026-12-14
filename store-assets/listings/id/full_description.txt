@@ -1,0 +1,15 @@
+Pilih bahasa untuk setiap aplikasi, meski aplikasi tersebut tidak tercantum di bagian Bahasa aplikasi pada setelan Android. Anda dapat mempertahankan bahasa ponsel dan menggunakan bahasa lain di aplikasi tertentu.
+
+Telusuri aplikasi apa pun yang terinstal. Periksa bahasa yang dinyatakan didukung dan lihat setelan bahasa Android saat ini untuk aplikasi tersebut.
+
+• Temukan aplikasi berdasarkan nama aplikasi atau nama paket.
+• Cari bahasa berdasarkan nama atau tag BCP 47.
+• Filter aplikasi berdasarkan bahasa, lalu pilih varian wilayah untuk setiap aplikasi.
+• Terapkan bahasa, mulai ulang aplikasi jika perlu, atau kembali ke default sistem.
+• Cadangkan setelan ke file JSON dan pulihkan sekaligus. Setelan aplikasi yang belum terinstal dapat ditunda hingga Anda menginstalnya.
+
+Memerlukan Android 13 atau lebih baru. Untuk mengubah bahasa aplikasi lain, jalankan Shizuku dan berikan izin. Di perangkat yang sudah di-root, Anda juga dapat menggunakan Sui.
+
+Per-App Language tidak memiliki izin internet serta tidak memuat iklan atau fitur analisis. Daftar aplikasi dibaca di perangkat Anda. Cadangan berisi nama paket dan bahasa dalam teks biasa. Pilih lokasi tepercaya karena penyedia penyimpanan Anda mungkin menyinkronkan file.
+
+Alat ini tidak menerjemahkan konten. Pilihan bahasa antarmuka Per-App Language terpisah dari bahasa yang dapat Anda pilih untuk aplikasi lain. Setiap aplikasi perlu menyediakan terjemahan sendiri. Beberapa aplikasi menggunakan setelan internal atau akun dan mungkin mengabaikan bahasa yang dipilih di Android.

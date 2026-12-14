@@ -1,0 +1,6 @@
+• Sandarkan tetapan bahasa setiap apl dan pulihkan semuanya serentak daripada fail JSON apabila bertukar peranti.
+• Simpan tetapan apl yang belum dipasang untuk dipulihkan selepas pemasangan.
+• Bahasa antara muka apl ini bertambah daripada 6 kepada 25.
+• Penapis kini mengumpulkan variasi serantau mengikut bahasa. Anda masih boleh memilih rantau bagi setiap apl.
+• Reka bentuk antara muka ditambah baik agar lebih mudah digunakan.
+• Panduan persediaan Shizuku dikemas kini.

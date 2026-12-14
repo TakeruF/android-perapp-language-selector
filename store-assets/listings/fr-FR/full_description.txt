@@ -1,0 +1,15 @@
+Choisissez une langue pour chaque application, même si elle ne figure pas dans les paramètres de langue des applications d’Android. Vous pouvez garder votre téléphone en français et utiliser certaines applications dans une autre langue.
+
+Consultez la liste de toutes les applications installées, les langues que chacune déclare prendre en charge et la langue qui lui est attribuée dans Android.
+
+• Recherchez une application par son nom ou son nom de package.
+• Trouvez une langue par son nom ou son code BCP 47.
+• Filtrez les applications par langue, puis choisissez une variante régionale pour chaque application.
+• Appliquez la langue, redémarrez l’application au besoin ou revenez à la langue du système.
+• Sauvegardez vos réglages dans un fichier JSON et restaurez-les en une seule fois. Vous pourrez restaurer les applications manquantes après leur installation.
+
+Android 13 ou version ultérieure est nécessaire. Pour modifier la langue des autres applications, lancez Shizuku et accordez l’autorisation demandée. Sur un appareil rooté, vous pouvez aussi utiliser Sui.
+
+Per-App Language consulte la liste des applications sur votre appareil. L’application ne demande pas d’accès à Internet et ne contient ni publicité ni outil d’analyse. Les sauvegardes contiennent les noms de package et les langues en clair. Choisissez un emplacement fiable, car votre fournisseur de stockage peut synchroniser le fichier.
+
+Cet outil ne traduit pas les applications. Les langues de son interface sont indépendantes des langues que vous pouvez choisir pour les autres applications. Chaque application doit proposer ses propres traductions. Certaines privilégient leurs réglages internes ou ceux de votre compte.

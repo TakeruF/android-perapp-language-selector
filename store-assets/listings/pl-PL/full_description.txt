@@ -1,0 +1,15 @@
+Wybierz język dla każdej aplikacji, nawet jeśli nie ma jej na liście języków aplikacji w ustawieniach Androida. Możesz pozostawić język telefonu bez zmian i używać innego języka w wybranych aplikacjach.
+
+Przeglądaj wszystkie zainstalowane aplikacje, sprawdzaj zadeklarowane języki oraz bieżące ustawienia języka w Androidzie.
+
+• Znajdź aplikację po nazwie aplikacji lub pakietu.
+• Wyszukaj język po nazwie lub tagu BCP 47.
+• Filtruj aplikacje według języka i wybieraj dla nich konkretne warianty regionalne.
+• Zastosuj język, w razie potrzeby uruchom aplikację ponownie lub przywróć język systemu.
+• Zapisz kopię ustawień w pliku JSON i przywróć je razem. Brakujące aplikacje mogą poczekać w kolejce na instalację.
+
+Wymagany jest Android 13 lub nowszy. Aby zmieniać język innych aplikacji, uruchom Shizuku i zezwól na dostęp. Na urządzeniu z dostępem root możesz też użyć Sui.
+
+Per-App Language odczytuje listę aplikacji na urządzeniu. Nie ma uprawnień do internetu, reklam ani narzędzi analitycznych. Kopie zawierają niezaszyfrowane nazwy pakietów i języki. Wybierz zaufaną lokalizację, ponieważ dostawca pamięci może synchronizować plik.
+
+To nie jest tłumacz. Języki interfejsu tego narzędzia są niezależne od języków, które możesz wybrać dla innych aplikacji. Każda aplikacja musi mieć własne tłumaczenia. Niektóre korzystają z własnych ustawień języka lub konta i mogą ignorować wybór Androida.
