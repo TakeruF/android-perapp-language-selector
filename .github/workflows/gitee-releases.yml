@@ -27,6 +27,7 @@ jobs:
         run: |
           import json
           import os
+          import time
           from urllib.parse import quote
           import requests
 
@@ -38,10 +39,35 @@ jobs:
           gitee = requests.Session()
           gitee.headers['Authorization'] = 'Bearer ' + os.environ['GITEE_TOKEN']
 
+          RETRY_STATUS = {408, 429, 500, 502, 503, 504}
+          RETRY_DELAYS = (5, 15, 30, 60)
+
+          def retry(label, action):
+              # Only for repeatable reads: transient network errors and overloaded servers.
+              for delay in (*RETRY_DELAYS, None):
+                  try:
+                      return action()
+                  except requests.RequestException as error:
+                      status = error.response.status_code if error.response is not None else None
+                      transient = status in RETRY_STATUS or (status is None and isinstance(error, (
+                          requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError)))
+                      if not transient or delay is None:
+                          raise
+                      print(f'Retrying {label} in {delay}s: {type(error).__name__}', flush=True)
+                      time.sleep(delay)
+
+          def fetch(session, url, **options):
+              def action():
+                  response = session.get(url, timeout=60, **options)
+                  if response.status_code in RETRY_STATUS:
+                      response.raise_for_status()
+                  return response
+              return retry(url, action)
+
           def releases(session, base):
               page = 1
               while True:
-                  result = session.get(base + '/releases', params={'page': page, 'per_page': 100}, timeout=60)
+                  result = fetch(session, base + '/releases', params={'page': page, 'per_page': 100})
                   result.raise_for_status()
                   rows = result.json()
                   yield from rows
@@ -54,7 +80,7 @@ jobs:
               tag = target['tag_name']
               if tag in published:
                   continue
-              check = github.get(gh + '/releases/tags/' + quote(tag, safe=''), timeout=60)
+              check = fetch(github, gh + '/releases/tags/' + quote(tag, safe=''))
               if check.status_code != 404:
                   check.raise_for_status()
                   if not check.json()['draft']:
@@ -86,8 +112,10 @@ jobs:
           import os
           import tempfile
           import subprocess
+          import time
           import requests
 
+          deadline = time.monotonic() + 200 * 60  # stay inside timeout-minutes
           repo = os.environ['GITHUB_REPOSITORY']
           gh = 'https://api.github.com/repos/' + repo
           gt = 'https://gitee.com/api/v5/repos/' + repo.lower()
@@ -96,10 +124,35 @@ jobs:
           gitee = requests.Session()
           gitee.headers['Authorization'] = 'Bearer ' + os.environ['GITEE_TOKEN']
 
+          RETRY_STATUS = {408, 429, 500, 502, 503, 504}
+          RETRY_DELAYS = (5, 15, 30, 60)
+
+          def retry(label, action):
+              # Only for repeatable reads: transient network errors and overloaded servers.
+              for delay in (*RETRY_DELAYS, None):
+                  try:
+                      return action()
+                  except requests.RequestException as error:
+                      status = error.response.status_code if error.response is not None else None
+                      transient = status in RETRY_STATUS or (status is None and isinstance(error, (
+                          requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError)))
+                      if not transient or delay is None:
+                          raise
+                      print(f'Retrying {label} in {delay}s: {type(error).__name__}', flush=True)
+                      time.sleep(delay)
+
+          def fetch(session, url, **options):
+              def action():
+                  response = session.get(url, timeout=60, **options)
+                  if response.status_code in RETRY_STATUS:
+                      response.raise_for_status()
+                  return response
+              return retry(url, action)
+
           def pages(session, url):
               page = 1
               while True:
-                  response = session.get(url, params={'page': page, 'per_page': 100}, timeout=60)
+                  response = fetch(session, url, params={'page': page, 'per_page': 100})
                   response.raise_for_status()
                   rows = response.json()
                   yield from rows
@@ -118,8 +171,47 @@ jobs:
 
           def verify_attachment(url, attachment, digest):
               item = url + '/' + str(attachment['id']) + '/download'
-              with gitee.get(item, stream=True, timeout=(30, 240)) as response:
-                  return digest_stream(response) == digest
+              def action():
+                  with gitee.get(item, stream=True, timeout=(30, 240)) as response:
+                      return digest_stream(response)
+              return retry('verification of ' + attachment['name'], action) == digest
+
+          def upload(url, name, path):
+              safe_name = name.replace('\\', '\\\\').replace('"', '\\"')
+              limit = max(60, min(10800, int(deadline - time.monotonic())))
+              result = subprocess.run(['curl', '--silent', '--show-error', '--fail', '--output', '/dev/null',
+                                       '--write-out', '%{http_code}',
+                                       '--connect-timeout', '30', '--max-time', str(limit),
+                                       '-H', 'Authorization: ' + gitee.headers['Authorization'],
+                                       '-F', f'file=@{path};filename="{safe_name}"', url],
+                                      stdout=subprocess.PIPE, text=True)
+              status = int(result.stdout or 0)
+              if 400 <= status < 500 and status not in RETRY_STATUS:
+                  raise RuntimeError(f'Gitee rejected {name}: HTTP {status}')
+              return result.returncode == 0
+
+          def settle_upload(url, name, size, digest):
+              # An upload can be stored even when its response is lost, so inspect Gitee
+              # before sending it again: keep one verified copy and drop the others.
+              found = [a for a in pages(gitee, url) if a['name'] == name]
+              good = next((a for a in found if a['size'] == size and verify_attachment(url, a, digest)), None)
+              for attachment in found:
+                  if attachment is not good:
+                      gitee.delete(url + '/' + str(attachment['id']), timeout=60).raise_for_status()
+                      print('Removed incomplete or duplicate attachment:', name, flush=True)
+              return good is not None
+
+          def upload_verified(url, name, path, size, digest):
+              for delay in (30, 120, None):
+                  sent = upload(url, name, path)
+                  if not sent and delay is not None:
+                      time.sleep(delay)
+                  if settle_upload(url, name, size, digest):
+                      return
+                  if delay is None or deadline - time.monotonic() < 600:
+                      break
+                  print('Retrying upload:', name, flush=True)
+              raise ValueError('Gitee upload failed for ' + name)
 
           def sync_asset(url, asset, old):
               name = asset['name']
@@ -129,8 +221,12 @@ jobs:
                       print('Verified SHA-256:', name, expected[7:], flush=True)
                       return
               with tempfile.NamedTemporaryFile() as f:
-                  with requests.get(asset['browser_download_url'], stream=True, timeout=120) as response:
-                      digest = digest_stream(response, f)
+                  def download():
+                      f.seek(0)
+                      f.truncate()
+                      with requests.get(asset['browser_download_url'], stream=True, timeout=120) as response:
+                          return digest_stream(response, f)
+                  digest = retry('download of ' + name, download)
                   if f.tell() != asset['size'] or asset.get('digest') not in (None, 'sha256:' + digest):
                       raise ValueError('Download verification failed for ' + asset['name'])
                   if old:
@@ -139,20 +235,12 @@ jobs:
                           print('Verified SHA-256:', name, digest, flush=True)
                           return
                       gitee.delete(item, timeout=60).raise_for_status()
-                  f.seek(0)
                   f.flush()
-                  safe_name = asset['name'].replace('\\', '\\\\').replace('"', '\\"')
-                  subprocess.run(['curl', '--silent', '--show-error', '--fail', '--output', '/dev/null',
-                                  '--connect-timeout', '30', '--max-time', '10800',
-                                  '-H', 'Authorization: ' + gitee.headers['Authorization'],
-                                  '-F', f'file=@{f.name};filename="{safe_name}"', url], check=True)
-                  uploaded = next(a for a in pages(gitee, url) if a['name'] == name)
-                  if uploaded['size'] != asset['size'] or not verify_attachment(url, uploaded, digest):
-                      raise ValueError('Gitee verification failed for ' + name)
+                  upload_verified(url, name, f.name, asset['size'], digest)
                   print('Verified SHA-256:', name, digest, flush=True)
 
           targets = {r['tag_name']: r for r in pages(gitee, gt + '/releases')}
-          source = github.get(gh + '/releases/' + os.environ['RELEASE_ID'], timeout=60)
+          source = fetch(github, gh + '/releases/' + os.environ['RELEASE_ID'])
           source.raise_for_status()
           for r in [source.json()]:
               if r['draft']:
